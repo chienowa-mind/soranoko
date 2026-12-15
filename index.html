@@ -1,0 +1,2715 @@
+<title>宇宙の子三姉妹＆ネコ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+/* ===== 色のルール（明るいテーマ）：本の表紙の青と、星の金色が基本 ===== */
+:root{
+  --bg:#E9EFF8; --paper:#FFFFFF; --paper2:#F4F7FC; --line:#D3DDEC;
+  --ink:#1C2740; --muted:#5D6A84;
+  --blue:#2E63AD; --star:#C9962B;
+  --ten:#2E63AD; --chi:#3F8257; --kyu:#C9567A; --cat:#B5852A;
+  --alert:#C8413A; --ok:#2F8A5B;
+  --night1:#1A2647; --night2:#2E3F6E;
+  --skin:#F7E3D4;
+  --shadow:0 1px 2px rgba(28,39,64,.06),0 4px 14px rgba(28,39,64,.06);
+  --f-disp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;
+  --f-dot:"DotGothic16","Osaka-Mono",monospace;
+}
+/* ===== 暗いテーマ（端末が夜モードのとき） ===== */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0E1529; --paper:#172240; --paper2:#1C2a4C; --line:#2B3B63;
+    --ink:#E7EDF8; --muted:#9DABC6;
+    --blue:#86ADEA; --star:#E6C062;
+    --ten:#86ADEA; --chi:#7FC498; --kyu:#F097B2; --cat:#E2B562;
+    --alert:#F07A70; --ok:#6FD19C;
+    --night1:#0A1022; --night2:#1C2a52;
+    --skin:#F7E3D4;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0E1529; --paper:#172240; --paper2:#1C2a4C; --line:#2B3B63;
+  --ink:#E7EDF8; --muted:#9DABC6;
+  --blue:#86ADEA; --star:#E6C062;
+  --ten:#86ADEA; --chi:#7FC498; --kyu:#F097B2; --cat:#E2B562;
+  --alert:#F07A70; --ok:#6FD19C;
+  --night1:#0A1022; --night2:#1C2a52;
+  --skin:#F7E3D4;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);
+}
+
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.app{max-width:540px;margin:0 auto;padding-inline:16px;padding-block:0 calc(92px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:var(--f-disp);text-wrap:balance;margin:0}
+
+/* ===== 上部：日付と時間帯（夜は星空になる） ===== */
+.sky{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;margin-inline:-16px;padding:12px 16px 14px;color:#fff;
+  background:linear-gradient(160deg,#6E9AD6,#9FC0EA);transition:background .6s}
+.sky.s1{background:linear-gradient(160deg,#3F78C4,#79A8E2)}
+.sky.s2{background:
+  radial-gradient(1.2px 1.2px at 12% 30%,#fff 60%,transparent),radial-gradient(1px 1px at 28% 70%,#fff 60%,transparent),
+  radial-gradient(1.4px 1.4px at 46% 22%,#fff 60%,transparent),radial-gradient(1px 1px at 63% 58%,#fff 60%,transparent),
+  radial-gradient(1.3px 1.3px at 78% 28%,#fff 60%,transparent),radial-gradient(1px 1px at 90% 66%,#fff 60%,transparent),
+  radial-gradient(1px 1px at 36% 48%,#fff 60%,transparent),
+  linear-gradient(160deg,var(--night1),var(--night2))}
+.sky-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sky .day{font-family:var(--f-disp);font-size:22px;font-weight:700;letter-spacing:.02em}
+.sky .slots{display:flex;gap:6px;font-size:12px}
+.sky .slots span{padding:1px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.5);opacity:.65}
+.sky .slots span.on{background:#fff;color:#1C2740;opacity:1;font-weight:700}
+.sky .sub{font-size:12.5px;opacity:.92;margin-top:2px}
+
+/* ===== お知らせ（新しい章・卒業のチャンス） ===== */
+.notes-bar{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.notice{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.notice b{font-family:var(--f-disp)}
+.notice .tag{flex:none;font-size:11px;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:999px;color:#fff;background:var(--blue)}
+.notice.grad .tag{background:var(--star)}
+.notice .go{margin-left:auto;color:var(--muted);font-size:13px}
+
+/* ===== キャラクターカード ===== */
+.section-h{display:flex;align-items:baseline;justify-content:space-between;margin:20px 2px 10px}
+.section-h h2{font-size:17px}
+.section-h small{color:var(--muted);font-size:12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{position:relative;background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow);transition:border-color .2s,transform .15s}
+.card.sel{border-color:var(--c)}
+.card:active{transform:scale(.985)}
+.card .top{display:flex;gap:9px;align-items:center}
+.ava{flex:none;width:52px;height:52px;border-radius:50%;background:var(--paper2);border:2px solid var(--c);overflow:hidden}
+.ava svg{display:block;width:100%;height:100%}
+.card .nm{font-family:var(--f-disp);font-weight:700;font-size:16px;line-height:1.3}
+.card .ty{font-size:11.5px;color:var(--c);font-weight:700}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{font-size:11px;padding:0 7px;border-radius:999px;background:var(--paper2);border:1px solid var(--line);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip.dim{color:var(--c);border-color:var(--c);font-weight:700}
+
+/* スマホの充電表示（本の「充電残量」のたとえをそのまま使う） */
+.batt{display:flex;align-items:center;gap:6px;font-size:12px;font-variant-numeric:tabular-nums}
+.batt .cell{position:relative;flex:1;height:14px;border:1.5px solid var(--muted);border-radius:4px;padding:1.5px}
+.batt .cell::after{content:"";position:absolute;right:-5px;top:3px;width:3px;height:5px;background:var(--muted);border-radius:0 2px 2px 0}
+.batt .fill{height:100%;border-radius:2px;background:var(--c);transition:width .5s}
+.batt.low .fill{background:var(--alert)}
+.batt.low{color:var(--alert);font-weight:700}
+.batt .pct{min-width:36px;text-align:right}
+.expbar{height:4px;background:var(--paper2);border-radius:2px;overflow:hidden}
+.expbar i{display:block;height:100%;background:var(--star)}
+.lowflag{font-size:10.5px;color:var(--alert);font-weight:700}
+.gradflag{position:absolute;top:-8px;right:10px;font-size:10.5px;font-weight:700;color:#fff;background:var(--star);padding:1px 8px;border-radius:999px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:translateY(-2px)}}
+
+/* るるこカード */
+.cat-card{grid-column:1/-1;--c:var(--cat);flex-direction:row;align-items:center;gap:12px}
+.cat-card .meta{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+.cat-card .dot{font-family:var(--f-dot);font-size:12.5px;color:var(--muted)}
+.btn{border:none;border-radius:12px;padding:9px 14px;font-weight:700;font-family:var(--f-disp);background:var(--blue);color:#fff}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.star{background:var(--star);color:#1C2740}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* 誰と過ごすか */
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.who button{border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:7px 2px;font-size:13px;font-weight:700;font-family:var(--f-disp)}
+.who button.on{border-color:var(--blue);background:var(--blue);color:#fff}
+.goal{font-size:12.5px;color:var(--muted);background:var(--paper2);border:1px dashed var(--line);border-radius:10px;padding:8px 10px;margin-top:10px}
+.goal b{color:var(--ink)}
+
+/* 行動ボタン */
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.act{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:10px 11px;text-align:left;display:flex;flex-direction:column;gap:2px;min-height:64px}
+.act b{font-family:var(--f-disp);font-size:14px;line-height:1.4}
+.act span{font-size:11.5px;color:var(--muted)}
+.act.pour{border-color:var(--star)}
+.act:disabled{opacity:.4}
+
+/* ===== 下のタブ ===== */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs .in{max-width:540px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.tabs button{border:none;background:none;padding:9px 0 10px;font-size:11.5px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
+.tabs button svg{width:22px;height:22px}
+.tabs button.on{color:var(--blue);font-weight:700}
+.tabs .badge{position:absolute;top:6px;left:calc(50% + 8px);width:8px;height:8px;border-radius:50%;background:var(--alert)}
+
+/* ===== 物語・ノート・図鑑の一覧 ===== */
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px}
+.row .no{flex:none;font-family:var(--f-disp);font-size:12px;color:var(--blue);font-weight:700;min-width:42px}
+.row .t{font-family:var(--f-disp);font-weight:700}
+.row .h{font-size:12px;color:var(--muted)}
+.row.locked{background:var(--paper2);border-style:dashed}
+.row.locked .t{color:var(--muted)}
+.new{font-size:10.5px;font-weight:700;color:#fff;background:var(--alert);border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:2px}
+
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.seg button{border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:7px;font-weight:700;font-family:var(--f-disp)}
+.seg button.on{background:var(--c);border-color:var(--c);color:#fff}
+
+.tip{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:4px 12px 12px 4px;padding:11px 13px}
+.tip h3{font-size:14.5px;margin-bottom:3px}
+.tip p{margin:0;font-size:13.5px}
+.tip .src{font-size:11px;color:var(--muted);margin-top:4px}
+.tip.locked{border-left-color:var(--line);background:var(--paper2);color:var(--muted)}
+.tip.locked h3{color:var(--muted)}
+
+/* 次元のはしご */
+.ladder{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ladder .rung{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:center;padding:5px 0;border-top:1px dashed var(--line)}
+.ladder .rung:first-of-type{border-top:none}
+.ladder .d{font-family:var(--f-disp);font-weight:700;font-size:14px;color:var(--blue)}
+.ladder .k{font-size:12px;color:var(--muted)}
+.ladder .who-on{display:flex;gap:4px;margin-top:2px;flex-wrap:wrap}
+.ladder .who-on span{font-size:11px;font-weight:700;color:#fff;border-radius:999px;padding:0 7px}
+
+/* 図鑑 */
+.zukan .tip{--c:var(--cat)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:13px;margin-top:4px}
+.kv dt{color:var(--muted);font-weight:700;white-space:nowrap}
+.kv dd{margin:0}
+.tbl-wrap{overflow-x:auto;margin-top:6px}
+.tbl{border-collapse:collapse;font-size:12.5px;min-width:300px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:4px 8px;text-align:center}
+.tbl th{background:var(--paper2);font-weight:700}
+
+/* 表情・ダウン */
+.mood{font-size:11px;font-weight:700;margin-top:1px}
+.m-good{color:var(--ok)} .m-ok{color:var(--muted)} .m-tired{color:var(--alert)} .m-down{color:var(--muted)}
+.card.isdown{opacity:.6;background:var(--paper2)}
+.card .ava{width:60px;height:60px}
+/* 行動ボタン（アイコンつき） */
+.act{flex-direction:row;align-items:center;gap:10px}
+.act .ic{flex:none;font-size:28px;line-height:1;width:36px;text-align:center}
+.act .tx{display:flex;flex-direction:column;gap:1px;min-width:0}
+/* 結果：前後の顔 */
+.res-faces{display:flex;align-items:center;gap:6px}
+.res-faces .ava{width:46px;height:46px}
+.res-faces .arrow{color:var(--muted);font-weight:700}
+.res-nm{display:flex;flex-direction:column;line-height:1.3;margin-left:4px}
+.res-item .msg{font-size:13px;color:var(--muted)}
+.downnote{margin-top:6px;font-size:12.5px;font-weight:700;color:var(--alert)}
+.unlock.rv{display:flex;gap:8px;align-items:center}
+.unlock.rv .ava{width:32px;height:32px;flex:none}
+.de-rows{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.de-row{display:flex;gap:8px;align-items:center}
+.de-row .ava{width:34px;height:34px;flex:none}
+/* ノベル形式の物語 */
+.stage{position:relative;margin-top:12px;border-radius:16px;padding:18px 14px 12px;min-height:250px;display:flex;flex-direction:column;align-items:center;gap:12px;
+  background:radial-gradient(1.2px 1.2px at 15% 20%,#fff 60%,transparent),radial-gradient(1px 1px at 70% 15%,#fff 60%,transparent),radial-gradient(1.3px 1.3px at 85% 40%,#fff 60%,transparent),radial-gradient(1px 1px at 30% 45%,#fff 60%,transparent),linear-gradient(170deg,var(--night1),var(--night2))}
+.stage.is-narr{justify-content:center}
+.stage-ava .ava{width:110px;height:110px;border-width:3px;background:#fff;animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.92);opacity:.5}}
+.stage-bub{width:100%;background:var(--paper);border:2px solid var(--c);border-radius:14px;padding:10px 13px;font-size:15.5px;line-height:1.75}
+.stage.is-narr .stage-bub{background:transparent;border:none;color:#E7EDF8;text-align:center;font-size:14.5px}
+.stage-prog{font-size:11px;color:#BFD0EE;align-self:flex-end;font-variant-numeric:tabular-nums}
+/* プレゼント箱 */
+.boxbtn{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;text-align:left;background:var(--paper);border:1.5px dashed var(--star);border-radius:14px;padding:10px 12px}
+.boxbtn .bx-ic{font-size:30px;line-height:1}
+.boxbtn .bx-n{margin-left:auto;min-width:30px;height:30px;border-radius:15px;background:var(--star);color:#1C2740;font-weight:700;display:grid;place-items:center;font-variant-numeric:tabular-nums;padding:0 8px}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.item{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:10px 4px 8px;text-align:center}
+.item.on{border-color:var(--star);box-shadow:0 0 0 2px var(--star) inset}
+.it-ic{font-size:30px;line-height:1.1}
+.it-nm{font-size:11px;line-height:1.35}
+.it-n{position:absolute;top:4px;right:6px;font-size:11px;font-weight:700;color:var(--muted)}
+.give{margin-top:12px;background:var(--paper2);border-radius:12px;padding:10px}
+.give-row{display:flex;gap:8px;flex-wrap:wrap}
+.give-to{flex:1;min-width:80px;display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--paper);border:1.5px solid var(--c);border-radius:12px;padding:8px 4px;font-weight:700;font-size:13px}
+.give-to .ava{width:44px;height:44px}
+.give-to:disabled{opacity:.45}
+.gift-pop{display:flex;gap:12px;align-items:center;background:var(--paper);border:2px solid var(--star);border-radius:14px;padding:12px;margin-top:12px}
+.gift-pop .gp-icon{font-size:44px;line-height:1;animation:pop .4s ease-out}
+.gift-pop.small-pop{margin-top:0}
+.gift-pop.small-pop .gp-icon{font-size:34px}
+.rare{font-size:10.5px;font-weight:700;color:#fff;background:var(--star);border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:2px}
+.streak{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}
+.streak span{text-align:center;border-radius:8px;padding:4px 0;font-size:12px;font-weight:700;background:var(--paper2);color:var(--muted);border:1px solid var(--line)}
+.streak span.on{background:var(--star);color:#1C2740;border-color:var(--star)}
+/* ガチャガチャ・イベント */
+.boxrow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+.boxrow .boxbtn{margin-top:0;gap:8px;padding:9px 10px}
+.boxrow .bx-ic{font-size:26px}
+.evchip{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;background:rgba(255,255,255,.92);color:#1C2740;border-radius:999px;padding:1px 10px}
+.gacha{display:flex;flex-direction:column;align-items:center;margin-top:12px}
+.gacha .dome{position:relative;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.9),rgba(220,232,250,.55) 60%,rgba(180,200,235,.6));border:3px solid var(--line);overflow:hidden}
+.gacha .dome i{position:absolute;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 -6px 0 rgba(255,255,255,.55)}
+.gacha .base{width:120px;height:56px;margin-top:-8px;border-radius:10px 10px 14px 14px;background:var(--star);display:grid;place-items:center}
+.gacha .knob{width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid #1C2740}
+.gacha.spun .dome{animation:shake .5s ease-in-out}
+.gacha.spun .knob{animation:turn .5s ease-in-out}
+@keyframes shake{25%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+.g-result{margin-top:12px;text-align:center;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:12px;animation:pop .45s ease-out}
+.g-result .gp-icon{font-size:48px;line-height:1.2}
+.g-label{font-weight:700;font-family:var(--f-disp)}
+.t-rare{border-color:var(--star);box-shadow:0 0 0 3px var(--star) inset}.t-rare .g-label{color:var(--star)}
+.t-good{border-color:var(--blue)}.t-good .g-label{color:var(--blue)}
+.t-junk .g-label{color:var(--muted)}
+.subty{font-size:10.5px;color:var(--muted);font-weight:500}
+.chip.mimic{color:var(--alert);border-color:var(--alert);font-weight:700}
+.mimic-note{display:grid;grid-template-columns:28px 1fr;gap:6px;margin-top:8px;font-size:13px;background:var(--paper2);border:1px dashed var(--alert);border-radius:10px;padding:8px}
+.mimic-note.off{border-color:var(--ok)}
+.mimic-note .ava{width:28px;height:28px;--c:var(--cat)}
+.gapnote{margin-top:10px;font-size:13px;background:var(--paper2);border:1px dashed var(--alert);border-radius:10px;padding:8px 10px}
+/* モード選択・子育てモード */
+.title{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding-block:40px 20px}
+.title h1{font-size:24px}
+.t-ava .ava{width:90px;height:90px;border-width:3px;--c:var(--cat)}
+.mode-card{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--paper);border:2px solid var(--blue);border-radius:16px;padding:14px}
+.mode-card.kids{border-color:var(--kyu)}
+.mode-card .mc-ic{font-size:34px}
+.modesw{margin-left:8px;font-size:11px;font-family:var(--f-body);font-weight:700;background:rgba(255,255,255,.9);color:#1C2740;border:none;border-radius:999px;padding:2px 10px;vertical-align:4px}
+.act.koe{border:2px solid var(--star);background:var(--paper)}
+.koe-tip{background:var(--paper);border:2px solid var(--ok);border-radius:12px;padding:10px 12px;font-size:13.5px}
+.kid-box{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.kid-head{display:flex;gap:8px;align-items:center}
+.kid-head label{font-size:12px;color:var(--muted);flex:none}
+.kid-name{flex:1;min-width:0;font:inherit;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.fam-card{background:var(--paper);border:2px solid var(--c,var(--line));border-radius:16px;padding:12px 14px}
+.fam-card h3{font-size:17px;margin:2px 0 4px}
+.fam-card.locked{border-style:dashed;--c:var(--line);color:var(--muted)}
+.fam-card.locked p{margin:0 0 8px}
+.pair{margin-top:10px;background:var(--paper2);border-radius:10px;padding:9px 11px;font-size:13px}
+.pair p{margin:4px 0 0}
+.pair s{color:var(--alert)}
+.pair.locked{color:var(--muted)}
+.ul{margin:0;padding-left:18px;font-size:13.5px}
+/* 着せ替え・はじめの設定 */
+.boxrow .boxbtn{flex-direction:column;gap:2px;text-align:center;padding:8px 4px;position:relative}
+.boxrow .bx-n{position:absolute;top:4px;right:4px;min-width:22px;height:22px;font-size:11px;padding:0 6px}
+.setup-row{display:flex;gap:12px;align-items:center;background:var(--paper);border:2px solid var(--c);border-radius:16px;padding:10px 12px;text-align:left}
+.ava.big{width:72px;height:72px;flex:none;border-width:2.5px}
+.setup-in{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.setup-in .ty{color:var(--c);font-size:12px;font-weight:700}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg2 button{border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:6px;font-weight:700;font-family:var(--f-disp);font-size:13px}
+.seg2 button.on{background:var(--c,var(--blue));border-color:var(--c,var(--blue));color:#fff}
+.dress-stage{display:flex;gap:12px;align-items:center;margin-top:10px;background:var(--paper);border:2px solid var(--c);border-radius:16px;padding:10px}
+.dress-fig{flex:none;width:110px;height:200px;background:radial-gradient(circle at 50% 30%,var(--paper2),var(--paper));border-radius:12px}
+.dress-fig svg{display:block;width:100%;height:100%}
+.dress-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.dr-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dr-cloth{display:flex;align-items:center;gap:8px;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:7px 8px;font-size:12.5px;line-height:1.35}
+.dr-cloth.on{border-color:var(--star);box-shadow:0 0 0 2px var(--star) inset}
+.dr-cloth:disabled{color:var(--muted);background:var(--paper2)}
+.dr-cloth .sw{flex:none;width:22px;height:22px;border-radius:6px;border:1px solid var(--line)}
+.lk{margin-left:auto;font-size:10.5px;font-weight:700;border-radius:999px;padding:0 6px;color:#fff;flex:none}
+.lk.good{background:var(--ok)} .lk.bad{background:var(--alert)}
+.dr-row{display:flex;gap:6px;flex-wrap:wrap}
+.dr-item{background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700}
+.dr-item.on{background:var(--star);border-color:var(--star);color:#1C2740}
+.dr-item:disabled{color:var(--muted);background:var(--paper2)}
+.unlock .ava{display:inline-block;width:22px;height:22px;vertical-align:-6px;--c:var(--cat)}
+/* 特典の神社 */
+.gift{background:var(--paper);border:2px solid var(--c,var(--star));border-radius:16px;padding:14px}
+.gift.locked{border-style:dashed;border-color:var(--line);background:var(--paper2);color:var(--muted)}
+.gift p{margin:0 0 8px}
+.shrine{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.sh-top{display:flex;gap:8px;align-items:center}
+.sh-no{flex:none;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+/* 診断 */
+.q{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.q p{margin:0 0 7px;font-size:14px}
+.q p b{font-family:var(--f-disp);color:var(--blue);margin-right:4px;font-variant-numeric:tabular-nums}
+.q .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.q .opts button{border:1.5px solid var(--line);background:var(--paper2);border-radius:8px;padding:5px 2px;font-size:11.5px;line-height:1.35}
+.q .opts button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.result{background:var(--paper);border:2px solid var(--blue);border-radius:16px;padding:14px}
+.scores{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.scores .s{display:grid;grid-template-columns:86px 1fr 42px;gap:8px;align-items:center;font-size:13px}
+.scores .bar{height:10px;border-radius:5px;background:var(--paper2);overflow:hidden}
+.scores .bar i{display:block;height:100%}
+.scores .n{font-variant-numeric:tabular-nums;text-align:right}
+
+/* ===== 下から出るシート（結果・物語） ===== */
+.veil{position:fixed;inset:0;z-index:20;background:rgba(10,16,34,.5);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:540px;max-height:88%;overflow-y:auto;background:var(--bg);border-radius:20px 20px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom,0px));animation:up .28s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:.4}}
+.sheet h2{font-size:19px}
+.sheet .eyebrow{font-size:11.5px;letter-spacing:.08em;color:var(--blue);font-weight:700}
+.sheet .foot{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;position:sticky;bottom:-20px;background:var(--bg);padding-block:10px 0}
+
+.talk{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.say{display:grid;grid-template-columns:40px 1fr;gap:8px;align-items:start}
+.say .ava{width:40px;height:40px;border-width:1.5px}
+.say .bub{background:var(--paper);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:7px 11px;font-size:14px}
+.say .who-n{font-size:11px;font-weight:700;color:var(--c);display:block;margin-bottom:1px}
+.narr{font-size:13.5px;color:var(--muted);padding:2px 6px;border-left:2px solid var(--line)}
+.choices{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.choices button{border:1.5px solid var(--star);background:var(--paper);border-radius:12px;padding:10px 12px;text-align:left;font-weight:700;font-family:var(--f-disp)}
+
+.res{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.res-item{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+.res-head{display:flex;align-items:center;gap:10px}
+.res-head .ava{width:38px;height:38px}
+.delta{margin-left:auto;font-family:var(--f-disp);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.delta.up{color:var(--ok)} .delta.down{color:var(--alert)} .delta.flat{color:var(--muted)}
+.res-item .msg{display:grid;grid-template-columns:28px 1fr;gap:6px;margin-top:8px;font-size:13.5px}
+.res-item .msg .ava{width:28px;height:28px;border-width:1px;--c:var(--cat)}
+.lvup{margin-top:6px;font-size:12.5px;font-weight:700;color:var(--star)}
+.unlock{margin-top:6px;font-size:12.5px;background:var(--paper2);border-radius:8px;padding:6px 9px}
+.dayover{background:#1C2740;color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:12px;font-size:17px;text-align:center}
+.dayover .small{color:#dfe6f5}
+.codehint{background:#FFF6D8;border:2px solid var(--star);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:13px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.greet{display:flex;gap:10px;align-items:center;background:var(--paper);border:2px solid var(--star);border-radius:16px;padding:10px 12px;margin:10px 0;position:relative;animation:pop .4s ease}
+.greet .ava,.greet-big .ava{flex:none;width:52px;height:52px}
+.greet .bubble,.greet-big .bubble{display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.5}
+.greet .bubble b,.greet-big .bubble b{font-size:12px;color:var(--muted)}
+.greet .gx{position:absolute;top:4px;right:8px;border:none;background:none;font-size:16px;color:var(--muted)}
+.greet-big{display:flex;gap:12px;align-items:center;background:var(--paper2);border-radius:14px;padding:12px}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.bond{font-size:12px;color:#E26A8A;letter-spacing:1px;margin-top:4px}
+.card.sleeping{background:#EEF1F8}
+.album{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.al-row{display:flex;gap:10px;align-items:flex-start;background:var(--paper2);border-radius:10px;padding:8px 10px;font-size:13px}
+.al-ic{font-size:20px}
+.shop{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.shop-row{display:flex;align-items:center;gap:10px;background:var(--paper2);border-radius:10px;padding:6px 8px}
+.shop-row.excl{border:2px solid var(--star)}
+.shop-row .sh-nm{flex:1;font-size:13px}
+.shop-row .btn{min-width:64px;padding:6px 8px}
+.gp-icon.sm{font-size:24px;width:36px;height:36px}
+.lp-now{font-size:15px;margin:6px 0}
+.streak small{font-size:10px;font-weight:400}
+.cd-big{font-size:15px;color:var(--ink,#1C2740)!important;margin:4px 0}
+.cd-big b{font-size:20px}
+.act.restday{cursor:default;background:var(--paper2)}
+.dayend{background:var(--paper2);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:13px}
+.log{font-family:var(--f-dot);background:#0B1226;color:#BFD6FF;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.9;margin-top:12px}
+.log .ln{opacity:0;animation:typein .3s forwards}
+@keyframes typein{to{opacity:1}}
+
+.confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:24px;font-size:12.5px;color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}
+.lead{font-size:13.5px;color:var(--muted);margin:4px 2px 0}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+  .log .ln{opacity:1}
+}
+@media (max-width:380px){
+  .cards{grid-template-columns:1fr}
+  .acts{grid-template-columns:1fr}
+}
+</style>
+
+<div class="app" id="app"></div>
+<nav class="tabs" aria-label="メニュー"><div class="in" id="tabs"></div></nav>
+<div id="veil" class="veil" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+
+<script>
+/* =========================================================
+   宇宙の子三姉妹＆ネコ　育成ゲーム（試作版）
+   原作：藤井ミナコ『天の宇宙人☆地の宇宙人 宇宙の子三姉妹＆ネコ』
+   ・キャラ／設定／診断は原作から。卒業イベントのエピソードはゲーム用の書き下ろし（著者さん確認待ち）
+   ========================================================= */
+
+/* ---------- キャラクターの基本情報 ---------- */
+const TYPE = {
+  ten:{name:'天の宇宙人', color:'var(--ten)'},
+  chi:{name:'地の宇宙人', color:'var(--chi)'},
+  kyu:{name:'地球人',     color:'var(--kyu)'}
+};
+let CH = {
+  nanami:{name:'七海',  full:'長女・七海',  type:'ten', sub:'宇宙からの留学生'},
+  nodoka:{name:'野土花',full:'次女・野土花',type:'chi', sub:'深堀り研究タイプ'},
+  airi:  {name:'愛莉',  full:'三女・愛莉',  type:'kyu', sub:'地球の地元民・23歳'},
+  ruruko:{name:'るるこ',full:'ネコ・るるこ',type:null,  sub:'宇宙の探査動物'}
+};
+const SIS = ['nanami','nodoka','airi'];
+const SLOTS = ['朝','昼','夜'];
+const cOf = id => id==='ruruko' ? 'var(--cat)' : TYPE[CH[id].type].color;
+
+/* ---------- 似顔絵（充電量で表情が変わる） ----------
+   good=ごきげん（60%以上）/ ok=ふつう / tired=ぐったり（20%以下）/ down=ダウン（寝ている） */
+/* ダウン中かどうか：c.until＝復活する時刻（日×3＋時間帯）。今の時刻より先なら寝ている */
+const NOW = ()=>S.day*3+S.slot;
+const isDown = c => (c.until||0) > NOW();
+const wakeLabel = c => `${Math.floor(c.until/3)}日目の${SLOTS[c.until%3]}に復活`;
+const moodOf = id => { const c=S.chars[id]; return isDown(c)?'down': c.en>=60?'good': c.en>20?'ok':'tired'; };
+const MOOD_NAME = {good:'ごきげん',ok:'ふつう',tired:'ぐったり',down:'ダウン中'};
+function face(m='ok', extra=''){
+  const ink='stroke="#2a2a35" stroke-width="1.6" fill="none" stroke-linecap="round"';
+  const eyes = {
+    good:`<path d="M24 39 q2.5-3.2 5 0 M35 39 q2.5-3.2 5 0" ${ink}/>`,
+    ok:`<circle cx="26.5" cy="38" r="1.7" fill="#2a2a35"/><circle cx="37.5" cy="38" r="1.7" fill="#2a2a35"/>`,
+    tired:`<path d="M24.5 38.5 h4 M35.5 38.5 h4" ${ink}/>`,
+    down:`<path d="M24 38 q2.5 2.4 5 0 M35 38 q2.5 2.4 5 0" ${ink}/>`}[m];
+  const mouth = {
+    good:`<path d="M27.5 43 q4.5 5 9 0z" fill="#C85A68"/>`,
+    ok:`<path d="M28.5 44 q3.5 2.6 7 0" ${ink}/>`,
+    tired:`<path d="M28 45.5 q2-1.6 4 0 q2 1.6 4 0" ${ink}/>`,
+    down:`<circle cx="32" cy="45" r="1.4" ${ink}/>`}[m];
+  const fx = m==='tired' ? `<path d="M47 29 q2.4 3.4 0 5.6 q-2.4-2.2 0-5.6z" fill="#8EC5F0"/>`
+    : m==='down' ? `<text x="45" y="25" font-size="10" font-weight="700" fill="#5B7FB8" font-family="sans-serif">z</text><text x="51" y="17" font-size="7" font-weight="700" fill="#5B7FB8" font-family="sans-serif">z</text>`
+    : m==='good' ? `<circle cx="23" cy="43" r="2.4" fill="#F2A7B8" opacity=".7"/><circle cx="41" cy="43" r="2.4" fill="#F2A7B8" opacity=".7"/>` : '';
+  return `<circle cx="32" cy="37" r="16" fill="var(--skin)"/>${eyes}${mouth}${extra}${fx}`;
+}
+const AVA = {
+  nanami:m=>drawChar('nanami',m,'bust'),
+  nodoka:m=>drawChar('nodoka',m,'bust'),
+  airi:m=>drawChar('airi',m,'bust'),
+  ruruko:()=>`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M13 28 l4-15 l10 9 h10 l10-9 l4 15 q4 8 2 15 q-4 14-21 14 q-17 0-21-14 q-2-7 2-15z" fill="#fff" stroke="#3a3f52" stroke-width="1.4"/><path d="M39 21 l8-8 l3.5 13 q-7-1-11.5-5z" fill="#5B7FB8"/><ellipse cx="21" cy="46" rx="6" ry="4" fill="#9a8f86"/><circle cx="45" cy="47" r="2.2" fill="#5B7FB8"/><ellipse cx="25" cy="35" rx="2.4" ry="1.7" fill="#2a2a35"/><ellipse cx="39" cy="35" rx="2.4" ry="1.7" fill="#2a2a35"/><path d="M30.5 40 h3 l-1.5 1.6z" fill="#E59AA8"/><path d="M32 41.6 q-2 2.4-4.5 1.4 M32 41.6 q2 2.4 4.5 1.4" stroke="#3a3f52" stroke-width="1.1" fill="none"/><path d="M8 39 h11 M9 43 l10-2 M56 39 h-11 M55 43 l-10-2" stroke="#3a3f52" stroke-width=".9"/></svg>`
+};
+const ava = (id,m='ok') => `<div class="ava" style="--c:${cOf(id)}">${AVA[id](m)}</div>`;
+/* 行動のアイコン */
+let ICON = {star:'🌌',sea:'🌊',high:'🗼',onsen:'♨️',green:'⛰️',fes:'🎪',talk:'☕',listen:'📞',dive:'🔬',new:'🎨',routine:'📄',tears:'🎬',danshari:'🗑️',nurumayu:'🛋️',shrine:'⛩️',sns:'📱',lecture:'💼',team:'👥',plan:'🗓️',whim:'🚃',menu:'🍽️',cat:'🐈',data:'🔮',support:'🤝',alone:'🏠',trend:'👗',finish:'🧶',pour:'💫'};
+
+/* ---------- 行動の一覧 ----------
+   V(増減, るるこの解説)＝いつも同じ効果 ／ C(関数)＝条件しだいで変わる効果
+   x.c=そのキャラの状態, x.who=誰と過ごしたか('all'=みんなで), x.r=0〜1の乱数
+   出典ページ・推測かどうかは【著者さん確認用】確認リストに一覧あり */
+const V=(d,msg)=>({d,msg});
+const C=f=>({cond:true,f});
+const TEARS = C(x=> x.r<0.2
+  ? V(-5,'自分の悲しい出来事と重なってしまったみたい。似た話は避けたほうがいいわ。')
+  : V(10,'涙には浄化作用があるの。自分ごとじゃない涙で、心が軽くなったわ。'));
+const ALL_KYU = (okMsg,ngMsg)=>C(x=> x.who==='all' ? V(10,okMsg) : V(-5,ngMsg));
+const CROWD = C(x=> x.c.en>=60
+  ? V(5,'充電が十分なときなら、強いバリアが張れるから、それなりに楽しめるわ。')
+  : V(-15,'充電が少ないときに大勢の中へ行くと、他人の感情を四方からドッジボールみたいに受けちゃうの。'));
+let ACT = [
+  {id:'star', name:'満天の星空をぼーっと見る', note:'夜だけ', slots:[2], eff:{
+    ten:V(20,'星のエネルギーは、宇宙から来た魂のごちそう。天の川が見えるくらいの空なら最高よ。'),
+    chi:V(5,'星空も悪くないけど、地の宇宙人の充電先は地球のほうね。'),
+    kyu:ALL_KYU('みんなで「きれいー！」って盛り上がれたから、愛莉も充電できたわ。','一人で星を見てたら、なんだか寂しくなっちゃったみたい。地球人は孤立が苦手なの。')}},
+  {id:'sea', name:'海辺を歩いて足首までつかる', note:'週末の小旅行', eff:{
+    ten:V(20,'海も星のエネルギーを吸収しているの。天の宇宙人にはライトで効く方法よ。'),
+    chi:V(10,'海は地の宇宙人にも関係してくる場所。じんわり充電ね。'),
+    kyu:V(5,'気持ちいいわね。でも愛莉は、海より人と話してるほうが元気になるかも。')}},
+  {id:'high', name:'高い場所でランチする', note:'展望台・高層階のお店', eff:{
+    ten:V(15,'天の宇宙人は空が近いほうが元気になるの。'),
+    chi:V(0,'眺めはいいけど、野土花は「値段のわりに……」って顔してるわ。'),
+    kyu:V(5,'いい写真が撮れたわね。')}},
+  {id:'onsen', name:'温泉につかる', note:'日帰りでゆっくり', eff:{
+    ten:V(10,'温泉は地球のエネルギーをダイレクトに感じられる場所。天の宇宙人にもいいのよ。'),
+    chi:V(20,'地の宇宙人は地球と契約しているから、温泉の吸収率がいいの。一番の近道ね。'),
+    kyu:V(10,'地球人にもおすすめ。ゆっくりあったまったわね。')}},
+  {id:'green', name:'山に登る', note:'朝早くから', eff:{
+    ten:V(5,'登り始めはよかったけど、七海は途中で「もういいかな」って顔してたわ。'),
+    chi:V(20,'地の宇宙人は本能的に山が好きな人が多いの。「生きてる！」って感じでしょ。'),
+    kyu:ALL_KYU('みんなでワイワイ登ると楽しいわね。','黙々と一人で歩くのは、愛莉にはちょっと寂しかったみたい。')}},
+  {id:'fes', name:'野外フェスに行く', note:'チケットが取れた！', eff:{
+    ten:CROWD, chi:CROWD,
+    kyu:V(20,'「楽しいー！」って感情を爆発させると、周りの「楽しい」も吸収して元気になるの。')}},
+  {id:'talk', name:'気が済むまで話を聞いてもらう', note:'友達とカフェで', eff:{
+    ten:V(0,'七海は、話すより一人で星を見るほうが回復するタイプかもね。'),
+    chi:V(-10,'感情の話を延々と……。理屈で話せない時間は、野土花にはかなり面倒だったみたい。'),
+    kyu:V(20,'へこんだときは、気持ちを全部吐き出して、全肯定してもらうのが一番。')}},
+  {id:'listen', name:'友達の恋愛相談に乗る', note:'夜中に電話が鳴った', eff:{
+    ten:V(-10,'察して寄り添うのは、天の宇宙人の苦手分野。「で、どうしたいの？」って言っちゃったわね。'),
+    chi:V(-10,'他人の恋愛には興味がない野土花。時間がもったいなかったみたい。'),
+    kyu:C(x=> x.c.en>=40
+      ? V(10,'寄り添い力は地球人の得意分野。一緒に泣いて、気持ちを分け合えたわ。')
+      : V(-10,'疲れているときに重い相談を受けると、相手の気持ちに引っぱられちゃうの。'))}},
+  {id:'dive', name:'好きなことにとことん没頭する', note:'休日をまるごと使って', eff:{
+    ten:V(10,'楽しかったみたい。でも、ゴールが見えると急に飽きちゃうのが七海よね。'),
+    chi:V(20,'寝食を忘れるくらいの没頭。それが深堀り研究タイプの充電なの。'),
+    kyu:V(-10,'一人で黙々と……。愛莉は誰とも話さない一日がこたえたみたい。')}},
+  {id:'new', name:'気になる習い事を始める', note:'体験レッスンへ', eff:{
+    ten:V(20,'「それ、おもしろそう」が天の宇宙人のエンジン。飽きたら次に行けばいいの。'),
+    chi:V(-10,'野土花は「それ、やる意味ある？」って顔。価値を見出せないことは、地の宇宙人をぐったりさせるの。'),
+    kyu:V(10,'流行りの習い事は、みんなと話せるネタにもなるわ。')}},
+  {id:'routine', name:'決まった手順の事務作業', note:'今日は書類の日', eff:{
+    ten:V(-15,'同じことの繰り返し、言われた通りにやるのは、天の宇宙人の苦手分野。'),
+    chi:V(10,'手順がはっきりしていると落ち着くのは地の宇宙人ね。'),
+    kyu:V(5,'みんなと一緒なら、がんばれるわね。')}},
+  {id:'shrine', name:'神社にお参りする', note:'近くの神社へ', bonusData:2, eff:{
+    ten:C(x=> x.r<0.4
+      ? V(15,'宇宙とつながる場所だったみたい。天の宇宙人が「何かある」って感じる神社ね。')
+      : V(0,'七海は「ここ何がいいの？」って顔してる。地の宇宙人は感じても、天はポカーンとする神社もあるのよ。')),
+    chi:C(x=> x.r<0.6
+      ? V(20,'土地神様に歓迎されたみたい。地球と相思相愛ね。')
+      : V(5,'今日はあまりピンとこなかったみたい。神社にも相性があるの。')),
+    kyu:C(x=> x.r<0.3
+      ? V(15,'途中から急に元気に！　地球人に合う神社だったのね。')
+      : V(0,'今日の神社は、愛莉にはあまり響かなかったみたい。'))}},
+  {id:'sns', name:'SNSに投稿する', note:'今日のランチを', eff:{
+    ten:V(0,'投稿したことも、もう忘れてるわね。'),
+    chi:V(-5,'「いいね」に興味がない野土花。写真を選ぶ時間が無駄だったみたい。'),
+    kyu:C(x=> x.r<0.55
+      ? V(20,'いいねがたくさん！　共感と承認は地球人のエネルギーよ。')
+      : V(-10,'今日はいいねが伸びなかったわね……。関心を持たれないのは、地球人にはこたえるの。'))}},
+  {id:'lecture', name:'厳しい上司と打ち合わせ', note:'「社会人というのはね」', eff:{
+    ten:V(-15,'ルールで縛ろうとする人の前では、天の宇宙人はしぼんじゃうの。'),
+    chi:V(-10,'「みんなこうやってきたんだから」と非効率な手順を押しつけられて、野土花はうんざりしてるわ。'),
+    kyu:V(0,'愛莉は「はい、はい」って上手に合わせてたわね。')}},
+  {id:'team', name:'チームで相談しながら進める', note:'会議が3つ', eff:{
+    ten:V(-10,'みんなに合わせて進めるのは、天の宇宙人には窮屈なの。'),
+    chi:V(5,'役割がはっきりしていれば、まあ悪くないわね。'),
+    kyu:V(20,'相談して、協力して、やりとげる。この一体感が地球人の喜びね。')}},
+  {id:'plan', name:'計画通りに一日を過ごす', note:'朝から予定びっしり', eff:{
+    ten:V(-10,'予定通りの一日なんて、七海には息が詰まるわね。'),
+    chi:V(20,'計画通りに進むと気持ちいい。地の宇宙人らしいわ。'),
+    kyu:V(5,'予定がはっきりしてると安心ね。')}},
+  {id:'whim', name:'思いつきで予定を変えて出かける', note:'今日の予定は全部キャンセル', eff:{
+    ten:V(20,'直感で動いたら、思わぬ出会いがあったわ。天の宇宙人の真骨頂ね。'),
+    chi:V(-15,'思いつきだけで動くのは、地の宇宙人の苦手分野。段取りが崩れてぐったりね。'),
+    kyu:C(x=> x.who==='all'
+      ? V(10,'みんなで急に出かけると、それだけで楽しいわね。')
+      : V(0,'一人で思いつきのお出かけは、愛莉には少し物足りなかったみたい。'))}},
+  {id:'menu', name:'初めての店で食べたことのない料理を頼む', note:'メニューの端っこから', eff:{
+    ten:C(x=> x.r<0.5
+      ? V(15,'見たことのないメニュー、大当たり！　好奇心が満たされたわね。')
+      : V(-5,'食べたことないものを頼んで……失敗ね。天の宇宙人「あるある」よ。')),
+    chi:V(-5,'いつもの定番にしておけば、って顔してるわ。'),
+    kyu:V(5,'珍しい料理、話のネタになりそうね。')}},
+  {id:'cat', name:'るること遊ぶ', note:'猫じゃらしを持って', bonusData:1, eff:{
+    ten:V(10,'天の宇宙人は猫派が多いの。ワタシといると落ち着くでしょ？'),
+    chi:V(0,'野土花は犬派なのよね。……別にいいけど。'),
+    kyu:V(5,'かわいいって言ってくれてありがと。')}},
+  {id:'data', name:'占いや統計を調べる', note:'気になる占いサイト', eff:{
+    ten:V(0,'七海は「ふーん」で終わり。統計的なものは天の宇宙人には当たりにくいの。'),
+    chi:V(15,'根拠のある占いやデータは野土花の好物ね。'),
+    kyu:V(10,'占いは地球人がベースだから、よく当たるのよ。')}},
+  {id:'support', name:'誰かの挑戦を手伝う', note:'裏方として', eff:{
+    ten:V(-5,'人の段取りに合わせるのは、七海にはちょっと疲れたみたい。'),
+    chi:C(x=> x.who==='all'
+      ? V(20,'七海の企画を手伝ったら、宇宙のエネルギーを分けてもらえたわ。天の宇宙人のサポートは地の宇宙人の充電になるの。')
+      : V(5,'興味のある相手なら、手伝うのも悪くないわね。')),
+    kyu:C(x=> x.r<0.5
+      ? V(15,'「ありがとう！」って言われて、愛莉はとても嬉しそう。')
+      : V(-10,'がんばったのに、誰からも感謝されなかったの。地球人には一番つらいパターンね。'))}},
+  {id:'alone', name:'一人で家にこもる', note:'スマホの通知もオフ', eff:{
+    ten:V(10,'一人の時間で、七海は自分のペースを取り戻せたわ。'),
+    chi:V(10,'誰にも邪魔されずに過ごせて、野土花は満足そう。'),
+    kyu:V(-15,'誰とも話さない一日。孤立は地球人が一番苦手なことなの。')}},
+  {id:'trend', name:'流行りの服を買いに行く', note:'雑誌で特集されていた', eff:{
+    ten:V(-5,'みんなと同じ服は、七海にはしっくりこないみたい。'),
+    chi:V(-10,'流行には興味なし。人混みの店で何時間も付き合わされて、野土花はへとへとね。'),
+    kyu:V(20,'流行の服で、好感度もばっちり。愛莉はご機嫌ね。')}},
+  {id:'finish', name:'途中の趣味を最後までやり遂げる', note:'作りかけの作品', eff:{
+    ten:V(-10,'やり遂げるのは天の宇宙人の苦手分野。ゴールが見えた時点で、もう興味がないのよね。'),
+    chi:V(15,'あきらめたらそこで試合終了。最後までやり切って満足そうね。'),
+    kyu:V(5,'完成したら、みんなに見せたいわね。')}},
+  // ↓ 美奈子さんのライブ「エネルギーの貯め方・断捨離ワーク」をもとに追加
+  {id:'tears', name:'感動する映画で泣く', note:'ハンカチを用意して', eff:{
+    ten:TEARS, chi:TEARS, kyu:TEARS}},
+  {id:'danshari', name:'紙や不要なものを断捨離する', note:'書類の山を片付ける', eff:{
+    ten:V(15,'天は思い切りがいいから、バサバサ捨てるとスッキリ。紙は念が宿りやすいから、減らすと軽くなるの。'),
+    chi:V(-10,'地の宇宙人は集め癖があって「もったいない」が口ぐせ。捨てるのはひと苦労ね。'),
+    kyu:V(5,'思い出の品は迷ったけど、紙は減らせたわ。')}},
+  {id:'nurumayu', name:'耳ざわりのいいことだけ言う人と過ごす', note:'いつものメンバーと', eff:{
+    ten:V(-10,'ぬるま湯で動かしてくれない相手は、好奇心で動きたい天にはむしろ毒なの。'),
+    chi:V(0,'悪くはないけど、何も得るものがなかったわね。'),
+    kyu:V(10,'地球人同士なら、それも癒やしになるの。')}},
+  {id:'pour', name:'家族や地球の幸せにエネルギーを注ぐ', note:'誰かのために', needCh:'ch7', pour:true, eff:{
+    ten:{d:-6,exp:30,msg:'注いだエネルギーは地球まで届くわ。天の宇宙人は、地の宇宙人と手を組むと吸収率がいいみたい。'},
+    chi:{d:-6,exp:30,loop:18,msg:'自分→家族→地球→自分。注いだ分は、明日の朝に巡ってくるわ。'},
+    kyu:{d:10,exp:25,msg:'地球人は感情でエネルギーを与え合えるから、自分ももらえるの。'}}}
+];
+
+/* その時間帯に出す4つの選択肢を配る
+   1人を選んだとき：そのキャラにとって「大きくプラス」「マイナス」「条件しだい」を1つずつ＋ランダム1つ */
+const kindOf = e => e.cond ? 'cond' : e.d>=15 ? 'big' : e.d<0 ? 'minus' : 'small';
+const pick = arr => arr.length ? arr[Math.floor(Math.random()*arr.length)] : null;
+function availActs(){
+  return ACT.filter(a=>(!a.slots||a.slots.includes(S.slot)) && (!a.needCh||S.read.includes(a.needCh)));
+}
+function getHand(who){
+  const key=S.day+'-'+S.slot;
+  if(!S.hand || S.hand.key!==key) S.hand={key};
+  if(S.hand[who]) return S.hand[who];
+  const pool=availActs(); let out=[];
+  if(who==='all'){
+    out = pool.slice().sort(()=>Math.random()-.5).slice(0,4).map(a=>a.id);
+  } else {
+    const t=CH[who].type, last=S.chars[who].last;
+    const cand = pool.filter(a=>a.id!==last || t==='ten'); // 七海は前回と同じ行動も出る（飽きの罠）
+    for(const k of ['big','minus','cond']){
+      let p = pick(cand.filter(a=>!out.includes(a.id) && kindOf(a.eff[t])===k));
+      if(!p && k==='cond') p = pick(cand.filter(a=>!out.includes(a.id) && kindOf(a.eff[t])==='small'));
+      if(p) out.push(p.id);
+    }
+    while(out.length<4){ const p=pick(cand.filter(a=>!out.includes(a.id))); if(!p) break; out.push(p.id); }
+    out.sort(()=>Math.random()-.5);
+  }
+  S.hand[who]=out; save();
+  return out;
+}
+
+/* ---------- プレゼント箱（いつでも使えるご褒美） ----------
+   朝・昼・夜の行動とは別に、好きなタイミングであげられる。時間は進まない。充電だけ増減（レベルは上がらない）
+   もらい方：毎日のログインボーナス（7日連続でレア）／行動のあとにたまに届く突然のプレゼント
+   ※効果は本の「好きなこと・苦手なこと」からの推測。渡すまで効果はわからない */
+const ITEMS = [
+  {id:'cake',  icon:'🍰', name:'ショートケーキ', eff:{
+    ten:V(8,'甘いものはだいたい正解ね。'), chi:V(8,'黙々と食べてるけど、満足そうよ。'), kyu:V(12,'「おいしいー！」って写真も撮ってたわ。')}},
+  {id:'newsweet', icon:'🧁', name:'見たことのない新作スイーツ', eff:{
+    ten:V(15,'初めての味に七海は大はしゃぎ。好奇心が満たされたわね。'), chi:V(-5,'正体のわからないお菓子は、野土花はちょっと警戒するの。'), kyu:V(10,'話題の新作、みんなに自慢できるわね。')}},
+  {id:'usual', icon:'🍘', name:'いつもの定番おやつ', eff:{
+    ten:V(0,'「またこれ？」って顔。七海は同じものだと飽きちゃうの。'), chi:V(15,'一度好きになったものはずっと好き。野土花はこれが一番なのよ。'), kyu:V(5,'安心する味ね。')}},
+  {id:'game',  icon:'🎮', name:'新作ゲーム', eff:{
+    ten:V(12,'夢中で遊んでる……けど、クリア前に飽きそうね。'), chi:V(12,'攻略データを調べながら、とことんやり込んでるわ。'), kyu:V(0,'一人で遊ぶゲームは、愛莉にはちょっと寂しいみたい。')}},
+  {id:'book',  icon:'📚', name:'マニアックな専門書', eff:{
+    ten:V(-5,'七海は3ページで閉じたわ。'), chi:V(18,'難解なものほど燃える。地の宇宙人の好物ね。'), kyu:V(-5,'「これ、誰と話せばいいの？」って困ってるわ。')}},
+  {id:'ticket', icon:'🎫', name:'人気ライブのチケット', eff:{
+    ten:C(x=>x.c.en>=60?V(5,'元気なときなら楽しめるわ。'):V(-10,'疲れているときの大人数は、天の宇宙人にはきついの。')),
+    chi:C(x=>x.c.en>=60?V(5,'元気なときなら、まあ楽しめるわね。'):V(-10,'疲れているときの人混みは、地の宇宙人にもきついの。')),
+    kyu:V(20,'みんなで盛り上がって、愛莉は充電満タン！')}},
+  {id:'trendy', icon:'👗', name:'流行りの服', eff:{
+    ten:V(-5,'みんなと同じ服は、七海にはしっくりこないみたい。'), chi:V(0,'「ありがとう」とは言ってたけど、たぶん着ないわね。'), kyu:V(18,'流行の服で好感度もばっちり。愛莉はご機嫌ね。')}},
+  {id:'unique', icon:'🧣', name:'個性的な色づかいの服', eff:{
+    ten:V(18,'人とかぶらない服は、七海の大好物よ。'), chi:V(-5,'「これ、どこに着ていくの？」って顔してるわ。'), kyu:V(5,'ちょっと派手だけど、似合うって言われたら嬉しいわね。')}},
+  {id:'simple', icon:'👕', name:'機能的なシンプルな服', eff:{
+    ten:V(0,'無難すぎて、七海は反応うすめ。'), chi:V(15,'ポケットが多くて動きやすい。野土花は気に入ったみたい。'), kyu:V(5,'着回ししやすいわね。')}},
+  {id:'letter', icon:'💌', name:'「ありがとう」の手紙', eff:{
+    ten:V(5,'照れくさそうだけど、ちゃんと読んでたわ。'), chi:V(5,'「どういたしまして」って、少しだけ笑ったわね。'), kyu:V(18,'感謝されるのは地球人の何よりのエネルギー。愛莉、泣いてるわ。')}},
+  {id:'bath',  icon:'🛁', name:'温泉の入浴剤', eff:{
+    ten:V(5,'いい香りね。'), chi:V(12,'家でも地球のエネルギーを感じられるって、野土花は喜んでるわ。'), kyu:V(8,'ゆっくりお風呂、いいわね。')}},
+  {id:'planet', icon:'🔭', name:'プラネタリウムの招待券', eff:{
+    ten:V(18,'作りものの星空でも、七海には宇宙の香りがするみたい。'), chi:V(5,'解説を聞いて、星の勉強をしてたわ。'), kyu:V(0,'暗いところで寝ちゃったみたい。')}},
+  {id:'churu', icon:'🐟', name:'るるこのおやつ', cat:true},
+  // ゴミ（ガチャのはずれ。でも属性によっては喜ぶものも）
+  {id:'sock',  icon:'🧦', name:'片方だけの靴下', junk:true, eff:{
+    ten:V(3,'左右ちがう靴下で出かけるのも、七海には個性なのね。'), chi:V(-3,'「対になってないものは落ち着かない」って。'), kyu:V(-3,'「これ、どうしろと？」って顔してるわ。')}},
+  {id:'coupon',icon:'🎟️', name:'期限切れのクーポン', junk:true, eff:{
+    ten:V(0,'もう使えないわね。'), chi:V(-3,'期限を確認しなかった自分に、ちょっと落ち込んでるわ。'), kyu:V(-3,'「あー、行きたかったのに！」')}},
+  {id:'screw', icon:'🔩', name:'謎のネジ', junk:true, eff:{
+    ten:V(0,'七海はすぐ失くしたわ。'), chi:V(5,'「何のネジか調べてみる」。野土花には研究材料ね。'), kyu:V(-3,'ゴミ箱へ……。')}},
+  {id:'box',   icon:'📦', name:'空き箱', junk:true, catLike:true, eff:{
+    ten:V(0,'ただの箱ね。'), chi:V(0,'たたんで資源ごみに出したわ。'), kyu:V(0,'ただの箱ね。')}},
+
+  // レア（7日連続ログイン）
+  {id:'star',  icon:'🌠', name:'流れ星のかけら', rare:true, eff:{
+    ten:V(40,'宇宙からの贈りもの。七海は満タンね。'), chi:V(40,'野土花にも、宇宙のエネルギーはちゃんと届くわ。'), kyu:V(40,'愛莉、キラキラしてる！')}},
+  {id:'parcel',icon:'🎁', name:'母星からの小包', rare:true, all:true, eff:{
+    ten:V(15,'母星の香りがするわね。'), chi:V(15,'地球にいても、宇宙とはつながっているの。'), kyu:V(15,'中身はみんなで分けっこね。')}}
+];
+const COMMON = ITEMS.filter(x=>!x.rare && !x.junk && !x.shop).map(x=>x.id);  // 突然のプレゼントにゴミは入れない
+const RARE = ITEMS.filter(x=>x.rare).map(x=>x.id);
+const FROM = ['ご近所さんから','るるこが拾ってきた','母星から届いた','愛莉の友達から','野土花の研究室から','七海のお客さんから'];
+const itemOf = id => ITEMS.find(x=>x.id===id);
+ITEMS.push({id:'omamori', icon:'🌙', name:'月の石のお守り', shop:true, eff:{
+  ten:V(15,'宇宙とつながっている感じがするって、七海は肌身はなさず持ってるわ。'),
+  chi:V(15,'「由来を調べた」って、野土花は大事に引き出しにしまったわ。'),
+  kyu:V(15,'「おそろいにしよう！」って、愛莉はみんなの分をほしがってるわ。')}});
+/* ---------- 連続ログインの「つきのしずく」と交換所 ----------
+   連続で来るほど1日にもらえる量が増える（1日目1、2日目2…7日目から毎日7）。1日あけると1に戻る */
+const LP_MILE = {7:10, 14:20, 30:50, 60:80, 100:120};   // 連続日数のごほうび
+const SHOP = [
+  {id:'churu', cost:3}, {id:'usual', cost:4}, {id:'cake', cost:5}, {id:'newsweet', cost:5},
+  {id:'bath', cost:8}, {id:'letter', cost:8}, {id:'simple', cost:8}, {id:'unique', cost:10}, {id:'book', cost:10},
+  {id:'planet', cost:12}, {id:'ticket', cost:12}, {id:'medal', cost:6}, {id:'omamori', cost:25}, {id:'star', cost:40}, {id:'parcel', cost:40}
+];
+const lpPerDay = st => Math.min(st,7);
+function openShop(msg){
+  const pt=S.lpt||0;
+  const rows = SHOP.map(x=>{ const it = x.id==='medal' ? {icon:'⭐',name:'流れ星メダル1枚（ガチャ用）'} : itemOf(x.id);
+    const ok = pt>=x.cost;
+    return `<div class="shop-row ${x.id==='omamori'?'excl':''}"><span class="gp-icon sm">${it.icon}</span><span class="sh-nm">${it.name}${x.id==='omamori'?'<br><span class="small">交換所だけの限定品</span>':''}</span>
+      <button class="btn ${ok?'star':'ghost'}" data-buy="${x.id}" ${ok?'':'disabled'}>🌙${x.cost}</button></div>`; }).join('');
+  openSheet(`<div class="eyebrow">連続ログインでたまる</div><h2>🌙 つきのしずく交換所</h2>
+    <p class="lp-now">いま <b>🌙 ${pt}</b>　／　連続 <b>${(S.login&&S.login.streak)||0}日</b></p>
+    ${msg?`<div class="unlock">${msg}</div>`:''}
+    <div class="shop">${rows}</div>
+    <p class="small" style="margin-top:8px">交換したものはプレゼント箱に入ります。いつでも好きなときにあげられます。</p>
+    <div class="foot"><button class="btn ghost" data-close>とじる</button><button class="btn ghost" data-box>プレゼント箱</button></div>`);
+}
+function buy(id){
+  const x=SHOP.find(y=>y.id===id); if(!x || (S.lpt||0)<x.cost) return;
+  S.lpt-=x.cost;
+  let name;
+  if(id==='medal'){ S.medals=(S.medals||0)+1; name='流れ星メダル1枚'; } else { addItem(id); name=itemOf(id).name; }
+  if(id==='omamori') album('🌙','月の石のお守りを交換した','omamori');
+  save(); render(); openShop(`✨ <b>${name}</b> と交換しました`);
+}
+function addItem(id){ S.items=S.items||{}; S.items[id]=(S.items[id]||0)+1; }
+const itemCount = () => Object.values(S.items||{}).reduce((a,b)=>a+b,0);
+
+/* 毎日のログインボーナス（実際の日付で1日1回） */
+function today(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+/* ---------- 親しみの仕掛け（あいさつ・寝言・なかよし度・思い出アルバム） ----------
+   ※セリフはすべて、原作の性格をもとにしたゲーム用の書き下ろし（著者さん確認待ち）。{P}＝プレイヤーの呼び名 */
+const GREET = {
+  nanami:{same:'……また来たの？ べつに、いいけど', next:'おはよ。……来ると思ってた', mid:'昨日来なかったね。……べつに気にしてないけど', long:'……ずっと空を見てた。おかえり', bond:'{P}、来てくれたんだ。……ちょっと嬉しい'},
+  nodoka:{same:'ちょうどいいところに！ さっきの続き、聞いて', next:'おはよう。昨日の夜、新しいこと見つけたんだ', mid:'2日ぶり。そのあいだの観察記録、まとめておいたよ', long:'久しぶり！ 報告したいことが山ほどたまってる', bond:'{P}に一番に話したかったんだ'},
+  airi:  {same:'また会えた！ うれしい〜！', next:'おはよう！ 今日はなにして遊ぶ？', mid:'昨日、さみしかったんだよ〜', long:'やっと来た〜！ ずっと待ってたんだからね！', bond:'{P}〜！ 待ってた！ 大好き！'}
+};
+const SLEEPTALK = {
+  nanami:['むにゃ……そっちの星は、静かでいいな……','……そこ、わたしのこだわりだから……','……ひとりの時間……あと5分……','ふふ……雲のかたち、ぜんぶ覚えた……','……{P}……ありがと……','……宇宙のにおいがする……'],
+  nodoka:['……つまり、この仮説が正しければ……','むにゃ……資料、もう一冊だけ……','……それはフェアじゃない……ちゃんと理由を……','……土のにおい……落ちつく……','……{P}、聞いて……この発見……','……順番どおりに……次は……'],
+  airi:  ['えへへ……みんなでパーティー……','……おいしいね〜……もう一口……','……{P}、どこ行くの……いっしょに行く……','……ひとりにしないで……むにゃ……','……今日も楽しかったぁ……','……あした、なに着ようかなぁ……']
+};
+// なかよし度：この点数に届くとハートが1つ増える（最大5）
+const BOND_AT = [3,8,15,25,40];
+const BOND_TALK = {
+  nanami:['……ふーん。また来たんだ','{P}って呼んでいい？ ……べつに、深い意味はないけど','あなたの前だと、無理に合わせなくていいから、楽','わたしが黙ってても、そっとしておいてくれるの、助かってる','わたしのこだわり、笑わないで聞いてくれたの、{P}だけかも'],
+  nodoka:['あなたのこと、観察対象に追加しておくね','{P}、だよね。名前、ちゃんと記録しておいた','今日の研究、{P}に一番に報告したかったんだ','わたしの話、長いでしょ。でも最後まで聞いてくれるから、また話したくなる','{P}の観察記録もつけてるの。……いいところばっかり書いてある'],
+  airi:  ['ねえねえ、仲良くなれそう！','{P}！ これからそう呼ぶね！','{P}が来ると、それだけで元気になっちゃう！','今日あったこと、ぜんぶ{P}に聞いてほしいの','わたしね、何かしてあげなくても、ここにいていいんだって思えるようになったよ']
+};
+const pName = ()=> (S && S.pname) || 'あなた';
+const withP = t => t.replace(/\{P\}/g, pName());
+const bondLv = id => BOND_AT.filter(x=>((S.bond||{})[id]||0)>=x).length;
+const hearts = id => { const l=bondLv(id); return '♥'.repeat(l)+'♡'.repeat(5-l); };
+// なかよし度を足す。key があれば、その種類は1日1回まで（cap回まで）
+function bondAdd(id, n, key, cap=1){
+  S.bond=S.bond||{}; S.bondDay=S.bondDay||{};
+  if(key){ const k=today()+'|'+id+'|'+key; if((S.bondDay[k]||0)>=cap) return; S.bondDay[k]=(S.bondDay[k]||0)+1;
+    // 古い記録は捨てる（今日の分だけ残す）
+    Object.keys(S.bondDay).forEach(x=>{ if(!x.startsWith(today())) delete S.bondDay[x]; }); }
+  const before=bondLv(id); S.bond[id]=(S.bond[id]||0)+n; const after=bondLv(id);
+  if(after>before){ S.bondUp=S.bondUp||[]; S.bondUp.push({id,lv:after}); album('💗', `${CH[id].name}とのなかよし度が ♥${after} に`); }
+}
+// 思い出アルバム：出来事を日付つきで残す（同じ出来事は1回だけ）
+function album(icon, text, key){
+  S.album=S.album||[]; key=key||text;
+  if(S.album.some(x=>x.k===key)) return;
+  S.album.push({k:key, icon, text, date:today(), day:S.day});
+}
+let GREETING = null;   // 開いたときのあいさつ（保存はしない）
+function makeGreeting(){
+  const last=S.lastVisit, now=today();
+  let gap='same';
+  if(last && last!==now){ const d=Math.round((new Date(now)-new Date(last))/86400000); gap = d<=1?'next':d===2?'mid':'long'; }
+  if(!last) return null;   // はじめての日はあいさつなし（第1章が始まる）
+  if(isRestDay()) return {id:'ruruko', t:'しーっ。みんな眠ってるわ。寝顔をタップすると、寝言が聞けるかも'};
+  const up=SIS.filter(id=>!isDown(S.chars[id])); if(!up.length) return null;
+  const id=pick(up), g=GREET[id];
+  return {id, t: withP(bondLv(id)>=3 && Math.random()<.5 ? g.bond : g[gap])};
+}
+/* 開くたびに呼ぶ：来てくれた日を数えて、あいさつを決める */
+function onOpen(){
+  GREETING = makeGreeting();
+  if(S.lastVisit!==today()){
+    if(S.lastVisit) SIS.forEach(id=>bondAdd(id,1));   // 来てくれた日は、みんなのなかよし度+1
+    S.visits=(S.visits||0)+1; S.lastVisit=today();
+    if(S.visits===7) album('📅','7日、会いに来てくれた');
+    if(S.visits===30) album('📅','30日、会いに来てくれた');
+  }
+  album('🌱','3人とるるこに出会った日','first');
+}
+function openSleep(id){
+  const t = withP(pick(SLEEPTALK[id]));
+  bondAdd(id,1,'sleep');
+  save(); render();
+  openSheet(`<div class="eyebrow">💤 すやすや</div><div class="greet-big">${ava(id,'down')}<div class="bubble"><b>${CH[id].name}</b><span>${esc(t)}</span></div></div>
+    <p class="small" style="margin-top:8px">${hearts(id)}　寝顔を見ていると、なんだか親しみがわいてくる。</p>
+    <div class="foot"><button class="btn ghost" data-close>そっとしておく</button></div>`);
+}
+function openBondUp(){
+  const q=S.bondUp||[]; const x=q.shift(); save(); if(!x){ render(); return; }
+  // はじめてハート2つになったとき、呼び名をたずねる
+  const askName = x.lv===2 && !S.pname && !S.pnameAsked;
+  if(askName) S.pnameAsked=true;
+  const line = askName ? BOND_TALK[x.id][1].replace('{P}って呼んでいい？','なんて呼べばいい？').replace('{P}、だよね。','あなたのこと、なんて呼べばいい？').replace('{P}！ これからそう呼ぶね！','ねえ、なんて呼んだらいい？') : withP(BOND_TALK[x.id][x.lv-1]);
+  save(); render();
+  openSheet(`<div class="eyebrow">💗 なかよし度アップ</div><h2>${CH[x.id].name}　<span style="color:#E26A8A">${hearts(x.id)}</span></h2>
+    <div class="greet-big">${ava(x.id,'good')}<div class="bubble"><b>${CH[x.id].name}</b><span>${esc(line)}</span></div></div>
+    ${askName?`<p class="small" style="margin-top:10px">あなたの呼び名を入れてください（あとから着せ替え画面で変えられます）</p><input id="pname" maxlength="12" placeholder="あなた" style="width:100%;font-size:16px;padding:8px;border-radius:10px;border:1px solid var(--line)"><div class="foot"><button class="btn" data-pname>これで呼んでもらう</button></div>`
+    :`<div class="foot">${(S.bondUp||[]).length?'<button class="btn" data-bondup>つぎへ</button>':'<button class="btn" data-close>うれしい</button>'}</div>`}`);
+}
+function openAlbum(){
+  const list=(S.album||[]).slice().reverse();
+  openSheet(`<div class="eyebrow">📔 思い出アルバム</div><h2>いっしょに過ごした日々</h2>
+    <p class="small">会いに来てくれた日：${S.visits||1}日　／　${SIS.map(id=>`${CH[id].name} <span style="color:#E26A8A">${hearts(id)}</span>`).join('　')}</p>
+    <div class="album">${list.map(x=>`<div class="al-row"><span class="al-ic">${x.icon}</span><span><b>${esc(x.text)}</b><br><span class="small">${x.date.replace(/^\d+-0?(\d+)-0?(\d+)$/,'$1月$2日')}（${x.day}日目）</span></span></div>`).join('')}</div>
+    <p class="small" style="margin-top:8px">あいさつ・寝言・なかよしのセリフは、原作の性格をもとにしたゲーム用の書き下ろしです。</p>
+    <div class="foot"><button class="btn ghost" data-close>とじる</button></div>`);
+}
+/* 本当の1日＝ゲームの1日。夜のお世話を終えた日（S.doneDate）は、本当の日付が変わるまでお休み */
+const isRestDay = ()=> !!S && S.doneDate===today();
+function untilTomorrow(){ const n=new Date(), t=new Date(n); t.setHours(24,0,0,0); const m=Math.max(0,Math.ceil((t-n)/60000)); return Math.floor(m/60)+'時間'+String(m%60).padStart(2,'0')+'分'; }
+// 開いたままでも1分ごとに残り時間を更新し、日付が変わったら自動で朝にする
+setInterval(()=>{ if(!S||!S.cfg) return;
+  const el=document.querySelectorAll('[data-countdown]');
+  if(S.doneDate && S.doneDate!==today() && document.querySelector('.restday')){ render(); return; }
+  el.forEach(e=>e.textContent=untilTomorrow()); }, 30000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden && S && S.cfg && document.getElementById('veil').hidden){ onOpen(); save(); render(); } });
+function hoursToTomorrow(){ const n=new Date(), t=new Date(n); t.setHours(24,0,0,0); return Math.max(1,Math.ceil((t-n)/3600000)); }
+function loginBonus(){
+  const t=today(), L=S.login||{};
+  if(L.last===t) return null;
+  const y=new Date(); y.setDate(y.getDate()-1);
+  const yd=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');
+  const first = !L.last;
+  const streak = L.last===yd ? (L.streak||0)+1 : 1;
+  const medals = first ? 3 : (streak%7===0 ? 3 : 1);   // はじめては3枚、7日連続でボーナス3枚
+  S.medals=(S.medals||0)+medals;
+  // イベント期間中は、限定プレゼントが1回届く
+  S.evGot=S.evGot||{};
+  const evItems=[];
+  activeEvents().forEach(e=>{ const k=e.id+'-'+new Date().getFullYear(); if(!S.evGot[k]){ S.evGot[k]=1; addItem(e.item.id); evItems.push(e); } });
+  // つきのしずく：連続日数に応じて増える＋節目のごほうび
+  const lp = lpPerDay(streak), mile = LP_MILE[streak]||0;
+  S.lpt=(S.lpt||0)+lp+mile;
+  if(mile) album('🌙',`${streak}日連続で会いに来てくれた`);
+  const broke = !first && streak===1 && (L.streak||0)>=2 ? L.streak : 0;   // 連続が途切れた日数
+  S.login={last:t, streak}; save();
+  return {streak, medals, first, evItems, lp, mile, broke};
+}
+function showLogin(b){
+  openSheet(`<div class="eyebrow">ログインボーナス</div><h2>${b.first?'はじめまして！':b.streak===1?'今日も来てくれてありがとう':b.streak+'日連続ログイン'}</h2>
+    <div class="gift-pop"><div class="gp-icon">⭐</div><div><b>流れ星メダル ×${b.medals}</b>${b.medals>1&&!b.first?'<span class="rare">7日連続ボーナス</span>':''}<br><span class="small">メダル3枚でガチャガチャが1回まわせます（いま${S.medals}枚）</span></div></div>
+    ${b.evItems.map(e=>`<div class="gift-pop"><div class="gp-icon">${e.item.icon}</div><div><b>${e.icon} ${e.name}の限定プレゼント</b><br>${e.item.name}<br><span class="small">プレゼント箱に入れておいたわ。期間は${mdLabel(e.from)}〜${mdLabel(e.to)}。</span></div></div>`).join('')}
+    <div class="gift-pop"><div class="gp-icon">🌙</div><div><b>つきのしずく +${b.lp}${b.mile?`<span class="rare">${b.streak}日連続ごほうび +${b.mile}</span>`:''}</b><br><span class="small">いま ${S.lpt} たまっています。交換所でプレゼントと交換できます</span></div></div>
+    ${b.broke?`<p class="small" style="color:var(--alert)">連続${b.broke}日がとぎれて、1日目からになりました。また今日から！</p>`:''}
+    <div class="streak">${[1,2,3,4,5,6,7].map(n=>`<span class="${n<=((b.streak-1)%7)+1?'on':''}">${n===7?'⭐×3':n}<br><small>🌙${lpPerDay(n)}</small></span>`).join('')}</div>
+    <p class="small" style="text-align:center;margin-top:6px">明日も来ると 🌙+${lpPerDay(b.streak+1)}${(()=>{ const nx=Object.keys(LP_MILE).map(Number).find(k=>k>b.streak); return nx?`　／　${nx}日連続で 🌙+${LP_MILE[nx]} のごほうび（あと${nx-b.streak}日）`:''; })()}<br>1日あけると、1日目からに戻ります</p>
+    <div class="foot"><button class="btn ghost" data-close>とじる</button><button class="btn ghost" data-shop>🌙 交換所</button><button class="btn star" data-gacha>ガチャ</button></div>`);
+}
+/* ---------- 季節のイベント（実際の日付で発生） ----------
+   期間中は、1日の終わりに属性ごとの増減がつく（day=[七海(天),野土花(地),愛莉(地球人)]）。期間限定のプレゼントも届く
+   ※どの属性が得をするかは推測。from/to は 月*100+日 */
+const EVENTS = [
+  {id:'newyear', icon:'🎍', name:'お正月', from:101, to:107, day:[-6,6,6], msg:['親戚づきあいで気疲れ','初詣で土地神様にごあいさつ','にぎやかで楽しい'],
+   item:{id:'ev_newyear',icon:'🧧',name:'お年玉',eff:{ten:V(5,'ありがたく、すぐ使い道を考えてるわ。'),chi:V(8,'きっちり貯金するみたい。'),kyu:V(15,'「ありがとう！」って満面の笑みね。')}}},
+  {id:'setsubun', icon:'👹', name:'節分', from:201, to:203, day:[0,6,6], msg:['いつも通り','昔からのしきたりは落ち着く','みんなで豆まき'],
+   item:{id:'ev_setsubun',icon:'🫘',name:'福豆',eff:{ten:V(0,'年の数だけ数えるのが面倒みたい。'),chi:V(10,'きっちり年の数だけ食べたわ。'),kyu:V(8,'「鬼は外ー！」って楽しそう。')}}},
+  {id:'valentine', icon:'🍫', name:'バレンタイン', from:207, to:214, day:[-6,0,10], msg:['周りが浮き足立って落ち着かない','特に関係なし','愛し愛されるイベント'],
+   item:{id:'ev_valentine',icon:'💝',name:'手作りチョコ',eff:{ten:V(5,'気持ちは伝わったみたい。'),chi:V(0,'「成分表示がない……」って気にしてるわ。'),kyu:V(18,'手作りの気持ちが嬉しくて、愛莉は大喜び。')}}},
+  {id:'hanami', icon:'🌸', name:'お花見', from:325, to:410, day:[-6,6,10], msg:['人混みでぐったり','満開の桜は地球のエネルギー','大勢でワイワイ'],
+   item:{id:'ev_hanami',icon:'🍡',name:'桜餅',eff:{ten:V(5,'春の味ね。'),chi:V(10,'季節のものは、地の宇宙人を元気にするの。'),kyu:V(10,'お花見気分ね。')}}},
+  {id:'gw', icon:'🎏', name:'ゴールデンウィーク', from:429, to:505, day:[10,-6,6], msg:['知らない場所へ旅に出られる','どこも混んでいて予定が崩れる','友達と遊びの予定がいっぱい'],
+   item:{id:'ev_gw',icon:'🧳',name:'旅のおみやげ',eff:{ten:V(15,'知らない土地の話に、七海は目を輝かせてるわ。'),chi:V(5,'ご当地の資料つきで満足そう。'),kyu:V(10,'みんなで分けて食べたわ。')}}},
+  {id:'tsuyu', icon:'☔', name:'梅雨', from:605, to:710, day:[-6,6,-6], msg:['星が見えない日が続く','家で研究がはかどる','出かけられなくて退屈'],
+   item:{id:'ev_tsuyu',icon:'🧸',name:'てるてる坊主',eff:{ten:V(12,'「晴れたら星が見える」って、窓辺に吊るしてたわ。'),chi:V(0,'「降水確率は変わらない」って。'),kyu:V(5,'かわいいわね。')}}},
+  {id:'tanabata', icon:'🎋', name:'七夕', from:701, to:707, day:[10,0,6], msg:['星に願いを。宇宙が近い','特に関係なし','ロマンチックな願いごと'],
+   item:{id:'ev_tanabata',icon:'🌟',name:'願いごとの短冊',eff:{ten:V(18,'天の川に願いを。七海には特別な日ね。'),chi:V(5,'願いごとも、具体的な計画として書いたわ。'),kyu:V(12,'恋の願いごとを書いてたわ。')}}},
+  {id:'natsu', icon:'🎆', name:'夏祭り・花火', from:720, to:820, day:[-6,-6,10], msg:['人混みと暑さでぐったり','人混みで疲れる','浴衣でみんなとお祭り'],
+   item:{id:'ev_natsu',icon:'🎇',name:'手持ち花火セット',eff:{ten:V(5,'少人数でやる花火は好きみたい。'),chi:V(-5,'「火の後始末が……」って心配ばかり。'),kyu:V(18,'みんなで花火、最高の夏ね。')}}},
+  {id:'obon', icon:'🏮', name:'お盆', from:813, to:816, day:[0,10,6], msg:['いつも通り','故郷に帰ると落ち着く','家族が集まってにぎやか'],
+   item:{id:'ev_obon',icon:'🍑',name:'ふるさとのおみやげ',eff:{ten:V(0,'ふーん、って感じね。'),chi:V(15,'故郷の味は、地の宇宙人を落ち着かせるの。'),kyu:V(10,'懐かしい味ね。')}}},
+  {id:'tsukimi', icon:'🎑', name:'お月見', from:915, to:930, day:[10,6,0], msg:['夜空を見上げる季節','季節の行事は落ち着く','特に関係なし'],
+   item:{id:'ev_tsukimi',icon:'🍙',name:'月見だんご',eff:{ten:V(15,'月を見ながら食べるのが最高みたい。'),chi:V(10,'きれいに積み上げてから食べたわ。'),kyu:V(5,'おいしいわね。')}}},
+  {id:'dokusho', icon:'📖', name:'読書の秋', from:1001, to:1019, day:[0,10,-6], msg:['いつも通り','本を読みふける季節','みんな本を読んでいて話し相手がいない'],
+   item:{id:'ev_dokusho',icon:'📕',name:'話題の恋愛小説',eff:{ten:V(0,'途中で読むのをやめたわ。'),chi:V(-5,'「愛する人のために命を落とすとか、ホラー小説だった」って。'),kyu:V(15,'号泣しながら一気読みしたわ。')}}},
+  {id:'halloween', icon:'🎃', name:'ハロウィン', from:1020, to:1031, day:[10,-6,6], msg:['仮装で個性を出せる','意味のない騒ぎは苦手','みんなで仮装パーティー'],
+   item:{id:'ev_halloween',icon:'👻',name:'仮装セット',eff:{ten:V(18,'人とかぶらない仮装に、七海はノリノリ。'),chi:V(-5,'「これ、着る意味ある？」って。'),kyu:V(12,'みんなでおそろいの仮装ね。')}}},
+  {id:'xmas', icon:'🎄', name:'クリスマス', from:1218, to:1225, day:[0,-6,10], msg:['いつも通り','街の浮かれた空気と人混みに疲れる','愛し愛されるイベント'],
+   item:{id:'ev_xmas',icon:'🎂',name:'クリスマスケーキ',eff:{ten:V(5,'おいしいわね。'),chi:V(5,'等分に切り分ける係ね。'),kyu:V(18,'みんなでパーティー、愛莉は大満足。')}}},
+  {id:'nenmatsu', icon:'🧹', name:'年末の大掃除', from:1226, to:1231, day:[-6,10,0], msg:['同じ作業の繰り返しとやり遂げることが苦手','段取りよく片づくのが気持ちいい','いつも通り'],
+   item:{id:'ev_nenmatsu',icon:'🍜',name:'年越しそば',eff:{ten:V(5,'大掃除のあとのおそばは格別ね。'),chi:V(12,'一年を締めくくる段取りの最後ね。'),kyu:V(8,'あったまるわね。')}}}
+];
+EVENTS.forEach(e=>ITEMS.push(Object.assign({event:e.id},e.item)));
+function activeEvents(){
+  const d=new Date(), md=(d.getMonth()+1)*100+d.getDate();
+  return EVENTS.filter(e=>md>=e.from && md<=e.to);
+}
+const mdLabel = n => `${Math.floor(n/100)}/${n%100}`;
+
+/* ---------- ガチャガチャ（流れ星メダル3枚で1回） ----------
+   レア5%／当たり25%／ふつう45%／ゴミ25%。イベント期間中は限定品が「当たり」に混ざる */
+const GACHA_COST = 3;
+const TIER = {
+  rare:{label:'★★★ 大当たり！', w:5,  ids:()=>['star','parcel']},
+  good:{label:'★★ 当たり',      w:25, ids:()=>['planet','ticket','book','unique','bath','letter',...activeEvents().map(e=>e.item.id)]},
+  norm:{label:'★ ふつう',        w:45, ids:()=>['cake','newsweet','usual','game','trendy','simple','churu']},
+  junk:{label:'ゴミ……',          w:25, ids:()=>['sock','coupon','screw','box']}
+};
+function pullGacha(){
+  if((S.medals||0)<GACHA_COST) return;
+  S.medals-=GACHA_COST;
+  let r=Math.random()*100, tier='junk';
+  for(const k of ['rare','good','norm','junk']){ if(r<TIER[k].w){ tier=k; break; } r-=TIER[k].w; }
+  const id=pick(TIER[tier].ids()); addItem(id); save(); render();
+  openGacha({id,tier});
+}
+function openGacha(res){
+  const m=S.medals||0;
+  const ev=activeEvents();
+  const result = res ? (()=>{ const it=itemOf(res.id); return `<div class="g-result t-${res.tier}"><div class="g-label">${TIER[res.tier].label}</div><div class="gp-icon">${it.icon}</div><b>${it.name}</b><div class="small">プレゼント箱に入れました</div></div>`; })() : '';
+  openSheet(`<div class="eyebrow">流れ星メダル3枚で1回</div><h2>🎰 ガチャガチャ</h2>
+    <div class="gacha ${res?'spun':''}"><div class="dome">${['#F2A7B8','#86ADEA','#E6C062','#7FC498','#C9A7F2','#F2C9A7','#86ADEA','#F2A7B8','#7FC498'].map((c,i)=>`<i style="background:${c};left:${[18,48,78,30,62,14,44,76,52][i]}px;top:${[70,78,72,98,102,40,48,44,22][i]}px"></i>`).join('')}</div><div class="base"><span class="knob"></span></div></div>
+    ${result}
+    <p class="small" style="margin:10px 0 0;text-align:center">⭐ 流れ星メダル：<b>${m}枚</b>　（毎日のログインで1枚、7日連続でボーナス3枚）</p>
+    ${ev.length?`<p class="small" style="margin:4px 0 0;text-align:center">${ev.map(e=>e.icon+e.name).join('・')}の期間中は、限定品が出るかも</p>`:''}
+    <p class="small" style="margin:4px 0 0;text-align:center;color:var(--muted)">中身：大当たり5%／当たり25%／ふつう45%／ゴミ25%</p>
+    <div class="foot">${res?`<button class="btn ghost" data-box>箱を開ける</button>`:''}<button class="btn ghost" data-close>とじる</button><button class="btn ghost" data-shop>🌙 交換所</button><button class="btn star" data-pull ${m<GACHA_COST?'disabled':''}>${m<GACHA_COST?`あと${GACHA_COST-m}枚`:'回す'}</button></div>`);
+}
+
+/* 行動のあと、たまに届く突然のプレゼント */
+function maybePresent(){
+  if(Math.random()>=0.15) return null;
+  const id=pick(COMMON); addItem(id);
+  return {id, from:pick(FROM)};
+}
+
+/* プレゼント箱を開く（sel=選んだアイテム） */
+function openBox(sel){
+  const have = ITEMS.filter(x=>(S.items||{})[x.id]>0);
+  if(!have.length){
+    openSheet(`<div class="eyebrow">プレゼント箱</div><h2>からっぽ</h2><p class="small">毎日ログインするか、三姉妹と過ごしているうちに、プレゼントが届きます。</p><div class="foot"><button class="btn" data-close>とじる</button></div>`);
+    return;
+  }
+  const grid = have.map(x=>`<button class="item ${sel===x.id?'on':''}" data-item="${x.id}"><span class="it-ic">${x.icon}</span><span class="it-nm">${x.name}</span><span class="it-n">×${S.items[x.id]}</span></button>`).join('');
+  let who='';
+  if(sel){
+    const it=itemOf(sel);
+    const targets = it.cat ? ['ruruko'] : it.catLike ? [...SIS,'ruruko'] : SIS;
+    who = `<div class="give"><p class="small" style="margin:0 0 6px">${it.all?'みんなで分けます':'誰にあげる？'}</p><div class="give-row">${
+      it.all ? `<button class="btn" data-give="${sel}|all">みんなで開ける</button>`
+      : targets.map(id=>{ const dn = id!=='ruruko' && isDown(S.chars[id]);
+          return `<button class="give-to" data-give="${sel}|${id}" ${dn?'disabled':''} style="--c:${cOf(id)}">${ava(id,id==='ruruko'?'ok':moodOf(id))}<span>${CH[id].name}${dn?'<br><span class="small">ダウン中</span>':''}</span></button>`; }).join('')
+    }</div></div>`;
+  }
+  openSheet(`<div class="eyebrow">いつでも使えるご褒美</div><h2>🎁 プレゼント箱</h2>
+    <p class="small" style="margin:2px 0 0">あげても時間は進みません。誰がどれを喜ぶかは、あげてみてのお楽しみ。</p>
+    <div class="items">${grid}</div>${who}
+    <div class="foot"><button class="btn" data-close>とじる</button></div>`);
+}
+function giveItem(id, to){
+  const it=itemOf(id); if(!it || !(S.items[id]>0)) return;
+  S.items[id]--; if(!S.items[id]) delete S.items[id];
+  let rows=[];
+  if(it.catLike && to==='ruruko'){
+    S.cat.data+=2;
+    rows=`<div class="res-item" style="--c:var(--cat)"><div class="res-faces">${ava('ruruko')}<span class="res-nm"><b>るるこ</b><span class="small">観察データ +2件</span></span><span class="delta up">大喜び</span></div>
+      <div class="msg">${ava('ruruko')}<span>箱！　猫はね、箱があると入らずにいられないの。……ゴミなんかじゃないわ。</span></div></div>`;
+  } else if(it.cat){
+    S.cat.data+=3;
+    rows=`<div class="res-item" style="--c:var(--cat)"><div class="res-faces">${ava('ruruko')}<span class="res-nm"><b>るるこ</b><span class="small">観察データ +3件</span></span></div>
+      <div class="msg">${ava('ruruko')}<span>おいしい……！　今夜はたくさんデータを送れそうよ。</span></div></div>`;
+  } else {
+    const targets = to==='all' ? SIS.filter(x=>!isDown(S.chars[x])) : [to];
+    rows = targets.map(t=>{
+      const c=S.chars[t], before=c.en; let e=it.eff[CH[t].type];
+      if(e.cond) e=e.f({c, who:to, r:Math.random()});
+      let d=e.d, msg=e.msg;
+      if(d<0 && c.en<=40){ d=Math.round(d*(c.en<=20?2:1.5)); msg+=' 元気がないときは、ダメージも大きくなるの。'; }
+      c.en=clamp(c.en+d,0,100);
+      if(c.en<=0) c.until=(S.day+1)*3;
+      const cls=d>0?'up':d<0?'down':'flat';
+      return `<div class="res-item" style="--c:${cOf(t)}"><div class="res-faces">${ava(t,moodAt(before))}<span class="arrow">→</span>${ava(t,isDown(c)?'down':moodAt(c.en))}
+        <span class="res-nm"><b>${CH[t].name}</b><span class="small">${c.en}%</span></span><span class="delta ${cls}">${d>0?'+':''}${d}%</span></div>
+        <div class="msg">${ava('ruruko')}<span>${esc(msg)}</span></div>${isDown(c)?'<div class="downnote">充電が0%に。明日の朝まで動けません。</div>':''}</div>`;
+    }).join('');
+  }
+  save(); render();
+  const gr = SIS.filter(x=>{const g=gradInfo(x); return g&&g.ready;});
+  openSheet(`<div class="eyebrow">プレゼント</div><h2>${it.icon} ${it.name}</h2><div class="res">${rows}
+    ${gr.map(x=>`<div class="unlock" style="border:1px solid var(--star)">🌟 <b>${CH[x].name}</b>に、次の次元へ卒業するチャンスが来ています。</div>`).join('')}</div>
+    <div class="foot">${itemCount()?`<button class="btn ghost" data-box>箱にもどる</button>`:''}<button class="btn" data-close>とじる</button></div>`);
+}
+
+/* ---------- 地の宇宙人のタイプ分岐（野土花） ----------
+   メインは深堀り研究タイプ（原作 p.53）。もう1つのタイプは育て方で決まる
+   原作 p.55「地の宇宙人のタイプは、このタイプとこのタイプ、というように掛け合わせて持っているのが普通」
+   野土花に選んだ行動がポイントになり、魂レベル4で「タイプ判明イベント」が起きる */
+const SUBTYPES = {
+  data:   {name:'データ分析タイプ', src:'p.54',
+    x:'データを集めたり見たりすることで地球を理解する。数字や統計が大好きで、四柱推命や占星術、心理学、マーケティングも得意。',
+    line:'数字は裏切らないもんね。気づいたら、何でもデータにしてた'},
+  strat:  {name:'戦略家タイプ', src:'p.55',
+    x:'分析したものをもとに、どう筋道を立てたら思う方向へ進めるか、地図が描ける。人を動かすのもうまく、今の地球で一番社会的に成功しやすい。',
+    line:'計算して、思う通りに進める。それが一番気持ちいいかも'},
+  support:{name:'サポートタイプ', src:'p.58〜59',
+    x:'他の人やプロジェクトのサポート、ナビゲートが得意。興味を持った人の役に立ちたい。天の宇宙人をサポートすると、宇宙のエネルギーを分けてもらえる。',
+    line:'人に興味なんてないと思ってたけど……あの人の役には立ちたいかも'},
+  earth:  {name:'地球と相思相愛タイプ', src:'p.60〜61',
+    x:'地球が好きすぎて地の宇宙人になった人たち。自然が大好きで、地球に貢献しようとする。地球の土地神様からも好かれる。',
+    line:'山も温泉も神社も、行くたびに地球に歓迎されてる気がする'},
+  square: {name:'四角四面タイプ', src:'p.62〜63',
+    x:'「地球で上手に生きなきゃいけない」という思いが強く、社会常識や礼儀、ルールを重視する。自分で作った枠組みから抜けられなくなることも。',
+    line:'決められた手順通りにやるのが、結局一番正しいのよ'}
+};
+// 野土花がこの行動をすると、どのタイプのポイントになるか
+let SUB_PTS = {
+  data:{data:2}, sns:{data:1}, plan:{strat:2,square:1}, team:{strat:2,support:1}, finish:{strat:1,square:1},
+  support:{support:2}, pour:{support:2}, listen:{support:1}, talk:{support:1},
+  onsen:{earth:2}, green:{earth:2}, shrine:{earth:2}, sea:{earth:1},
+  routine:{square:2}, lecture:{square:1}
+};
+// タイプが決まったあと、野土花の効果が変わる行動
+let SUB_MOD = {
+  data:   {data:V(20,'データ分析タイプの野土花には、最高の時間ね。'), sns:V(5,'反応の数を分析して、それなりに楽しんでるわ。')},
+  strat:  {team:V(15,'戦略家タイプは、チームを動かすのがうまいの。'), plan:V(25,'思い描いた地図の通りに一日が進んだわ。')},
+  support:{support:V(20,'サポートタイプの野土花は、誰かの役に立つと充電されるの。'), listen:V(5,'恋愛には興味ないけど、相談に乗るのは悪くないみたい。')},
+  earth:  {shrine:V(20,'地球と相思相愛タイプは、土地神様からも好かれるの。'), onsen:V(25,'地球のエネルギーが、まっすぐ入ってくるわね。'), green:V(25,'山に歓迎されてるみたい。')},
+  square: {routine:V(20,'決まった手順通りにやるのが、四角四面タイプの安心なの。'), lecture:V(5,'ルールの話なら、野土花は平気みたい。'), whim:V(-20,'予定外の行動は、四角四面タイプには一番こたえるの。'), new:V(-15,'前例のないことは落ち着かないのね。')}
+};
+const subReady = () => { const c=S.chars.nodoka; return !c.sub && c.lv>=4 && S.read.includes('ch3') && !isDown(c); };
+function openSubEvent(){
+  if(!subReady()) return;
+  const c=S.chars.nodoka, tp=c.tp||{};
+  const max=Math.max(0,...Object.keys(SUBTYPES).map(k=>tp[k]||0));
+  const top=Object.keys(SUBTYPES).filter(k=>(tp[k]||0)===max);
+  const sub=pick(top), st=SUBTYPES[sub];
+  c.sub=sub; album('🔍',`野土花のタイプがわかった（${st.name}）`); save(); render();
+  novel(`<div class="eyebrow">🔍 タイプ判明イベント｜野土花</div><h2>深堀り研究 × ${st.name}</h2>`, [
+    L('ruruko','野土花、あなたのことをずっと観察してたの。わかったことがあるわ'),
+    L('ruruko','地の宇宙人はね、いくつかのタイプを掛け合わせて持っているのが普通なの'),
+    L('ruruko',`あなたは深堀り研究タイプ。そしてもう一つは……${st.name}ね`),
+    L('nodoka', st.line),
+    L('n', st.x)
+  ], `<div class="unlock">📗 野土花の満喫ノートに追加：<b>${st.name}</b></div><div class="unlock">これから、${st.name}に合う行動の効果が変わります。</div><div class="foot"><button class="btn" data-close>とじる</button></div>`);
+}
+
+/* ---------- 擬態（本来のエネルギー源とちがうタイプのふりをする） ----------
+   3タイプの違いは「どこをエネルギー源にしているか」。ふるまいだけ別のタイプに寄せても、エネルギー源は変わらない
+   ・七海→地の宇宙人：かっこいい地の宇宙人に憧れて（原作 p.160）
+   ・七海→地球人：周りから浮かないように合わせて（原作 p.160）
+   ・愛莉→天の宇宙人：地球人に嫌気がさして（著者さんの考え・2026-10-13）
+   その属性っぽい行動を続けるとポイントがたまり、4で擬態モード。本来の自分らしい行動で減り、1以下で解ける
+   擬態中：経験値半分（満喫できない）・毎晩-5%（じわじわ消耗）・次元の卒業イベントが起きない */
+let MIMIC = {
+  nanami:{ self:'七海らしい', down:['star','sea','high','new','whim','menu','alone'], as:{
+    chi:{up:['routine','plan','finish','data','lecture'], label:'地の宇宙人っぽい',
+         on:'最近の七海、野土花みたいね。かっこいい地の宇宙人に憧れて、まねしているの。'},
+    kyu:{up:['team','trend','sns','listen','talk'], label:'地球人っぽい',
+         on:'最近の七海、周りから浮かないように、地球人に合わせてるわね。'} }},
+  airi:{ self:'愛莉らしい', down:['talk','team','fes','trend','sns','listen'], as:{
+    ten:{up:['alone','whim','star','high','dive'], label:'天の宇宙人っぽい',
+         on:'最近の愛莉、七海みたいね。地球人に嫌気がさして、天の宇宙人っぽくふるまっているの。'} }}
+};
+const MIMIC_ON = 4, MIMIC_OFF = 1;
+/* ---------- 天の宇宙人のこだわりポイント（美奈子さんのお話より） ----------
+   天の根本は、繊細・神経質・こだわりが強い。ただ、どこにこだわるかは人それぞれで、そこに触れられるとエネルギーが一気に落ちる
+   七海のこだわりポイントは、はじめに3つのうち1つが隠れて決まる。触れる行動をすると-10%。初めて触れたときにわかる */
+const KODA = {
+  words:{name:'言われた言葉', acts:['lecture','k_tidy','listen'], hit:'その言い方が、七海のこだわりポイントにふれたの。'},
+  pace: {name:'自分のペースを乱されること', acts:['plan','routine','k_homework','k_practice'], hit:'自分のペースを乱されるのが、七海のこだわりポイントなの。'},
+  same: {name:'人と同じにされること', acts:['team','trend','k_sports'], hit:'人と同じにされるのが、七海のこだわりポイントなの。'}
+};
+function mimicStep(c, aid, id){
+  const M=MIMIC[id]; c.mp=c.mp||{};
+  for(const t in M.as) if(M.as[t].up.includes(aid)) c.mp[t]=Math.min(6,(c.mp[t]||0)+1);
+  if(M.down.includes(aid)) for(const t in M.as) c.mp[t]=Math.max(0,(c.mp[t]||0)-1);
+  if(!c.mimicOn){ const t=Object.keys(M.as).find(t=>(c.mp[t]||0)>=MIMIC_ON); if(t){ c.mimicOn=t; return {on:t}; } }
+  else if((c.mp[c.mimicOn]||0)<=MIMIC_OFF){ c.mimicOn=null; c.mimicked=true; return {off:true}; }
+  return null;
+}
+/* 擬態中の見た目：七海→地はメガネ、七海→地球人はピンクのリボン、愛莉→天はベレー帽 */
+function mimicLook(id){
+  if(typeof S==='undefined' || !S) return '';
+  const t=S.chars[id] && S.chars[id].mimicOn;
+  if(!t) return '';
+  if(t==='chi') return '<circle cx="26.5" cy="38" r="4.6" fill="none" stroke="#23232b" stroke-width="1.6"/><circle cx="37.5" cy="38" r="4.6" fill="none" stroke="#23232b" stroke-width="1.6"/><path d="M31 38 h2" stroke="#23232b" stroke-width="1.6"/>';
+  if(t==='kyu') return '<path d="M40 24 l8-5 v10z M40 24 l-8-5 v10z" fill="#E77B98"/><circle cx="40" cy="24" r="2.2" fill="#C9567A"/>';
+  if(t==='ten') return '<ellipse cx="32" cy="19" rx="15" ry="6.5" fill="#2E63AD"/><circle cx="26" cy="18" r="2" fill="#fff"/><circle cx="34" cy="16.5" r="1.6" fill="#fff"/><circle cx="40" cy="19.5" r="1.3" fill="#fff"/>';
+  return '';
+}
+
+/* ---------- 物語（章） ---------- */
+const L = (s,t)=>[s,t];
+let CHAPTERS = [
+ {id:'ch1',no:'第1章',title:'るるこが喋った夜',src:'エピローグ／p.128〜131',
+  cond:()=>true,hint:'',
+  lines:[
+   L('n','社会人7年目、5回目の転職。おもしろそうと選んだウェディングプランナーの仕事も、2ヶ月で行き詰まっていた。'),
+   L('nanami','はあ、なんで私はこう協調性がないんだろう……'),
+   L('ruruko','それは、七海が宇宙人だからだよ'),
+   L('nanami','え、宇宙人？　……っていうか今、誰が喋った？'),
+   L('ruruko','ワタシよ、ほらベッドの上。猫はね、宇宙の探査動物なの。夜に窓辺で夜空を見上げてるのは、母星にデータを送ってるから'),
+   L('ruruko','地球が大きく変わる今、地球に住む宇宙人たちが自分の正体を思い出す「時」が来たの。だから伝えにきたわ'),
+   L('ruruko','魂の由来は3つ。天の宇宙人は、地球人の体を借りている宇宙からの留学生。地の宇宙人は、地球に帰化した宇宙人。地球人は、地球で魂が生まれた地元民'),
+   L('n','その夜。次女の野土花と、三女の愛莉もリビングに集まった。'),
+   L('ruruko','ねえ、みんなのスマホの充電って今、何パーセント？'),
+   L('nanami','わ、15パーセントしかないわ！'),
+   L('nodoka','私、今日あんまり使ってなかったから54パーセント'),
+   L('airi','私はいつもバッテリーにつないでるから100パーセントだよ'),
+   L('ruruko','人間も同じなの。充電が少ない人は、本来持っている才能を使えない。20パーセントを切ったら、赤くなっているサインよ'),
+   L('ruruko','属性に合った方法で充電すれば、魂のレベルが上がっていくわ。今日からワタシが見ててあげる'),
+   L('n','【遊び方】朝・昼・夜に1回ずつ、誰と過ごすかを選ぶと、行動の候補が4つ出ます。夜まで終わったら、その日はおしまい。続きは本当の明日に。同じ行動でも、タイプやその日の状態によって充電になったり消耗したりします。どうなるかは、選んでみてのお楽しみ。')
+  ]},
+ {id:'ch2',no:'第2章',title:'天の宇宙人・七海',src:'p.22〜40',
+  cond:s=>s.chars.nanami.lv>=2,hint:'七海の魂レベルを2にする',
+  lines:[
+   L('ruruko','天の宇宙人はね、他の星から魂の形でやってきて、地球の体という器に入った人たちなの'),
+   L('nanami','だからかな。昔から大勢の友達の中にいても、一人の感覚になることがあったの'),
+   L('ruruko','それが天の宇宙人の孤独感。本来ここの住人じゃないっていう、無意識の孤独感ね'),
+   L('nanami','カードの磁気異常も、炊飯器が壊れたのも……もしかして私のせい？'),
+   L('ruruko','魂の動きが活発になると起こりやすいの。天の宇宙人「あるある」ね'),
+   L('nanami','習い事も趣味も続かなくて、ゴールが見えてくると興味がなくなっちゃう'),
+   L('ruruko','人より早く要点をつかめるから、飽きるのも早いの。執着がないのは、これからの時代に活躍できる長所よ'),
+   L('ruruko','天の宇宙人の充電は、宇宙からエネルギーを分けてもらうのが一番。満天の星空、海辺、高い場所がおすすめね')
+  ]},
+ {id:'ch3',no:'第3章',title:'地の宇宙人・野土花',src:'p.42〜65',
+  cond:s=>s.chars.nodoka.lv>=2,hint:'野土花の魂レベルを2にする',
+  lines:[
+   L('n','朝6時40分。ソファーには、屍のように寝ている次女・野土花の姿。'),
+   L('nodoka','七海姉ちゃん、声大きい。昨日帰ってきたの朝の3時で、ここで力尽きたの'),
+   L('ruruko','地の宇宙人は、地球で上手に生きようと思って、エネルギーの供給源を宇宙から地球に変えた宇宙人なの'),
+   L('ruruko','野土花は「深堀り研究タイプ」。「これ！」っていうものを見つけたら、脇目もふらずどこまでも掘っていくわ'),
+   L('nodoka','ゾーンに入ると寝食忘れて没頭しちゃうんだよね。でもあの感じが気持ちいい'),
+   L('ruruko','それから、地の宇宙人は天の宇宙人のサポートをすると、宇宙のエネルギーを分けてもらえるの'),
+   L('nodoka','人の世話をしても、何にも得にならないじゃない'),
+   L('ruruko','ふふ。地の宇宙人は地球と契約しているから、温泉や緑の中で地球から直接もらうのが近道よ'),
+   L('nodoka','温泉！　すぐ行きたいけど、今の研究がちょっと手を離せないんだよね……')
+  ]},
+ {id:'ch4',no:'第4章',title:'地球人・愛莉',src:'p.67〜84',
+  cond:s=>s.chars.airi.lv>=2,hint:'愛莉の魂レベルを2にする',
+  lines:[
+   L('n','夜0時。ピンポーン、ピンポーン、ピンポーン。チャイムが3回。三女の愛莉、23歳だ。'),
+   L('airi','ななみん、のどちゃん聞いてー！'),
+   L('ruruko','地球人は、地球で産声をあげて、何度も転生を繰り返した魂を持つ人。言うなれば「地元民」ね'),
+   L('ruruko','ねえ愛莉。SNSの投稿、20いいねと2000いいね、どっちがいい？'),
+   L('airi','そりゃあ2000いいねでしょ？　普通'),
+   L('ruruko','承認や共感は、地球人のエネルギーになるの'),
+   L('airi','寄り添い力には自信があるわ。友達が彼氏と別れたときとか、一緒に泣けるもの'),
+   L('ruruko','人の痛みを自分のことのように感じられる。感情表現が豊かで優しい。それが地球人なの'),
+   L('ruruko','地球人の充電は、感情が大切。フェスで「楽しい！」って爆発させてもいいし、へこんだときは話を聞いてもらうのがいいわ')
+  ]},
+ {id:'ch5',no:'第5章',title:'次元のはなし（1〜5次元）',src:'p.149〜154',
+  cond:s=>has(s,'ch2','ch3','ch4')&&sumLv(s)>=8,hint:'第2〜4章を読み、三姉妹の魂レベル合計を8にする',
+  lines:[
+   L('ruruko','地球ってね、宇宙の中では比較的若い星なの。中学生くらいをイメージするとわかりやすいかな'),
+   L('ruruko','若い魂がつながる次元、それが「4次元」。天の宇宙人・地の宇宙人は少し古い魂だから、5次元・6次元・7次元につながる人が多いわ'),
+   L('ruruko','でもね、中学生が悪い、社会人が偉いってことじゃないの。その次元を履修している、それだけ'),
+   L('nanami','中学生、キラキラして眩しいわ'),
+   L('ruruko','4次元は感情の次元。愛情も賞賛も、喜びも怒りも、すべての感情をエネルギーに変えられる。共感・承認が完全に満たされて、プライドを捨てられると5次元につながるわ'),
+   L('ruruko','5次元は、がんばったらがんばった分だけ報われるのが当たり前の世界。引き寄せの法則もこの次元。そして、正義感と罪悪感を手放せると、次は6次元'),
+   L('airi','次元を卒業するって、どうやるの？'),
+   L('ruruko','充電が満ちているとき、手放すチャンスがやってくるわ。そのときに選んでみて'),
+   L('n','【解放】充電80%以上・魂レベルが条件を満たすと「卒業イベント」が起きるようになりました。')
+  ]},
+ {id:'ch6',no:'第6章',title:'魂の相性',src:'p.115〜125',
+  cond:s=>has(s,'ch5')&&sumLv(s)>=11,hint:'第5章を読み、魂レベル合計を11にする',
+  lines:[
+   L('ruruko','天の宇宙人と地の宇宙人は、男女間だけじゃなくて同性同士でも相性がいいの'),
+   L('ruruko','特にサポートタイプの地の宇宙人は、天の宇宙人にとってありがたい存在。もたらす系の天の宇宙人と戦略家タイプの地の宇宙人が組むと、三次元で成功しやすいわ'),
+   L('nodoka','へえ、いいことづくめなのね'),
+   L('ruruko','ただ、四角四面タイプの地の宇宙人と天の宇宙人の組み合わせは、ちょっとね。すぐはみ出す天の宇宙人を捕まえて、お説教しちゃうから'),
+   L('nanami','私は、パートナーには少ない言葉で察してほしいし、一緒にいると心地いい人がいいわ'),
+   L('nodoka','私は信頼できるとか、価値観が合うとか、言葉が通じることのほうが大事'),
+   L('airi','大丈夫、愛はもらうものじゃなくて与えるもの'),
+   L('ruruko','合う・合わないは、どっちが正しいかじゃなくて属性の違い。適材適所があるということよ')
+  ]},
+ {id:'ch7',no:'第7章',title:'エネルギーを注ぐ',src:'p.144〜148',
+  cond:s=>has(s,'ch6')&&SIS.some(id=>Object.keys(s.grad).some(k=>k.startsWith(id))),hint:'第6章を読み、誰か1人が次の次元とつながる',
+  lines:[
+   L('nodoka','よく考えたらさ、地球人は感情でエネルギーを与えられるし、自分ももらえる。私たちはもらってばかりだね'),
+   L('ruruko','そんなことないわよ。特に地の宇宙人は「注ぐ」こともできるんだから'),
+   L('ruruko','自分のエネルギーをある対象物に注ぐと、それは対象物を通して地球に注がれるの。自分→対象物→地球→自分、とループで回るわ'),
+   L('nanami','家族が平和で幸せであることにエネルギーを注ぐと、自分→家族→地球→自分と回るのね'),
+   L('ruruko','対象が広くなるほど、巡ってくるエネルギーも大きくなる。天の宇宙人と地の宇宙人が手を組むと最強よ'),
+   L('airi','ねえ、地球人は？'),
+   L('ruruko','地球人は地球人同士で注ぎ合うことが大事なの。人でないものも、使う人のことを想って取り組めば、地球に良い影響があるわ'),
+   L('n','【解放】行動「家族や地球の幸せにエネルギーを注ぐ」が選べるようになりました。「みんなで」選ぶと、七海にもエネルギーが巡ってきます。')
+  ]},
+ {id:'ch8',no:'第8章',title:'次元のはなし（6〜10次元）',src:'p.155〜158',
+  cond:s=>has(s,'ch7')&&sumLv(s)>=17,hint:'第7章を読み、魂レベル合計を17にする',
+  lines:[
+   L('ruruko','6次元は神の領域。思考より直感を使ったほうがスムーズに行くことを知っているけど、まだエゴも少し残っているの'),
+   L('ruruko','やったらやった分だけという等価交換から離れて、自由を謳歌できる場所。二元論と恐怖心を手放すと、7次元が見えてくるわ'),
+   L('ruruko','7次元は凪と平和。感情はかなり薄くなって、スピードが格段に上がるの'),
+   L('ruruko','8次元は悟りの領域。9次元は管理、宇宙全体のバランスを見ているの。10次元は、この宇宙を作った創造主ね'),
+   L('nanami','……ってことは、管理人さんは……'),
+   L('ruruko','ふふふ。地球で生きる上で大事なのは、4・5・6次元くらい。自分が一番心地いい次元とつながっていれば大丈夫'),
+   L('n','【解放】6次元から7次元への卒業イベントが起きるようになりました。')
+  ]},
+ {id:'end',no:'終章',title:'地球の上手な歩き方',src:'p.158',
+  cond:s=>has(s,'ch8')&&SIS.every(id=>s.chars[id].dim>=6),hint:'第8章を読み、三姉妹全員が6次元とつながる',
+  lines:[
+   L('ruruko','ふふふ……これで次元の概要はなんとなくわかったかしら？'),
+   L('ruruko','自分の魂の属性を理解していけば、この地球を楽しく歩けるわ'),
+   L('airi','そうね、姉妹で力を合わせてがんばろうね！'),
+   L('nanami','……いや、そういうのは勘弁してほしい'),
+   L('nodoka','適切な距離感で'),
+   L('ruruko','ここまで見守ってくれたあなたにも、ごほうびよ。あなたの魂に合う神社を教えてあげる'),
+   L('n','【特典】「るるこ図鑑」のページで、あなたの属性に合う神社と、その効能が見られるようになりました。7次元への卒業や、図鑑のコンプリートも目指してみてください。')
+  ]}
+];
+
+/* ---------- 次元の卒業イベント（ゲーム用の書き下ろし／卒業条件は原作 p.152〜156） ---------- */
+let GRAD = {
+ 'airi-4':{need:'ch5',lv:3,to:5,theme:'共感・承認が満たされ、プライドを手放す',title:'4周年の記念日',
+  lines:[L('n','付き合って4周年の記念日。愛莉はまた彼氏とケンカしてしまった。'),
+         L('airi','友達に話を聞いてもらって、だいぶスッキリした。……でも今回は、絶対向こうが悪いと思うんだよね'),
+         L('ruruko','今の愛莉は、共感も承認もたっぷり満たされているわ。さて、どうする？')],
+  choices:[{t:'「私から、先にごめんねって送る」',ok:true},{t:'「向こうが謝るまで、絶対に連絡しない」',ok:false}],
+  okLines:[L('airi','……送っちゃった。あれ、なんか心が軽くなった'),L('ruruko','満たされていると、プライドは自然に手放せるの。おめでとう、5次元とつながったわ')]},
+ 'airi-5':{need:'ch5',lv:5,to:6,theme:'正義感と罪悪感を手放す',title:'金曜の夜の連絡',
+  lines:[L('n','金曜の夜。友達から「今から会えない？」と連絡が来た。愛莉は今週ずっと、誰かの相談に乗ってきた。'),
+         L('airi','断ったら冷たいって思われるかな。困ってる人は助けるべきだし……')],
+  choices:[{t:'「今日は自分を休ませる。また明日ねと返す」',ok:true},{t:'「断るなんてひどい。無理してでも行く」',ok:false}],
+  okLines:[L('airi','「また明日ね」って返したら、「ゆっくり休んで！」だって。なんだ、大丈夫じゃん'),L('ruruko','「こうするべき」と「断ったら悪い」を手放せたわね。6次元へようこそ')]},
+ 'airi-6':{need:'ch8',lv:8,to:7,theme:'二元論と恐怖心を手放す',title:'冷たいお姉ちゃんたち',
+  lines:[L('n','リビング。七海は星の写真を眺め、野土花は論文を読んでいる。愛莉の話は、今日も誰も聞いていない。'),
+         L('airi','お姉ちゃんたち、ホント冷たい！　私が普通で、二人がおかしいんだよ')],
+  choices:[{t:'「どっちが正しいじゃなくて、魂の属性が違うだけ」',ok:true},{t:'「やっぱり私が正しい。二人が変わるべき」',ok:false}],
+  okLines:[L('airi','話を聞いてもらうのは友達に頼めばいいし、お姉ちゃんたちはお姉ちゃんたちのままでいっか'),L('ruruko','正しい・間違いの二つに分けるのをやめたら、そこは7次元。凪と平和の場所よ')]},
+ 'nanami-5':{need:'ch5',lv:5,to:6,theme:'正義感と罪悪感を手放す',title:'6回目の転職',
+  lines:[L('n','ウェディングプランナーになって半年。七海はまた「辞めたい」と思っていた。'),
+         L('nanami','6回目の転職なんて、さすがにダメ人間だよね……。我慢が足りないって、昔からよく言われてたし')],
+  choices:[{t:'「合わない環境なら、受け入れてくれる場所へ移動していい」',ok:true},{t:'「ここで辞めたら負け。もっと我慢するべき」',ok:false}],
+  okLines:[L('nanami','企画の仕事、探してみようかな。考えただけで、わくわくしてきた'),L('ruruko','自分を責める気持ちを手放せたわね。6次元へようこそ')]},
+ 'nanami-6':{need:'ch8',lv:8,to:7,theme:'二元論と恐怖心を手放す',title:'ひらめいた企画',
+  lines:[L('n','新しい職場で、七海のひらめいた企画が会議にかけられることになった。'),
+         L('nanami','理由はないんだけど、絶対おもしろいと思うんだよね。でも、失敗したらどうしよう')],
+  choices:[{t:'「とりあえずやってみる。違ったら引き返せばいい」',ok:true},{t:'「失敗が怖いから、今回は出すのをやめる」',ok:false}],
+  okLines:[L('nanami','成功か失敗か、じゃなくて「やってみたらわかる」でいいんだよね'),L('ruruko','怖さと、白か黒かの二択を手放したのね。7次元、凪と平和の世界よ')]},
+ 'nodoka-5':{need:'ch5',lv:5,to:6,theme:'正義感と罪悪感を手放す',title:'後輩の実験手順',
+  lines:[L('n','研究室。後輩が、野土花から見るとかなり非効率な手順で実験している。'),
+         L('nodoka','データの取り方が雑すぎる。正しいやり方に全部直させないと')],
+  choices:[{t:'「その人のやり方もあり。私は自分の研究を深める」',ok:true},{t:'「間違っているものは、正すのが正義」',ok:false}],
+  okLines:[L('nodoka','……まあ、聞かれたら教えればいいか。私は私の研究'),L('ruruko','どっちが正しいかじゃなくて、属性の違い。正義感を手放せたから、6次元へ進めるわ')]},
+ 'nodoka-6':{need:'ch8',lv:8,to:7,theme:'二元論と恐怖心を手放す',title:'根拠のないひらめき',
+  lines:[L('n','夜中、野土花の頭にふと仮説がひらめいた。でも、裏付けるデータはまだ一つもない。'),
+         L('nodoka','検証もしないで動くなんて、危なっかしくてできない……')],
+  choices:[{t:'「小さく試してみる。直感もデータと同じくらい大事にする」',ok:true},{t:'「データがないものは信じない」',ok:false}],
+  okLines:[L('nodoka','試しにやってみたら、予想以上のデータが出た。直感、案外ばかにできないね'),L('ruruko','思考より直感のほうがスムーズに行くこともある。二択を手放したら、7次元よ')]}
+};
+const GRAD_NG = [L('ruruko','その気持ちも、大事なエネルギーよ。責めなくていいの。また充電が満ちたときに、チャンスは来るわ')];
+
+/* ---------- 満喫ノート（レベル・次元で1枚ずつ解放） ---------- */
+let NOTES = {
+ nanami:[
+  {flag:'kodaFound',koda:true,t:'こだわりポイント',x:'天の宇宙人の根本は、とても繊細で神経質で、こだわりが強い。どこにこだわるかは人それぞれで、そこに触れられるとエネルギーが一気に落ちる。自分で知っていれば、触れさせないように守れる。でも触れさせなさすぎると弱いままなので、信頼できる人にだけ、少しずつ触れてもらって強くしていく。',src:'美奈子さんのお話より'},
+  {lv:3,t:'心のケアには、実は愛情',x:'天の宇宙人は愛情がいらないように見えて、実は地球人以上に愛情が必要。ただし、地球人の先回りする愛情や、地の束縛する愛情ではなく、好奇心や自由に生きたい気持ちを潰さない愛情。',src:'美奈子さんのお話より'},
+  {flag:'mimicked',t:'擬態に気づく',x:'かっこいい地の宇宙人に憧れたり、周りから浮かないように地球人に合わせたりすると、別のタイプのようにふるまうことがある。でもエネルギー源は変わらないから、満喫できない。「私、無理してた」と気づいたほうが本当の自分。',src:'p.160'},
+  {lv:1,t:'直感とインスピレーションの人',x:'口癖は「なんとなく」「それ、おもしろそう」。くじ運がよかったり、0から何かを生み出せたりするのも天の宇宙人。',src:'p.33, 40'},
+  {lv:2,t:'星空で充電する',x:'なるべく明かりの少ない場所で、天の川が見えるくらいの星空をぼーっと見る。',src:'p.132'},
+  {lv:3,t:'飽きっぽさは長所',x:'人より早く要点をつかめるから、飽きるのも早い。執着せず軽やかに次へ行けるのは、これからの時代に活躍できる力。',src:'p.30〜31'},
+  {lv:4,t:'海と高い場所',x:'海辺を歩いて足首までつかる。高い山のてっぺんや、高層階のレストランでランチするのもいい。',src:'p.133'},
+  {lv:5,t:'人混みは充電が満ちてから',x:'充電が少ないときに大勢のイベントへ行くと、他人の感情を四方から受けて傷だらけに。元気なときなら楽しめる。',src:'p.137〜138'},
+  {lv:6,t:'向いている仕事',x:'企画職、コピーライター、コミュニティリーダー、アーティスト、発明家、起業家、デザイナー、作家、漫画家。',src:'p.40'},
+  {lv:7,t:'神社では宇宙とつながる',x:'土地神様に肩入れせず、土地のエネルギーを感じるくらいに。天の宇宙人は宇宙とつながるのが正解。',src:'p.61〜62'},
+  {lv:8,t:'地の宇宙人と組む',x:'サポートタイプの地の宇宙人は、天の宇宙人にとってありがたい存在。ポンコツな自分をフォローしてくれる人がいい。',src:'p.121'},
+  {dim:6,t:'合わない環境は移動していい',x:'今の環境に不満があるなら、自分が受け入れられる環境に移動すればいい。（6次元：正義感と罪悪感を手放した）',src:'p.63, 154'},
+  {dim:7,t:'とりあえずやってみる',x:'ひらめいたらやってみて、違ったら引き返せばいい。（7次元：二元論と恐怖心を手放した）',src:'p.57, 156'}
+ ],
+ nodoka:[
+  {lv:3,t:'心のケアは探求心',x:'地の宇宙人の心を満たすのは、愛情より探求心。「これ楽しそう、もっと掘りたい」と思えるものを1つ見つければいい。',src:'美奈子さんのお話より'},
+  {lv:1,t:'深堀り研究タイプ',x:'「これ！」を見つけたら脇目もふらず掘り続け、その道のプロフェッショナルになっていく。',src:'p.53'},
+  {subNote:true,t:'もう一つのタイプ',x:'',src:''},
+  {lv:2,t:'温泉で充電する',x:'温泉は地球のエネルギーをダイレクトに感じられる。地の宇宙人は吸収率がいいから特におすすめ。',src:'p.134'},
+  {lv:3,t:'緑に囲まれる',x:'山登りや、緑のある場所の散歩。忙しいときは植物を置く、自然の写真や動画を観るだけでも違う。',src:'p.134〜135'},
+  {lv:4,t:'直感は根拠で確かめてから',x:'直感が降りてきたら一度根拠を探しにいく。確信ができたら、現実にするための道筋を考える。',src:'p.56〜57'},
+  {lv:5,t:'天の宇宙人をサポートする',x:'天の宇宙人をサポートすると、宇宙のエネルギーを分けてもらえる。',src:'p.59'},
+  {lv:6,t:'向いている仕事',x:'マーケター、士業、教師、医師、看護師、学者、教授、エンジニア、職人、神職、占い師、農家、料理人。',src:'p.65'},
+  {lv:7,t:'土地神様に好かれる',x:'地球と相思相愛タイプは、地球の土地神様からも好かれる。体のアンテナ感度が高い人は神様と疎通が図れることも。',src:'p.60〜61'},
+  {lv:8,t:'注いだエネルギーは巡ってくる',x:'自分→対象物→地球→自分。対象が広くなるほど、巡ってくるエネルギーも大きくなる。',src:'p.144〜146'},
+  {dim:6,t:'正しさより、適材適所',x:'どっちが正しいかではなく、属性の違い。（6次元：正義感と罪悪感を手放した）',src:'p.58, 154'},
+  {dim:7,t:'直感を信じてみる',x:'思考より直感を使ったほうがスムーズに行くこともある。（7次元：二元論と恐怖心を手放した）',src:'p.155〜156'}
+ ],
+ airi:[
+  {flag:'mimicked',t:'地球人に嫌気がさしたとき',x:'地球人に嫌気がさして、天の宇宙人のようにふるまうことがある。でも愛莉のエネルギー源は、人とのつながりと感情。一人でいるより、気持ちを分け合える人のところへ。',src:'著者さんの考え（書籍外）'},
+  {lv:3,t:'心のケアは愛情',x:'地球人の心のケアは、愛情が一番。地球人の親・家族・パートナー・親友からの愛情でどうにかなる。一人に求めず、何人かに分散してもいい。',src:'美奈子さんのお話より'},
+  {lv:1,t:'共感力の高い地元民',x:'人の痛みや問題を他人事にできない優しさを持っている。それが地球人。',src:'p.73〜79'},
+  {lv:2,t:'共感と承認がエネルギー',x:'「わかるー」と言い合える時間を大切に。承認や共感は地球人のエネルギーになる。',src:'p.76, 84'},
+  {lv:3,t:'感情を爆発させて充電',x:'フェスやスポーツ観戦で「楽しいー！」。勝っても負けても、悔しい・悲しいもエネルギーに変えられる。',src:'p.135〜136'},
+  {lv:4,t:'へこんだら話を聞いてもらう',x:'気が済むまで話を聞いてもらう。できれば、寄り添って全肯定してくれる人に。',src:'p.139'},
+  {lv:5,t:'統計や占いを上手に使う',x:'統計学的なもの（占星術・心理学など）は地球人がベースになっているから、当てはまりやすい。',src:'p.79'},
+  {lv:6,t:'向いている仕事',x:'営業、秘書、インフルエンサー、教師、心理カウンセラー、保育士、介護士、ブライダルプランナー、司会業、イベンター。',src:'p.84'},
+  {lv:7,t:'地球人同士で注ぎ合う',x:'人でないものも、使う人のことを想って取り組めば、地球に良い影響がある。',src:'p.148'},
+  {lv:8,t:'愛は与えるもの',x:'愛はもらうものじゃなくて与えるもの。相手からの愛情を感じにくくても、自分の分を愛せばいい。',src:'p.123'},
+  {dim:5,t:'満たされたら、手放せる',x:'共感・承認が完全に満たされると、プライドを捨てられる。（5次元へ）',src:'p.152'},
+  {dim:6,t:'断っても大丈夫',x:'「こうするべき」と「断ったら悪い」を手放す。（6次元：正義感と罪悪感を手放した）',src:'p.154'},
+  {dim:7,t:'違うだけ',x:'どっちが正しいではなく、魂の属性が違うだけ。（7次元：二元論と恐怖心を手放した）',src:'p.58, 156'}
+ ]
+};
+
+/* ---------- るるこ図鑑（データ送信で管理人レベルが上がると解放） ---------- */
+const ZUKAN = [
+ {lv:1,t:'魂の由来は3つ',src:'はじめに p.4〜5',
+  h:`<dl class="kv"><dt>天の宇宙人</dt><dd>地球人の肉体を借りているだけの、宇宙から地球への留学生</dd><dt>地の宇宙人</dt><dd>なんらかの理由で地球に帰化した宇宙人</dd><dt>地球人</dt><dd>地球で魂が生まれた地元民</dd></dl>`},
+ {lv:2,t:'「天の宇宙人」はこんな人',src:'p.40',
+  h:`<dl class="kv"><dt>見た目</dt><dd>流行にとらわれない／個性的なファッションや派手な色使い</dd><dt>傾向</dt><dd>星空が好き／熱しやすく冷めやすい／猫派が多い／執着が少ない／前言撤回をよくする</dd><dt>苦手</dt><dd>同じことの繰り返し／言われた通りにやること／察すること／やり遂げること</dd><dt>口癖</dt><dd>「なんとなく」「それ、おもしろそう」「もう飽きた」</dd></dl>`},
+ {lv:3,t:'「地の宇宙人」はこんな人',src:'p.65',
+  h:`<dl class="kv"><dt>見た目</dt><dd>シンプル／ベーシック／機能的な服／カチッとして見える</dd><dt>傾向</dt><dd>一度好きになったものはずっと好き／犬派が多い／流行に興味がない／難解なものに惹かれる</dd><dt>苦手</dt><dd>無責任な言動／思いつきだけで動くこと／価値を見出せないこと</dd><dt>口癖</dt><dd>「あきらめたらそこで試合終了」「地に足をつけよう」「手伝いましょうか？」</dd></dl>`},
+ {lv:4,t:'「地球人」はこんな人',src:'p.84',
+  h:`<dl class="kv"><dt>見た目</dt><dd>流行に沿った服装／好感を持たれる服装／笑顔がいいと言われる</dd><dt>傾向</dt><dd>共感されること／注目されること／評価されること／助け合うこと</dd><dt>苦手</dt><dd>孤立すること／感謝されないこと／理詰めされること</dd><dt>口癖</dt><dd>「わかるー」「みんな何て言ってる？」「仲間って大事だよね」</dd></dl>`},
+ {lv:5,t:'天の宇宙人・魂の性質',src:'p.35〜39',
+  h:`<dl class="kv"><dt>もたらす系</dt><dd>地球にない・今必要な技術や思想、概念、アートをもたらす</dd><dt>観察系</dt><dd>気になる人や対象物を観察して、宇宙に報告する</dd><dt>指導系</dt><dd>母星の観念で人を導く。時代が早すぎることも</dd><dt>かき混ぜる系</dt><dd>ショックを起こして地球のエネルギーをかき混ぜ、新陳代謝を促す</dd><dt>観光系</dt><dd>ふらっと観光に来た魂。地球の楽しいことをたくさん経験するのがお役目</dd></dl>`},
+ {lv:6,t:'地の宇宙人の6タイプ',src:'p.51〜63',
+  h:`<dl class="kv"><dt>深堀り研究</dt><dd>脇目もふらず深く掘り、その道のプロに</dd><dt>データ分析</dt><dd>データで地球を理解する。数字や統計が好き</dd><dt>戦略家</dt><dd>分析から筋道の地図を描き、人を動かす</dd><dt>サポート</dt><dd>興味を持った人やプロジェクトを支えたい</dd><dt>地球と相思相愛</dt><dd>地球が好きすぎて地の宇宙人に。土地神様に好かれる</dd><dt>四角四面</dt><dd>正義感が強く、社会常識やルールを重視しすぎる</dd></dl>`},
+ {lv:7,t:'パワースポットの種類',src:'p.140〜142',
+  h:`<p>充電スポット／種拾いスポット／浄化スポット／リセットスポット／ととのいスポット／覚醒スポット。</p><p class="small">種拾いスポットは、新しいアイデアや才能の種が落ちている場所。覚醒スポットは日本にはあまりなく、多いのは浄化スポットやととのいスポット。</p>`},
+ {lv:8,t:'異性の相性',src:'p.119〜124',
+  h:`<div class="tbl-wrap"><table class="tbl"><tr><th></th><th>天の宇宙人<br>女性</th><th>地の宇宙人<br>女性</th><th>地球人<br>女性</th></tr><tr><th>天の宇宙人 男性</th><td>○ or ×</td><td>○</td><td>○</td></tr><tr><th>地の宇宙人 男性</th><td>○</td><td>○</td><td>▲</td></tr><tr><th>地球人 男性</th><td>×</td><td>×</td><td>○</td></tr></table></div>`},
+ {lv:9,needCh:'ch5',t:'次元のはしご（1〜3次元）',src:'p.151',
+  h:`<dl class="kv"><dt>1次元</dt><dd>星の「核」。地球の場合は地球の核</dd><dt>2次元</dt><dd>地球のエネルギーが生み出した精霊のエネルギーがある場所</dd><dt>3次元</dt><dd>肉体や物質がある、この世界。行動の場</dd></dl>`},
+ {lv:10,needCh:'ch5',t:'次元のはしご（4〜5次元）',src:'p.151〜154',
+  h:`<dl class="kv"><dt>4次元</dt><dd>今の一般的な地球人がアクセスできる、感情の次元。すべての感情をエネルギーに変えられる</dd><dt>5次元</dt><dd>がんばった分だけ報われるのが当たり前の世界。引き寄せの法則もここ</dd></dl>`},
+ {lv:11,needCh:'ch8',t:'次元のはしご（6〜7次元）',src:'p.155〜157',
+  h:`<dl class="kv"><dt>6次元</dt><dd>神の領域。等価交換から離れて自由を謳歌できる</dd><dt>7次元</dt><dd>凪と平和。感情が薄くなり、スピードが格段に上がる</dd></dl>`},
+ {lv:12,needCh:'ch8',t:'次元のはしご（8〜10次元）',src:'p.157',
+  h:`<dl class="kv"><dt>8次元</dt><dd>悟りの領域</dd><dt>9次元</dt><dd>管理。宇宙全体のバランスを見ている</dd><dt>10次元</dt><dd>この宇宙を作った創造主</dd></dl><p class="small">……ってことは、管理人さんは？</p>`},
+ {lv:13,t:'エネルギーの貯め方',src:'美奈子さんのお話より（ライブ「エネルギーの貯め方・断捨離ワーク」の要約）',
+  h:`<ul class="ul"><li>いちばん大事なのは自分を知ること。何でエネルギーが上がる・下がる・漏れるかは、人によって違う</li><li>好きなことを探すより、苦手なこと・嫌なことから探すほうが簡単。嫌なことは、やめたほうがいい時と、やったほうがいい時がある</li><li>「めんどくさい」は、エネルギーが足りないサインのことが多い</li><li>心のケア：地球人は愛情、地の宇宙人は探求心。天の宇宙人は、実は地球人以上に愛情が必要</li><li>心のケアは人がいちばん早い。人がいない時は、温泉や好きなこと、感動する映画で涙を流す（自分の悲しみと似た話は避ける）</li><li>一人に求めず、何人かに分散する</li><li>選ぶ・決めるにもエネルギーがいる。足りない時は、任せられる人に任せていい</li></ul>`},
+ {lv:14,t:'断捨離',src:'美奈子さんのお話より（ライブ「エネルギーの貯め方・断捨離ワーク」の要約）',
+  h:`<ul class="ul"><li>紙は念が宿りやすいので、属性に関係なく減らす。思い入れがあるものほど宿りやすい</li><li>天は思い切りがよく、ある日突然ゴミに見えて捨てる。地は集め癖があり、「もったいない」と取っておく</li><li>痩せたら着る服、よれた服や下着、欠けたお皿は手放す。アンティークは人の念が入りやすい</li><li>人間関係も、人を増やす時期と絞る時期をくり返す。耳ざわりのいいことだけ言う人は、動きたい天にはむしろ毒</li></ul>`}
+];
+const srcLabel = t => /美奈子|書籍外|著者さん/.test(t) ? t : '原作 '+t;
+const DIM_NAME = {4:'感情の次元',5:'報われるのが当たり前',6:'神の領域',7:'凪と平和'};
+
+/* ---------- 特典：属性に合う神社（終章クリアで解放）----------
+   ※美奈子さんへのヒアリング後に差し替える。今は枠だけの仮データ
+   name=神社名 / area=都道府県 / effect=効能（チャージ・守り守護・通りを良くする・リセット等）
+   spot=境内のどこがポイントか / offer=おすすめのお供え物 / memo=ひとこと */
+const SHRINE_READY = false; // データが入ったら true にする
+const SHRINES = {
+  ten:[{name:'',area:'',effect:'',spot:'',offer:'',memo:''},{name:'',area:'',effect:'',spot:'',offer:'',memo:''},{name:'',area:'',effect:'',spot:'',offer:'',memo:''}],
+  chi:[{name:'',area:'',effect:'',spot:'',offer:'',memo:''},{name:'',area:'',effect:'',spot:'',offer:'',memo:''},{name:'',area:'',effect:'',spot:'',offer:'',memo:''}],
+  kyu:[{name:'',area:'',effect:'',spot:'',offer:'',memo:''},{name:'',area:'',effect:'',spot:'',offer:'',memo:''},{name:'',area:'',effect:'',spot:'',offer:'',memo:''}]
+};
+const GUIDE_TEXT = '美奈子さんの「属性別 神社・パワースポットガイド」では、もっとたくさんの神社と、境内の本当のポイントを紹介しています。（準備中）';
+
+/* ---------- 宇宙人診断（原作の36問・採点方法そのまま） ---------- */
+const QS = ['さびしい時は1人でいるよりも、人と一緒にいるほうが落ち着く','今流行っているファッションや話題に敏感でそれについて人と話すのが好き','画期的なアイデアやプロジェクトを考える人の「サポート役」になることが多い','芸術の分野や新しいことのコツをつかむのが早くて、評価されることがある','失敗した時にその悔しさを糧にしてがんばれるほうだ','どちらかというと海よりも山のほうが自然と元気になる','家電が壊れたり、クレジットカードなどの磁気異常が起こる','みんなと一緒に何かをやりとげた時の一体感が好き','既存の仕組みを使ってビジネスやアイデアを広げるのが得意','身近な人から、冷たい人だと言われたことがある','チームで「相談や協力」をしながら物事を進めていくのが好きだ','マニュアル化が得意だ','気になったことは、それが周りの人が興味を示さないようなことでも調べ続けられる','どちらかというと、過去の思い出の余韻に浸れるタイプだ','新しい構想を実現するための行動やサポートをするのが得意なほうだ','タワマンの高層階や、東京タワー、飛行機など高い場所が好き','自分が出す意見は人に共感されることが多い','生まれ故郷に定期的に帰ると落ち着く','上から目線だと言われたり、つい人を見下してしまうことがある','人の痛みや悲しみなどに同調して話を聞ける','物事を進める時は、直観もデータなどの根拠も両方大切にするほうだ','直観だけでデータの裏付けがなくても、行動してしまうことが多い','いろいろな人に話を合わせて聞くのが得意','棚ぼた的に勝負に勝っても嬉しくない','社会のルールが理解できず孤立したことがある','つらい時は、人に話を聞いてもらいたい','ルールや規則を守りながらやりたいことを実現することができる','反対されたとしても自分の哲学や美学に反することができない','合理性や美学よりも人の心を大切にするほうだ','プロジェクト全体を見て調整しつつ進めるのが得意','人に合わせて行動するのが苦手','周りの人の考えに同調して意見を決めることができる','コツコツ努力できる','周りに合わせずに自分のペースで突き進んでしまうことがある','いつも計画通り進めるのが得意','宇宙人だと言われたことがある'];
+const QMAP = { ten:[4,7,10,13,16,19,22,25,28,31,34,36], chi:[3,6,9,12,15,18,21,24,27,30,33,35], kyu:[1,2,5,8,11,14,17,20,23,26,29,32] };
+const SAME = {ten:'七海', chi:'野土花', kyu:'愛莉'};
+/* 最終判定：エネルギー源チェック（ゲーム用に書き下ろし・著者さん確認待ち）
+   3タイプの違いは「どこをエネルギー源にしているか」（天＝宇宙／地＝地球／地球人＝人とのつながり・感情）
+   36問は「今の在り方」が出るので、擬態していると別のタイプに出ることがある。最終結果はこちらで判定する */
+const EQS = [
+  {t:'ten', q:'疲れたとき、満天の星空や夜空を見上げると回復する'},
+  {t:'ten', q:'海辺や高い場所に行くと、元気が戻ってくる'},
+  {t:'ten', q:'宇宙や星の話に、なぜか懐かしさを感じる'},
+  {t:'chi', q:'温泉に入ると、体の芯から回復する'},
+  {t:'chi', q:'山や森、緑の中にいると「生きてる」と感じる'},
+  {t:'chi', q:'生まれ育った土地や、なじみの場所に行くと落ち着く'},
+  {t:'kyu', q:'つらいとき、誰かに気持ちを聞いてもらうと元気になる'},
+  {t:'kyu', q:'大勢で盛り上がると、エネルギーがわいてくる'},
+  {t:'kyu', q:'「ありがとう」「わかるー」と言われると、何よりも元気が出る'}
+];
+const SRC_NAME = {ten:'宇宙', chi:'地球', kyu:'人とのつながり・感情'};
+// 36問の結果とエネルギー源が違うときの説明
+const GAP_MSG = {
+  'ten>chi':'エネルギー源は宇宙なのに、ふるまいは地の宇宙人。かっこいい地の宇宙人に憧れて、擬態しているのかもしれません。（原作 p.160）',
+  'ten>kyu':'エネルギー源は宇宙なのに、ふるまいは地球人。周りから浮かないように、地球人に合わせてきたのかもしれません。（原作 p.160）',
+  'kyu>ten':'エネルギー源は人とのつながりなのに、ふるまいは天の宇宙人。地球人に嫌気がさして、天の宇宙人っぽくふるまっているのかもしれません。',
+  'kyu>chi':'エネルギー源は人とのつながりなのに、ふるまいは地の宇宙人。「ちゃんとしなきゃ」と、がんばってきたのかもしれません。',
+  'chi>ten':'エネルギー源は地球なのに、ふるまいは天の宇宙人。今は自由に動きたい時期なのかもしれません。',
+  'chi>kyu':'エネルギー源は地球なのに、ふるまいは地球人。周りに合わせることを優先してきたのかもしれません。'
+};
+
+/* =========================================================
+   子育てモード
+   プレイヤーはお母さん（お父さん）として、三姉妹の子ども時代を育てる
+   目的：①自分と子どものタイプの違いを知って楽になる ②エネルギーの蓄え方と才能の発揮しどころを知る ③特性を知って尊重し合う
+   ※子ども時代の設定・声かけ・子ども用の質問は、原作をもとにしたゲーム用の書き下ろし（著者さん確認待ち）
+   ========================================================= */
+let MODE = 'base';
+const KID_CH = {
+  nanami:{name:'七海',  full:'長女・七海',  type:'ten', sub:'小学生'},
+  nodoka:{name:'野土花',full:'次女・野土花',type:'chi', sub:'小学生'},
+  airi:  {name:'愛莉',  full:'三女・愛莉',  type:'kyu', sub:'幼稚園'},
+  ruruko:{name:'るるこ',full:'ネコ・るるこ',type:null,  sub:'宇宙の探査動物'}
+};
+const KID_ACT = [
+  {id:'k_star', name:'夜空を見に連れて行く', note:'夜だけ', slots:[2], eff:{
+    ten:V(20,'星を見上げる七海の目、キラキラしてるわ。天の子には宇宙のエネルギーが一番のごちそう。'),
+    chi:V(5,'星座の名前を調べてたわ。でも野土花の充電先は地球のほうね。'),
+    kyu:ALL_KYU('みんなで「きれいー！」って言い合えたから、愛莉も大満足。','一人で星を見ても、愛莉は「つまんない」って。地球人の子は、気持ちを分け合いたいの。')}},
+  {id:'k_sea', name:'海に遊びに行く', note:'波打ちぎわで', eff:{
+    ten:V(20,'海も星のエネルギーを吸っているの。七海はずっと波を追いかけてたわ。'),
+    chi:V(10,'貝がらを種類ごとに並べて、野土花は満足そう。'),
+    kyu:V(10,'砂のお城をみんなで作って楽しそうね。')}},
+  {id:'k_onsen', name:'家族で温泉', note:'日帰りで', eff:{
+    ten:V(10,'温泉は地球のエネルギー。天の子にも効くわ。'),
+    chi:V(20,'地の子は温泉の吸収率がいいの。野土花、ふにゃふにゃになってるわ。'),
+    kyu:V(10,'みんなでお風呂、楽しかったわね。')}},
+  {id:'k_park', name:'公園で虫や草花を観察', note:'虫めがねを持って', eff:{
+    ten:V(5,'はじめは夢中だったけど、すぐ別のことを始めたわ。'),
+    chi:V(20,'しゃがみこんで、ずっとアリを観察してる。地の子は自然の中で生き生きするの。'),
+    kyu:ALL_KYU('みんなで「見て見て！」って見せ合って楽しそう。','一人で虫を見ても、愛莉はつまらなそう。')}},
+  {id:'k_friends', name:'友達を家に呼んで遊ぶ', note:'5人集まった', eff:{
+    ten:CROWD, chi:CROWD,
+    kyu:V(20,'みんなでワイワイ！　地球人の子は、人とのつながりで充電されるの。')}},
+  {id:'k_lesson', name:'新しい習い事の体験に行く', note:'体験レッスン', eff:{
+    ten:V(20,'「それ、おもしろそう！」が天の子のエンジン。目が輝いてたわ。'),
+    chi:V(-5,'知らない場所、知らない先生。野土花はずっと固まってたわ。'),
+    kyu:V(10,'新しいお友達ができて嬉しそう。')}},
+  {id:'k_practice', name:'習い事の練習を毎日続けさせる', note:'今日も30分', eff:{
+    ten:V(-15,'同じことの繰り返しは、天の子の苦手分野。七海はもう飽きてるの。'),
+    chi:V(10,'コツコツ積み上げるのは地の子の得意分野ね。'),
+    kyu:C(x=>x.who==='all'?V(10,'みんなで練習なら、愛莉もがんばれるわ。'):V(0,'一人で練習は、ちょっと寂しそう。'))}},
+  {id:'k_homework', name:'決まった時間に宿題をさせる', note:'夕方5時から', eff:{
+    ten:V(-10,'時間で区切られると、七海はやる気がしぼんじゃうの。'),
+    chi:V(15,'決まった手順だと、野土花は安心して取りかかれるわ。'),
+    kyu:V(5,'となりで見ててあげると、がんばれるみたい。')}},
+  {id:'k_zukan', name:'好きな図鑑を一日中読ませる', note:'声をかけずに', eff:{
+    ten:V(10,'楽しそう。でも途中から別の本を読み始めたわ。'),
+    chi:V(20,'声をかけても聞こえないくらい没頭してる。それが地の子の充電なの。'),
+    kyu:V(-10,'誰とも話さない一日は、愛莉にはこたえるの。')}},
+  {id:'k_free', name:'予定を入れずに好きに過ごさせる', note:'今日は自由', eff:{
+    ten:V(20,'思いつくままに動けて、七海は大満足。天の子には余白が必要なの。'),
+    chi:V(-5,'「今日は何するの？」って、予定がないと落ち着かないみたい。'),
+    kyu:ALL_KYU('きょうだいと遊べて楽しそう。','一人で過ごす日は、愛莉にはちょっと寂しいの。')}},
+  {id:'k_talk', name:'今日あったことをじっくり聞く', note:'寝る前に', eff:{
+    ten:V(5,'七海は話が飛び飛び。でも聞いてもらえて嬉しそう。'),
+    chi:V(0,'「別に」で終わったわ。野土花は話すより、図鑑の話のほうがいいみたい。'),
+    kyu:V(20,'話を全部聞いてもらえて、愛莉は満たされたわ。地球人の子のエネルギーは共感なの。')}},
+  {id:'k_sports', name:'運動会の練習（みんなでそろえる）', note:'ダンスの練習', eff:{
+    ten:V(-10,'みんなと同じ動きをそろえるのは、天の子には窮屈なの。'),
+    chi:V(5,'振りつけを正確に覚えるのは得意ね。'),
+    kyu:V(20,'みんなでそろうと一体感があって、愛莉は大好き。')}},
+  {id:'k_craft', name:'工作やお絵描きを自由にさせる', note:'材料だけ用意して', eff:{
+    ten:V(20,'誰も思いつかないものを作ったわ。0から生み出すのは天の子の才能よ。'),
+    chi:V(10,'設計図から描き始めたわ。'),
+    kyu:V(5,'「見て見て！」って見せに来たわ。見てあげてね。')}},
+  {id:'k_tidy', name:'「ちゃんとしなさい」と片付けさせる', note:'おもちゃが散らかってる', eff:{
+    ten:V(-15,'「ちゃんと」が一番苦手なのが天の子。七海、しょんぼりしてるわ。'),
+    chi:V(5,'種類ごとに分けて片付けるのは、むしろ好きみたい。'),
+    kyu:V(0,'言われた通りにはやったけど、ほめてほしそうね。')}},
+  {id:'k_help', name:'お手伝いをお願いする', note:'洗濯物たたみ', eff:{
+    ten:V(-5,'途中で別のことを始めちゃったわ。'),
+    chi:V(10,'きっちり角をそろえてたたんだわ。'),
+    kyu:C(x=>x.r<0.6?V(15,'「ありがとう、助かった！」って言われて、愛莉はとても嬉しそう。'):V(-10,'ありがとうを言いそびれたわね。感謝されないのは、地球人の子には一番つらいの。'))}},
+  {id:'k_game', name:'ゲームの時間をあげる', note:'1時間だけ', eff:{
+    ten:V(10,'新しいゲームなら夢中。でも同じゲームだとすぐ飽きるわね。'),
+    chi:V(10,'攻略法を調べながら、とことんやり込んでるわ。'),
+    kyu:C(x=>x.who==='all'?V(15,'みんなで対戦して大盛り上がり。'):V(0,'一人で遊ぶゲームは、愛莉にはちょっと寂しいみたい。'))}},
+  {id:'k_show', name:'発表会で人前に立たせる', note:'劇の主役', eff:{
+    ten:C(x=>x.r<0.5?V(15,'台本にないアドリブで大拍手！　天の子のひらめきね。'):V(-5,'決められたセリフを言うのが窮屈だったみたい。')),
+    chi:V(-10,'注目されるのは苦手。野土花はぐったりよ。'),
+    kyu:V(20,'みんなに注目されて、愛莉は輝いてたわ。')}},
+  {id:'k_alone', name:'一人の時間をつくってあげる', note:'部屋で好きに', eff:{
+    ten:V(10,'一人の時間で、七海は自分のペースを取り戻せたわ。'),
+    chi:V(10,'誰にも邪魔されずに過ごせて、野土花は満足そう。'),
+    kyu:V(-15,'一人にされると、地球人の子は「置いていかれた」と感じやすいの。')}},
+  {id:'k_shrine', name:'神社にお参りに行く', note:'家族で', bonusData:2, eff:{
+    ten:C(x=>x.r<0.4?V(15,'七海、「ここ何かいる！」って。宇宙とつながる場所だったみたい。'):V(0,'七海は「ここ何がいいの？」って顔。地の子は感じても、天の子はポカーンとする神社もあるの。')),
+    chi:C(x=>x.r<0.6?V(20,'野土花、急に元気になったわ。土地神様に歓迎されたみたい。'):V(5,'今日はピンとこなかったみたい。神社にも相性があるの。')),
+    kyu:C(x=>x.r<0.3?V(15,'途中から急に元気に！　地球人の子に合う神社だったのね。'):V(0,'今日の神社は、愛莉にはあまり響かなかったみたい。'))}},
+  {id:'k_love', name:'何もしていなくても「大好き」と伝える', note:'ぎゅっとして', eff:{
+    ten:V(20,'天の子は、実は地球人以上に愛情が必要なの。いてくれるだけでいい、が一番届くわ。'),
+    chi:V(10,'照れてたけど、ちゃんと届いてるわ。'),
+    kyu:V(20,'存在そのものをほめてもらえて、愛莉は満たされたわ。')}},
+  {id:'k_tears', name:'感動するアニメを一緒に見て泣く', note:'家族で', eff:{
+    ten:TEARS, chi:TEARS, kyu:TEARS}},
+  {id:'k_danshari', name:'プリントやおもちゃを一緒に整理する', note:'いる・いらないを分ける', eff:{
+    ten:V(15,'天の子は思い切りがいいの。「もういらない！」ってバサバサ捨ててスッキリ。'),
+    chi:V(-10,'地の子は集めるのが好き。「もったいない」って、なかなか手放せないの。'),
+    kyu:V(5,'思い出のおもちゃは迷ったけど、プリントは減らせたわ。')}},
+  {id:'k_cat', name:'るること遊ばせる', note:'猫じゃらしで', bonusData:1, eff:{
+    ten:V(10,'天の子は猫派が多いの。七海、ワタシにべったりね。'),
+    chi:V(0,'野土花は犬派なのよね。……別にいいけど。'),
+    kyu:V(5,'かわいいって、なでてくれたわ。')}}
+];
+const KID_ICON = {k_star:'🌌',k_sea:'🌊',k_onsen:'♨️',k_park:'🐜',k_friends:'🧒',k_lesson:'🎹',k_practice:'🔁',k_homework:'📝',k_zukan:'📚',k_free:'🎈',k_talk:'💬',k_sports:'🏃',k_craft:'✂️',k_tidy:'🧹',k_help:'👕',k_game:'🎮',k_show:'🎭',k_alone:'🚪',k_shrine:'⛩️',k_cat:'🐈',k_love:'💗',k_tears:'📺',k_danshari:'🗑️'};
+const KID_SUB_PTS = {k_zukan:{data:1}, k_homework:{square:2}, k_tidy:{square:1}, k_practice:{strat:1,square:1}, k_help:{support:2}, k_talk:{support:1}, k_onsen:{earth:2}, k_park:{earth:2}, k_shrine:{earth:2}, k_sea:{earth:1}, k_game:{data:1,strat:1}, k_sports:{strat:1}};
+const KID_SUB_MOD = {
+  data:{k_zukan:V(25,'データ分析タイプの野土花は、図鑑の数字や記録に夢中ね。'), k_game:V(15,'攻略データを表にまとめ始めたわ。')},
+  strat:{k_game:V(15,'作戦を立てて勝つのが、戦略家タイプの喜びね。'), k_sports:V(10,'みんなの動きを見て、どう並べばいいか考えてたわ。')},
+  support:{k_help:V(20,'サポートタイプの野土花は、役に立てると充電されるの。'), k_talk:V(5,'きょうだいの話なら、聞いてあげるみたい。')},
+  earth:{k_park:V(25,'地球と相思相愛タイプは、自然の中で一番輝くの。'), k_shrine:V(20,'土地神様に好かれる子ね。'), k_onsen:V(25,'地球のエネルギーがまっすぐ入っていくわ。')},
+  square:{k_homework:V(20,'決まった手順が、四角四面タイプの安心なの。'), k_tidy:V(15,'きっちり片付くと気持ちいいみたい。'), k_free:V(-15,'予定のない日は、四角四面タイプには一番落ち着かないの。')}
+};
+const KID_MIMIC = {
+  nanami:{ self:'七海らしい', down:['k_star','k_sea','k_lesson','k_free','k_craft','k_alone'], as:{
+    chi:{up:['k_practice','k_homework','k_tidy','k_help'], label:'いい子を演じている',
+         on:'最近の七海、怒られないように「きちんとした子」を演じているわ。親の期待に合わせて、地の子のふりをしているの。'},
+    kyu:{up:['k_sports','k_friends','k_show'], label:'みんなに合わせている',
+         on:'最近の七海、浮かないように、みんなに合わせているわ。'} }},
+  airi:{ self:'愛莉らしい', down:['k_talk','k_friends','k_sports','k_show','k_help'], as:{
+    ten:{up:['k_alone','k_zukan','k_free'], label:'平気なふりをしている',
+         on:'最近の愛莉、構ってもらえなくて、一人でも平気なふりをしているわ。でも本当は、気持ちを分け合える人を待っているの。'} }}
+};
+const KID_NOTES = {
+  nanami:[
+    {flag:'kodaFound',koda:true,t:'こだわりポイント',x:'天の宇宙人の根本は、とても繊細で神経質で、こだわりが強い。どこにこだわるかは人それぞれで、そこに触れられるとエネルギーが一気に落ちる。自分で知っていれば、触れさせないように守れる。でも触れさせなさすぎると弱いままなので、信頼できる人にだけ、少しずつ触れてもらって強くしていく。',src:'美奈子さんのお話より'},
+    {lv:3,t:'天の子には、たっぷりの愛情を',x:'天の子は、実は地球人以上に愛情が必要。好奇心・可能性・自由に生きたい気持ちを潰さず、盾になって守る。先回りしてあれこれやってあげる過保護とは違う。そこまで満たされると、わがままには育たず、自己肯定感も下がらない。',src:'美奈子さんのお話より'},
+    {flag:'mimicked',t:'いい子を演じていたとき',x:'怒られないように、親の期待に合わせて「きちんとした子」を演じることがある。でもエネルギー源は宇宙。演じている間は、才能が出てこない。',src:'p.160をもとに'},
+    {lv:1,t:'天の子は宇宙からの留学生',x:'地球の体を借りて、宇宙からやってきた魂。みんなの中にいても、理由のない寂しさを感じることがある。',src:'p.22〜26'},
+    {lv:2,t:'充電：星空・海・高い場所',x:'夜空を見上げる、海辺を歩く、高い場所へ行く。宇宙からエネルギーをもらうのが一番。',src:'p.132〜133'},
+    {lv:3,t:'飽きっぽさは理解の速さ',x:'人より早く要点をつかむから、飽きるのも早い。習い事が続かなくても「ダメな子」ではない。何を身につけたか一緒に振り返って、次の好奇心へ。',src:'p.30〜31'},
+    {lv:4,t:'苦手：繰り返し・言われた通り・やり遂げる',x:'「最後までやりなさい」「ちゃんとしなさい」は、天の子が一番しぼむ言葉。',src:'p.40'},
+    {lv:5,t:'才能の出どころ：ひらめき',x:'0から何かを生み出す力、直感、くじ運。自由な時間と材料をあげると才能が光る。',src:'p.33, 40'},
+    {lv:6,t:'向いている道',x:'企画、アーティスト、発明家、起業家、デザイナー、作家、漫画家など。',src:'p.40'}
+  ],
+  nodoka:[
+    {lv:3,t:'地の子の心を満たすのは探求心',x:'「これ、もっと知りたい」と思えるものを1つ見つけられたら、地の子の心は満たされる。「フェアじゃない」と感じたときは、理由をきちんと説明する。',src:'美奈子さんのお話よりをもとに'},
+    {lv:1,t:'地の子は地球に帰化した宇宙人',x:'エネルギーの供給源を宇宙から地球に変えた魂。合理的で、筋トレのようにコツコツ力をつけていく。',src:'p.42〜52'},
+    {subNote:true,t:'もう一つのタイプ',x:'',src:''},
+    {lv:2,t:'充電：温泉・山・緑',x:'温泉や自然の中で、地球から直接エネルギーをもらう。忙しいときは植物を置くだけでも違う。',src:'p.134〜135'},
+    {lv:3,t:'没頭は才能の源',x:'呼んでも聞こえないくらい没頭するのは、深堀り研究タイプの充電。無理に中断させず、区切りを本人に決めさせて。',src:'p.53'},
+    {lv:4,t:'苦手：思いつき・急な予定変更',x:'見通しが立つと安心する。予定は前もって伝える。「なんで？」には一緒に調べて答える。',src:'p.56, 65'},
+    {lv:5,t:'才能の出どころ：とことん調べる力',x:'「これ！」と思ったら、どこまでも深く掘っていく。その道のプロになる力。',src:'p.53'},
+    {lv:6,t:'向いている道',x:'学者、医師、エンジニア、職人、マーケター、料理人など。',src:'p.65'}
+  ],
+  airi:[
+    {flag:'mimicked',t:'平気なふりをしていたとき',x:'構ってもらえない日が続くと、一人でも平気なふりをすることがある。でもエネルギー源は人とのつながり。本当は、気持ちを分け合える人を待っている。',src:'著者さんの考え（書籍外）をもとに'},
+    {lv:3,t:'いてくれるだけで嬉しい',x:'いいことをした時だけほめると、期待になってプレッシャーに。何もしていない時に「いてくれるだけで可愛い」と伝えると、自己肯定感が下がらない。',src:'美奈子さんのお話より'},
+    {lv:1,t:'地球人の子は地球の地元民',x:'地球で何度も生まれ変わってきた魂。共感力が高く、人の痛みを自分のことのように感じる。',src:'p.73〜79'},
+    {lv:2,t:'充電：共感と承認',x:'「わかるー」「すごいね」「ありがとう」が、地球人の子のエネルギー。',src:'p.76, 84'},
+    {lv:3,t:'へこんだら、全部聞く',x:'泣いて帰ってきたら、まず気が済むまで話を聞いて、全肯定する。アドバイスはそのあと。',src:'p.139'},
+    {lv:4,t:'苦手：孤立・感謝されない・理詰め',x:'「一人でできるでしょ」「泣いても解決しない」は、地球人の子が一番しぼむ言葉。',src:'p.84'},
+    {lv:5,t:'才能の出どころ：人をつなぐ力',x:'人の気持ちを汲み取って寄り添う力。みんなを笑顔にし、場をひとつにする。',src:'p.76'},
+    {lv:6,t:'向いている道',x:'教師、保育士、心理カウンセラー、看護・介護、広報、インフルエンサーなど。',src:'p.84'}
+  ]
+};
+const KID_CHAPTERS = [
+ {id:'ch1',no:'第1話',title:'るるこが喋った夜（お母さん編）',src:'エピローグ・p.128〜131をもとに',cond:()=>true,hint:'',
+  lines:[
+   L('n','子どもたちが寝静まった夜。あなたは、今日もまた怒ってしまったことを考えていた。'),
+   L('ruruko','おつかれさま。今日も一日、がんばったわね'),
+   L('n','振り向くと、ネコのるるこがこちらを見ていた。'),
+   L('ruruko','猫はね、宇宙の探査動物なの。ずっとこの家族を見てきたわ'),
+   L('ruruko','三人とも、魂の由来が違うの。七海は宇宙から来た「天の宇宙人」、野土花は地球に帰化した「地の宇宙人」、愛莉は地球生まれの「地球人」'),
+   L('ruruko','違いは、どこからエネルギーをもらっているか。同じことをしても、ある子には充電、ある子には消耗になるの'),
+   L('ruruko','充電が満ちると、その子の才能が光る。でも20%を切ると赤信号よ'),
+   L('ruruko','それから、あなたのかける言葉も大事。同じ言葉でも、届き方がタイプで違うの'),
+   L('n','【遊び方】朝・昼・夜に1回ずつ、誰と何をするかを選びます。1日1回、子どもが話しかけてくるので、声のかけ方を選んでください。「診断」で、あなたとお子さんのタイプも調べられます。')
+  ]},
+ {id:'ch2',no:'第2話',title:'天の子・七海',src:'p.22〜40をもとに',cond:s=>s.chars.nanami.lv>=2,hint:'七海の魂レベルを2にする',
+  lines:[
+   L('n','ピアノ、スイミング、書道。七海の習い事は、どれも3か月で終わった。'),
+   L('nanami','だって、もうわかっちゃったんだもん'),
+   L('ruruko','天の子は、人より早く要点をつかむの。だから飽きるのも早い。それは頭の回転が速い証拠'),
+   L('ruruko','執着がないのは、これからの時代に活躍できる長所よ'),
+   L('ruruko','「最後までやりなさい」より、「何ができるようになった？次は何をやってみたい？」って聞いてあげて')
+  ]},
+ {id:'ch3',no:'第3話',title:'地の子・野土花',src:'p.42〜65, 78をもとに',cond:s=>s.chars.nodoka.lv>=2,hint:'野土花の魂レベルを2にする',
+  lines:[
+   L('n','赤ちゃんのころ、野土花はほとんど笑わなかった。'),
+   L('ruruko','笑う必要性がわかってから笑い始めたのよ。地の子は、とっても合理的なの'),
+   L('n','今日も野土花は、図鑑を抱えて動かない。何度呼んでも返事がない。'),
+   L('ruruko','没頭しているときの地の子は、充電中。それが才能の源なの'),
+   L('ruruko','「いつまで読んでるの！」より、「キリのいいところまで、あと何ページ？」がいいわ')
+  ]},
+ {id:'ch4',no:'第4話',title:'地球人の子・愛莉',src:'p.67〜84をもとに',cond:s=>s.chars.airi.lv>=2,hint:'愛莉の魂レベルを2にする',
+  lines:[
+   L('airi','ママ、見て見てー！'),
+   L('n','愛莉は、よく笑う赤ちゃんだった。今も、一日に何度も「見て見て」がやってくる。'),
+   L('ruruko','地球人の子のエネルギーは、共感と承認。「すごいね」「わかるよ」が何よりの充電なの'),
+   L('ruruko','一人にされると「置いていかれた」と感じやすい。忙しいときは、10分だけでも手を止めて見てあげて')
+  ]},
+ {id:'ch5',no:'第5話',title:'どっちが正しいじゃなくて',src:'p.58, 122をもとに',cond:s=>has(s,'ch2','ch3','ch4')&&sumLv(s)>=9,hint:'第2〜4話を読み、魂レベル合計を9にする',
+  lines:[
+   L('n','夕飯の席。七海は「つまんない」、野土花は「別に」、愛莉は「聞いてよー！」。'),
+   L('ruruko','三人とも、あなたを困らせたいわけじゃないの。エネルギー源が違うだけ'),
+   L('ruruko','どっちが正しいとかはなくて、属性の違い。適材適所があるということよ'),
+   L('ruruko','親子でも同じ。親のタイプのやり方を子どもに当てはめると、すれ違いが起きるの'),
+   L('ruruko','たとえば、きっちりした地の親が、すぐはみ出す天の子をお説教ばかりしていると、子どもは自信をなくしやすいわ'),
+   L('n','【解放】「わが家の取扱説明書」で、あなたとお子さんのタイプの組み合わせのヒントが見られるようになりました。')
+  ]},
+ {id:'end',no:'最終話',title:'わが家の取扱説明書',src:'p.158をもとに',cond:s=>has(s,'ch5')&&SIS.every(id=>s.chars[id].lv>=5),hint:'第5話を読み、三人全員の魂レベルを5にする',
+  lines:[
+   L('ruruko','三人とも、それぞれの才能が光り始めたわね'),
+   L('ruruko','七海はひらめき、野土花はとことん調べる力、愛莉は人をつなぐ力'),
+   L('ruruko','親の仕事は、同じ形に育てることじゃない。それぞれの充電の仕方を知って、満ちたときに才能が出せる場所をつくること'),
+   L('ruruko','がんばってきたあなたにも、ごほうびよ。あなたの魂に合う神社を教えてあげる'),
+   L('n','【特典】「わが家の取説」の下から、るるこ図鑑とあなたに合う神社が見られます。')
+  ]}
+];
+
+/* ---------- 声かけイベント（1日1回） ----------
+   子どもが話しかけてくる。合う言葉なら充電、合わない言葉なら消耗。by＝その言葉を言いがちな親のタイプ */
+const KOE = [
+ {id:'n5',kid:'nanami',say:'学校で「変わってる」って言われた。でも、好きなことやめたくない',
+  ch:[{t:'「みんなに合わせたほうが楽だよ」',d:-15,by:'kyu'},{t:'「先生に相談してみようか」',d:0},{t:'「やめなくていいよ。何かあったら、ママが守るから」',d:15}],
+  why:'美奈子さんのお話では、天の子は実は地球人以上に愛情が必要。好奇心や、自由に生きたい気持ちを潰さず、盾になって守る愛情が届くの。',
+  tip:'先回りしてあれこれやってあげるのではなく、やりたいことを潰さずに守る。そこまで満たされると、わがままには育たないそうです。'},
+ {id:'d5',kid:'nodoka',say:'七海ばっかりずるい！　いつもわたしが後片付け。フェアじゃない！',
+  ch:[{t:'「お姉ちゃんはそういう子だから、あきらめて」',d:-10,by:'ten'},{t:'「細かいこと言わないの」',d:-15,by:'kyu'},{t:'「フェアじゃないって感じたんだね。いつも助かってるよ。理由もちゃんと話すね」',d:15}],
+  why:'地の子は、筋が通っているかを大事にするの。気持ちを受け止めて、理由を説明すると納得できる。',
+  tip:'しっかり者の地の子に頼むのは、その子のトレーニングにもなります。ただ、当たり前にせず「助かってる」と言葉にしてください。'},
+ {id:'a5',kid:'airi',say:'テストで100点とったよ！',
+  ch:[{t:'「すごい！　次も100点とってね」',d:-10,by:'chi'},{t:'「よくがんばったね」',d:5},{t:'「100点もうれしいけど、あなたがいてくれるだけで、ママは嬉しいよ」',d:15}],
+  why:'美奈子さんのお話では、いいことをした時だけほめると、期待になってプレッシャーに。「存在してくれるだけで可愛い」というほめ方だと、自己肯定感が下がらないの。',
+  tip:'結果をほめるのは悪いことではありません。ただ、何もしていない時にも「いてくれて嬉しい」を伝えてみてください。'},
+ {id:'n1',kid:'nanami',say:'ママ、ピアノもうやめたい。つまんない',
+  ch:[{t:'「一度始めたことは、最後までやりなさい」',d:-15,by:'chi'},{t:'「じゃあ、あと1か月だけがんばろうか」',d:0},{t:'「どこまで弾けるようになった？　次は何をやってみたい？」',d:15}],
+  why:'天の子は、人より早く要点をつかむから飽きるのも早いの（p.30〜31）。「最後までやりなさい」は、天の子が一番しぼむ言葉。',
+  tip:'やめる＝ダメではありません。何を身につけたか一緒に振り返ると、その子の好奇心は次へ進めます。'},
+ {id:'n2',kid:'nanami',say:'図工でみんなと違う色をぬったら、先生に注意された',
+  ch:[{t:'「みんなと同じようにしなさい」',d:-15,by:'kyu'},{t:'「先生の言うことは聞こうね」',d:-5},{t:'「その色、なんで選んだの？　おもしろいね」',d:15}],
+  why:'天の子は、人とかぶることが苦手（p.40）。人と違うところに、その子の才能が隠れているの。',
+  tip:'「なんで選んだの？」と理由を聞くと、天の子の発想が言葉になります。'},
+ {id:'n3',kid:'nanami',say:'理由はないけど、今から公園の反対側まで行ってみたい！',
+  ch:[{t:'「理由を説明できないならダメ」',d:-15,by:'chi'},{t:'「明日にしようね」',d:0},{t:'「おもしろそう！　行ってみて、違ったら戻ればいいね」',d:15}],
+  why:'天の子は直感で動くの。「とりあえずやってみて、違ったら引き返せばいい」が天の子の進み方（p.57）。',
+  tip:'危なくない範囲なら、直感に任せてみてください。思わぬ発見を持って帰ってきます。'},
+ {id:'n4',kid:'nanami',say:'友達といっぱい遊んだのに、なんか寂しい',
+  ch:[{t:'「友達いっぱいいるじゃない。ぜいたく言わないの」',d:-15,by:'kyu'},{t:'「みんなと仲良くしなさいね」',d:-5},{t:'「そう感じるときもあるよね。今夜、一緒に星を見ようか」',d:15}],
+  why:'天の子には、理由のない孤独感があるの。遠い星から来た魂だから（p.26）。',
+  tip:'寂しさを否定せずに受け止めて、星空や海など「宇宙に近い場所」に連れて行ってあげてください。'},
+ {id:'d1',kid:'nodoka',say:'（図鑑を読んでいて、呼んでも返事がない）',
+  ch:[{t:'「いつまで読んでるの！　ごはんだってば！」',d:-15,by:'kyu'},{t:'黙って本を取り上げる',d:-10,by:'chi'},{t:'「キリのいいところまで、あと何ページ？」',d:15}],
+  why:'没頭しているときの地の子は、充電中。それが才能の源なの（p.53）。',
+  tip:'中断させるときは、区切りを本人に決めさせると、気持ちよく切り替えられます。'},
+ {id:'d2',kid:'nodoka',say:'友達に「のどかちゃんって冷たい」って言われた',
+  ch:[{t:'「人の気持ちを考えなさい」',d:-15,by:'kyu'},{t:'「もっとお友達と遊びなさい」',d:-5},{t:'「あなたは好きなことを深く知れる子。それでいいよ。同じものが好きな子とは、きっと話が合うよ」',d:15}],
+  why:'地の子は「冷たい」と言われやすいけど、興味の向き方が違うだけ（p.59, 77）。',
+  tip:'「人に興味を持ちなさい」より、好きなことを入り口に人とつながる道を一緒に探してください。'},
+ {id:'d3',kid:'nodoka',say:'急に出かけるって言われても、困る！',
+  ch:[{t:'「わがまま言わないの！」',d:-15,by:'ten'},{t:'「仕方ないでしょ」',d:-5},{t:'「急に変えてごめんね。次からは前の日に伝えるね」',d:15}],
+  why:'地の子は、思いつきだけで動くことが苦手（p.65）。見通しが立つと安心するの。',
+  tip:'予定はなるべく前もって。変更するときは理由も一緒に伝えると、地の子は納得できます。'},
+ {id:'d4',kid:'nodoka',say:'なんで空は青いの？　なんで？　どうして？',
+  ch:[{t:'「そういうものなの」',d:-10,by:'ten'},{t:'「あとでね」',d:-5},{t:'「なんでだろうね。一緒に調べてみよう」',d:15}],
+  why:'地の子は、根拠を探してから確信するタイプ（p.56）。「なんで？」は才能の芽よ。',
+  tip:'答えを知らなくても大丈夫。一緒に調べる時間が、地の子にとって一番の充電です。'},
+ {id:'a1',kid:'airi',say:'（友達とケンカして、泣いて帰ってきた）',
+  ch:[{t:'「そんなことで泣かないの」',d:-15,by:'chi'},{t:'「明日ちゃんと謝りなさいね」',d:-5},{t:'「つらかったね。全部話してごらん」',d:15}],
+  why:'へこんだときの地球人の子は、気が済むまで話を聞いてもらうのが一番（p.139）。',
+  tip:'アドバイスは、気持ちを全部受け止めてから。先に正しさを言うと、心を閉じてしまいます。'},
+ {id:'a2',kid:'airi',say:'ママ、見て見てー！',
+  ch:[{t:'「今忙しいから、あとでね」',d:-15,by:'ten'},{t:'目は離さずに「上手ね」',d:5},{t:'手を止めて「すごいね！　どうやったの？」',d:15}],
+  why:'地球人の子は、注目されることや評価されることが大好き。関心を持たれないことが苦手なの（p.84）。',
+  tip:'忙しいときも、10秒だけ手を止めて見てあげると、地球人の子は満たされます。'},
+ {id:'a3',kid:'airi',say:'お手伝い、やったよ……（気づいてもらえていない）',
+  ch:[{t:'（気づかずにそのまま）',d:-15,by:'ten'},{t:'「ついでに、これもお願い」',d:-5,by:'chi'},{t:'「ありがとう、すっごく助かった！」',d:15}],
+  why:'感謝されないことは、地球人の子が一番つらいこと（p.84）。',
+  tip:'「ありがとう」は、地球人の子にとって一番のエネルギーです。'},
+ {id:'a4',kid:'airi',say:'みんな持ってるから、あのキーホルダーほしい！',
+  ch:[{t:'「よそはよそ、うちはうち」',d:-15,by:'chi'},{t:'「考えておくね」',d:0},{t:'「みんなとおそろいが嬉しいんだね。その気持ちはわかるよ」',d:15}],
+  why:'地球人の子は「みんな」とのつながりを大切にするの（p.84）。買うかどうかの前に、気持ちを受け止めてあげて。',
+  tip:'買う・買わないは別に決めて大丈夫。まず「わかるよ」と気持ちに共感するのが先です。'}
+];
+/* 才能が光る瞬間（充電80%以上で1日を終えると） */
+const TALENT = {
+  nanami:['誰も思いつかない新しい遊びを発明した。きょうだい全員が夢中になってる','学校の自由研究で、先生も驚くアイデアを出した','くじ引きで一等を当てた。直感の強さね'],
+  nodoka:['公園の虫を30種類、全部見分けられるようになった','気になったことを1週間調べ続けて、大人顔負けのノートを作った','家族旅行の計画を、時間ぴったりに組み立てた'],
+  airi:['ケンカしていた友達どうしを仲直りさせた','元気のない友達に気づいて、そっと寄り添っていた','発表会で、会場のみんなを笑顔にした']
+};
+const TALENT_NAME = {nanami:'ひらめき', nodoka:'とことん調べる力', airi:'人をつなぐ力'};
+
+/* お子さんの診断（親が様子を見て答える）。エネルギー源にかかわる質問を各タイプに入れている */
+const CHILD_QS = [
+  {t:'ten',q:'習い事や遊びにすぐ夢中になるけど、すぐ飽きる'},
+  {t:'ten',q:'みんなと同じことをするのを嫌がる'},
+  {t:'ten',q:'理由は言えないけど「なんとなく」で決めることが多い'},
+  {t:'ten',q:'星や宇宙、空の話が好き。夜空を見ると落ち着く'},
+  {t:'ten',q:'大勢の中にいても、一人でぽつんとしていることがある'},
+  {t:'chi',q:'好きなことなら何時間でも続けられる'},
+  {t:'chi',q:'図鑑や数字、ルールのある遊びが好き'},
+  {t:'chi',q:'急な予定変更があると不機嫌になる'},
+  {t:'chi',q:'公園や山、土いじりなど、自然の中で生き生きする'},
+  {t:'chi',q:'「なんで？」「どうして？」と理由を知りたがる'},
+  {t:'kyu',q:'一人だと寂しがり、誰かと一緒にいたがる'},
+  {t:'kyu',q:'「見て見て！」とほめてもらいたがる'},
+  {t:'kyu',q:'人の気持ちに敏感で、もらい泣きをする'},
+  {t:'kyu',q:'みんなが持っているもの、流行りのものを欲しがる'},
+  {t:'kyu',q:'みんなで何かをするとき、一番楽しそうにしている'}
+];
+/* 親のタイプ × 子のタイプ（推測をふくむ。p.120〜124をもとに） */
+const PAIR = {
+  'ten>ten':{h:'似た者どうしで分かり合いやすい。でも、ぶつかると激しくなりやすい（p.120）。', ng:'「好きにすれば」', ok:'「おもしろいね。どうなったか、あとで教えて」'},
+  'ten>chi':{h:'親の思いつきの予定変更が、子どもを疲れさせやすい組み合わせ。', ng:'「今から出かけるよ！」', ok:'「明日はこういう予定だよ」と前もって伝える'},
+  'ten>kyu':{h:'親が一人の時間を大事にするぶん、子どもは寂しさを感じやすい。', ng:'「一人で遊んでて」', ok:'「10分だけ、一緒に遊ぼう」'},
+  'chi>ten':{h:'一番すれ違いやすい組み合わせ。きっちりした親がはみ出す子をお説教ばかりしていると、子どもは自信をなくしやすい（p.122）。', ng:'「最後までやりなさい」「ちゃんとしなさい」', ok:'「どこまでできた？　次は何をやってみたい？」'},
+  'chi>chi':{h:'価値観が近く、言葉が通じやすい（p.124）。効率を求めすぎないように。', ng:'「そのやり方、効率悪いよ」', ok:'子どものペースで深掘りさせて、終わったら成果を一緒に見る'},
+  'chi>kyu':{h:'理詰めは、地球人の子の苦手分野（p.84）。まず気持ちを受け止めてから。', ng:'「泣いても解決しないよ」', ok:'「つらかったね」と気持ちを受け止めてから、一緒に考える'},
+  'kyu>ten':{h:'「みんなと仲良く」「みんなと同じに」が、天の子には窮屈になりやすい。', ng:'「みんなと同じようにしなさい」', ok:'「あなたらしくていいね」'},
+  'kyu>chi':{h:'親の感情表現の豊かさが、地の子には少し重いことも。地の子は理由で納得する。', ng:'「ママ、悲しいよ」', ok:'「こういう理由でお願いしたいの」'},
+  'kyu>kyu':{h:'気持ちを分け合える。ただ、一緒に落ち込みやすい。', ng:'「ママも泣きたいよ」', ok:'気持ちを受け止めたら、一緒に外へ出て人と会って充電する'}
+};
+const TYPE_GUIDE = {
+  ten:{src:'宇宙', charge:'星空・海・高い場所・新しいこと・自由な時間・工作', drain:'同じことの繰り返し・言われた通り・「ちゃんとしなさい」・みんなと同じ', talent:'ひらめき・0から生み出す力・直感'},
+  chi:{src:'地球', charge:'温泉・山や公園の自然・好きなことへの没頭・決まった手順', drain:'急な予定変更・思いつきの行動・意味のわからないこと・注目される場', talent:'とことん調べる力・コツコツ積み上げる力'},
+  kyu:{src:'人とのつながり・感情', charge:'話を聞いてもらう・「ありがとう」「すごいね」・みんなで遊ぶ', drain:'一人にされる・感謝されない・理詰め・関心を持たれない', talent:'人の気持ちを汲み取る力・人をつなぐ力'}
+};
+
+/* ---------- モードの切り替え ---------- */
+let BASE_SET = null;
+function applyMode(m){
+  if(!BASE_SET) BASE_SET = {CH, ACT, ICON, SUB_PTS, SUB_MOD, MIMIC, NOTES, CHAPTERS, GRAD};
+  MODE = m;
+  const K = m==='kids'
+    ? {CH:KID_CH, ACT:KID_ACT, ICON:Object.assign({},BASE_SET.ICON,KID_ICON), SUB_PTS:KID_SUB_PTS, SUB_MOD:KID_SUB_MOD, MIMIC:KID_MIMIC, NOTES:KID_NOTES, CHAPTERS:KID_CHAPTERS, GRAD:{}}
+    : BASE_SET;
+  CH=K.CH; ACT=K.ACT; ICON=K.ICON; SUB_PTS=K.SUB_PTS; SUB_MOD=K.SUB_MOD; MIMIC=K.MIMIC; NOTES=K.NOTES; CHAPTERS=K.CHAPTERS; GRAD=K.GRAD;
+  KEY = m==='kids' ? 'soranoko-kids-v1' : 'soranoko-v1';
+}
+function chooseMode(m){
+  try{ localStorage.setItem('soranoko-mode', m); }catch(e){}
+  applyMode(m);
+  const memo = SAVED_OTHER[m==='kids'?'k':'b'];
+  S = load() || (memo ? Object.assign(newState(),memo) : newState());
+  S.mode = m;
+  if(m==='kids'){ S.kids = S.kids || []; S.koeLog = S.koeLog || []; S.talentLog = S.talentLog || []; }
+  if(!S.cfg){ showSetup(); return; }   // はじめに3人の性別と名前を決める
+  bootState();
+}
+function showTitle(){
+  document.getElementById('tabs').innerHTML='';
+  closeSheet();
+  document.getElementById('app').innerHTML = `<div class="title">
+    <div class="t-ava">${ava('ruruko')}</div>
+    <h1>宇宙の子三姉妹＆ネコ</h1>
+    <p class="small">原作：藤井ミナコ『天の宇宙人☆地の宇宙人 宇宙の子三姉妹＆ネコ』</p>
+    <button class="mode-card" data-mode="base"><span class="mc-ic">🌙</span><span><b>いつものモード</b><br><span class="small">大人になった三姉妹とるるこ。充電して、次元を卒業して、地球を満喫する物語</span></span></button>
+    <button class="mode-card kids" data-mode="kids"><span class="mc-ic">🧸</span><span><b>子育てモード</b><br><span class="small">三姉妹の子ども時代を、あなたが親として育てる。あなたとお子さんのタイプの違いがわかる</span></span></button>
+    <p class="small">それぞれの進み具合は別々に保存されます。あとからいつでも切り替えられます。</p>
+    <button class="btn ghost" data-savecode>🔑 合言葉で続きから</button>
+  </div>`;
+}
+
+/* ---------- 声かけ ---------- */
+function maybeKoe(){
+  if(MODE!=='kids' || S.koePending) return;
+  S.koeDay = S.koeDay || 0;
+  if(S.koeDay===S.day) return;
+  // 1日1回：朝昼は50%、夜は必ず
+  if(S.slot<2 && Math.random()<0.5) return;
+  const awake = SIS.filter(id=>!isDown(S.chars[id]));
+  const used = (S.koeLog||[]).slice(-6).map(x=>x.id);
+  const pool = KOE.filter(k=>awake.includes(k.kid) && !used.includes(k.id));
+  const k = pick(pool.length?pool:KOE.filter(k=>awake.includes(k.kid)));
+  if(!k) return;
+  S.koePending = k.id; S.koeDay = S.day;
+}
+function openKoe(){
+  const k=KOE.find(x=>x.id===S.koePending); if(!k) return;
+  const order = k.ch.map((c,i)=>i).sort(()=>Math.random()-.5);
+  novel(`<div class="eyebrow">💬 声かけ｜${CH[k.kid].name}（${TYPE[CH[k.kid].type].name}の子）</div><h2>どう声をかける？</h2>`,
+    [L(k.kid, k.say)],
+    `<div class="choices">${order.map(i=>`<button data-koe="${i}">${esc(k.ch[i].t)}</button>`).join('')}</div>`);
+}
+function answerKoe(i){
+  const k=KOE.find(x=>x.id===S.koePending); if(!k) return;
+  const c=S.chars[k.kid], before=c.en, choice=k.ch[i];
+  let d=choice.d;
+  if(d<0 && c.en<=40) d=Math.round(d*(c.en<=20?2:1.5));
+  c.en=clamp(c.en+d,0,100);
+  if(c.en<=0) c.until=(S.day+1)*3;
+  if(d>0) addExp(c,d);
+  S.koeLog=S.koeLog||[]; S.koeLog.push({id:k.id, i, good:choice.d>0, day:S.day});
+  if(choice.d>0) bondAdd(k.kid,1,'koe');
+  S.koePending=null; save(); render();
+  const best = k.ch.find(x=>x.d===Math.max(...k.ch.map(y=>y.d)));
+  const mine = S.diag && choice.by===S.diag ? `<div class="unlock">🪞 ${TYPE[S.diag].name}のあなたは、この言葉をつい言いがちかもしれません。</div>` : '';
+  const cls=d>0?'up':d<0?'down':'flat';
+  openSheet(`<div class="eyebrow">💬 声かけの結果</div><h2>${esc(choice.t)}</h2>
+    <div class="res"><div class="res-item" style="--c:${cOf(k.kid)}"><div class="res-faces">${ava(k.kid,moodAt(before))}<span class="arrow">→</span>${ava(k.kid,isDown(c)?'down':moodAt(c.en))}
+      <span class="res-nm"><b>${CH[k.kid].name}</b><span class="small">${c.en}%</span></span><span class="delta ${cls}">${d>0?'+':''}${d}%</span></div>
+      <div class="msg">${ava('ruruko')}<span>${esc(k.why)}</span></div></div>
+    ${choice.d<15?`<div class="unlock">🌱 この子に届きやすい言葉：<b>${esc(best.t)}</b></div>`:''}
+    ${mine}
+    <div class="koe-tip"><b>現実の子育てのヒント</b><br>${esc(k.tip)}</div></div>
+    <div class="foot"><button class="btn" data-close>つづける</button></div>`);
+}
+
+/* ---------- 才能が光る（1日の終わりに、充電80%以上の子） ---------- */
+function talentShine(id){
+  const c=S.chars[id];
+  if(MODE!=='kids' || isDown(c) || c.en<80) return '';
+  S.talentLog=S.talentLog||[];
+  const n=S.talentLog.filter(x=>x.id===id).length;
+  const text=TALENT[id][n%TALENT[id].length];
+  S.talentLog.push({id, day:S.day, text});
+  addExp(c,10);
+  return `✨ 才能が光った（${TALENT_NAME[id]}）：${text}`;
+}
+
+/* ---------- お子さんの診断 ---------- */
+function childType(k){
+  const sc={ten:0,chi:0,kyu:0};
+  CHILD_QS.forEach((x,i)=>sc[x.t]+=Math.max(k.ans[i],0));
+  const max=Math.max(sc.ten,sc.chi,sc.kyu);
+  // 同点のときは、エネルギー源の質問（星空／自然／一人だと寂しい）で決める
+  const top=['ten','chi','kyu'].filter(t=>sc[t]===max);
+  let t=top[0];
+  if(top.length>1){ const e={ten:k.ans[3],chi:k.ans[8],kyu:k.ans[10]}; t=top.sort((a,b)=>(e[b]||0)-(e[a]||0))[0]; }
+  return {t, sc};
+}
+function kidsDiagHtml(){
+  const opts=['当てはまらない','どちらとも','当てはまる'];
+  const kids = (S.kids||[]).map((k,ki)=>{
+    const done=k.ans.filter(v=>v>=0).length;
+    const res = done===CHILD_QS.length ? (()=>{ const r=childType(k); return `<div class="result" style="margin-top:8px"><div class="eyebrow">${esc(k.name||'お子さん')}の魂の由来</div><h2>${TYPE[r.t].name}の子</h2><p class="small" style="margin:4px 0 0">エネルギー源は<b>${TYPE_GUIDE[r.t].src}</b>。同じタイプは${SAME[r.t]}です。</p></div>`; })() : '';
+    return `<div class="kid-box">
+      <div class="kid-head"><label for="kidname${ki}">お名前</label><input id="kidname${ki}" class="kid-name" data-kidname="${ki}" value="${esc(k.name||'')}" placeholder="例：ゆいちゃん" maxlength="12"><button class="btn ghost" data-kiddel="${ki}" style="padding:4px 10px;font-size:12px">削除</button></div>
+      <p class="small" style="margin:6px 0">${done}／${CHILD_QS.length}問。お子さんのふだんの様子を思い浮かべて答えてください。</p>
+      ${res}
+      <div class="list">${CHILD_QS.map((x,i)=>`<div class="q"><p><b>C${i+1}</b>${x.q}</p><div class="opts">${opts.map((o,v)=>`<button class="${k.ans[i]===v?'on':''}" data-kq="${ki}|${i}|${v}">${o}</button>`).join('')}</div></div>`).join('')}</div>
+    </div>`;
+  }).join('');
+  return `<div class="section-h"><h2>お子さんの診断</h2><small>親が様子を見て答える・最大3人</small></div>
+    <p class="lead">お子さんのふだんの様子から、魂の由来を調べます。（ゲーム用の質問です）</p>
+    ${kids}
+    ${(S.kids||[]).length<3?`<button class="btn" data-kidadd style="margin-top:10px">＋ お子さんを追加</button>`:''}`;
+}
+
+/* ---------- わが家の取扱説明書 ---------- */
+function viewFamily(){
+  const me=S.diag;
+  const kids=(S.kids||[]).filter(k=>k.ans.every(v=>v>=0)).map(k=>({name:k.name||'お子さん', t:childType(k).t}));
+  const pairOpen = S.read.includes('ch5');
+  const goodKoe = (S.koeLog||[]).filter(x=>x.good).slice(-5).map(x=>{ const k=KOE.find(y=>y.id===x.id); return k?`<li>${CH[k.kid].name}（${TYPE[CH[k.kid].type].name}）に：${esc(k.ch.find(c=>c.d===15).t)}</li>`:''; }).join('');
+  const talents = (S.talentLog||[]).slice(-5).map(x=>`<li>${CH[x.id].name}：${esc(x.text)}</li>`).join('');
+  const meCard = me ? `<div class="fam-card" style="--c:${TYPE[me].color}"><div class="eyebrow">あなた</div><h3>${TYPE[me].name}</h3>
+      <dl class="kv"><dt>エネルギー源</dt><dd>${TYPE_GUIDE[me].src}</dd><dt>充電になる</dt><dd>${TYPE_GUIDE[me].charge}</dd><dt>才能の出どころ</dt><dd>${TYPE_GUIDE[me].talent}</dd></dl></div>`
+    : `<div class="fam-card locked"><p>まず「診断」で、あなたのタイプを調べてください。</p><button class="btn" data-tab="diag">診断へ</button></div>`;
+  const kidCards = kids.length ? kids.map(k=>{
+    const g=TYPE_GUIDE[k.t], p=me?PAIR[me+'>'+k.t]:null;
+    return `<div class="fam-card" style="--c:${TYPE[k.t].color}"><div class="eyebrow">${esc(k.name)}</div><h3>${TYPE[k.t].name}の子 <span class="small">（${SAME[k.t]}と同じ）</span></h3>
+      <dl class="kv"><dt>エネルギー源</dt><dd>${g.src}</dd><dt>充電になる</dt><dd>${g.charge}</dd><dt>消耗する</dt><dd>${g.drain}</dd><dt>才能の出どころ</dt><dd>${g.talent}</dd></dl>
+      ${p ? (pairOpen ? `<div class="pair"><b>あなた（${TYPE[me].name}）× ${esc(k.name)}（${TYPE[k.t].name}）</b><p>${p.h}</p><p>つい言いがち：<s>${p.ng}</s><br>代わりに：<b>${p.ok}</b></p></div>` : `<div class="pair locked">🔒 組み合わせのヒントは、物語の第5話を読むと開きます</div>`) : ''}
+    </div>`; }).join('')
+    : `<div class="fam-card locked"><p>「診断」でお子さんのタイプを調べると、ここに取扱説明書ができます。</p><button class="btn" data-tab="diag">診断へ</button></div>`;
+  return `<div class="section-h"><h2>わが家の取扱説明書</h2><small>スクショで家族と共有できます</small></div>
+    <p class="lead">3つのタイプの違いは、どこからエネルギーをもらっているか。どっちが正しいではなく、違うだけ。</p>
+    <div class="list" style="margin-top:10px">${meCard}${kidCards}</div>
+    ${goodKoe?`<div class="section-h"><h2>届いた声かけ</h2><small>ゲームで見つけた言葉</small></div><div class="tip" style="--c:var(--ok)"><ul class="ul">${goodKoe}</ul></div>`:''}
+    ${talents?`<div class="section-h"><h2>光った才能</h2></div><div class="tip" style="--c:var(--star)"><ul class="ul">${talents}</ul></div>`:''}
+    <div class="section-h"><h2>親のあなたへ</h2><small>美奈子さんのお話より</small></div>
+    <div class="tip" style="--c:var(--kyu)"><ul class="ul">
+      <li>天の子は、実は地球人以上に愛情が必要。好奇心や自由に生きたい気持ちを潰さず、盾になって守る</li>
+      <li>いいことをした時だけほめると、期待になってプレッシャーに。「いてくれるだけで嬉しい」が自己肯定感を育てる</li>
+      <li>一人で満たそうとしなくていい。パートナー・祖父母・友達に分散する。天の子のサポートは、地の宇宙人が得意</li>
+      <li>選ぶ・決めるにもエネルギーがいる。子育て中にエネルギーが足りないのは当たり前。親のあなたの充電も大事</li>
+      <li>泣ける映画や温泉、好きなこと。心のケアは、属性に関係なく効く方法もある</li>
+    </ul></div>
+    <div style="margin-top:16px"><button class="btn ghost" data-tab="zukan">るるこ図鑑・特典を見る</button></div>`;
+}
+
+/* =========================================================
+   見た目と着せ替え
+   ・はじめに3人それぞれ性別と名前を選ぶ（空欄なら原作の名前）
+   ・服は属性に合ったものから始まり、魂レベルで新しい服・髪型が解放される
+   ・自分の属性に合う服：着たとき+5%、毎晩+5%・経験値+5／合わない服：着たとき-5%、毎晩-3%、着続けるとその服のタイプに擬態が進む
+   根拠：原作の「見た目の特徴」（天 p.40／地 p.65／地球人 p.84）。服ごとの好き嫌いは推測
+   ========================================================= */
+const DEF_NAME = {nanami:'七海', nodoka:'野土花', airi:'愛莉'};
+const HAIR_COLOR = {nanami:'#E6CF9E', nodoka:'#23232b', airi:'#8A5A3C'};
+const HAIRS = {
+  f:[{id:'f_braid',name:'みつあみロング',lv:1},{id:'f_bob',name:'ボブ',lv:1},{id:'f_pony',name:'ポニーテール',lv:1},{id:'f_twin',name:'ツインテール',lv:3},{id:'f_short',name:'ショート',lv:5}],
+  m:[{id:'m_spiky',name:'つんつん',lv:1},{id:'m_bowl',name:'マッシュ',lv:1},{id:'m_curly',name:'くせっ毛',lv:1},{id:'m_neat',name:'さっぱり',lv:3}]
+};
+const DEF_HAIR = {f:{nanami:'f_braid',nodoka:'f_bob',airi:'f_pony'}, m:{nanami:'m_spiky',nodoka:'m_bowl',airi:'m_curly'}};
+// 自分の初期髪型はLv1から使える。ほかの髪型は表のLvで解放
+const hairOpen = (id,h) => h.lv<=S.chars[id].lv || DEF_HAIR[(S.cfg&&S.cfg[id].g)||'f'][id]===h.id;
+function hairPaths(h){
+  return {
+    f_braid:{b:'M15 38 q0-21 17-21 q17 0 17 21 v20 h-5 v-18 h-24 v18 h-5z',f:'M16 35 q3-13 16-13 q13 0 16 13 q-7-6-16-6 q-9 0-16 6z'},
+    f_bob:{b:'M13 42 q0-25 19-25 q19 0 19 25 v6 h-38z',f:'M15.5 33 q2-12 16.5-12 q14.5 0 16.5 12z'},
+    f_pony:{b:'M46 25 q13 4 9 23 q-4-10-11-14z M15 37 q0-20 17-20 q17 0 17 20z',f:'M15.5 35 q2-15 16.5-15 q14 0 16.5 12 q-10-5-21 1 q-6 2-12 2z'},
+    f_twin:{b:'M13 30 q-7 14 -1 28 q5-10 5-24z M51 30 q7 14 1 28 q-5-10-5-24z M15 37 q0-20 17-20 q17 0 17 20z',f:'M16 33 q4-12 16-12 q12 0 16 12 q-8-4-16-4 q-8 0-16 4z'},
+    f_short:{b:'M15 40 q0-23 17-23 q17 0 17 23 v4 h-34z',f:'M16 34 q2-13 16-13 q14 0 16 13 q-6-3-10-3 l-2-4 l-3 4 q-8 0-17 3z'},
+    m_spiky:{b:'M16 36 q0-19 16-19 q16 0 16 19z',f:'M15 32 l3-12 l4 6 l3-9 l4 7 l4-8 l3 8 l4-6 l2 12 q-8-4-14-4 q-7 0-13 6z'},
+    m_bowl:{b:'M14 36 q0-20 18-20 q18 0 18 20z',f:'M15 33 q2-14 17-14 q15 0 17 14z'},
+    m_curly:{b:'M15 37 q-3-20 17-21 q20 1 17 21z',f:'M15 31 q2-6 6-4 q2-6 7-3 q4-5 8-1 q5-3 7 3 q5-1 5 5 q-8-3-17-3 q-9 0-16 3z'},
+    m_neat:{b:'M16 36 q0-19 16-19 q16 0 16 19z',f:'M16 32 q1-12 16-12 q15 0 16 12 q-10-6-22-4 q-6 1-10 4z'}
+  }[h];
+}
+const OUTFITS = [
+  {id:'star',   name:'星柄のTシャツ',        tag:'ten', lv:1, top:'#2E63AD', pat:'star',     fb:'skirt', fbc:'#E6C062', mb:'pants', mbc:'#3a4a6b'},
+  {id:'plain',  name:'無地のシンプルなシャツ', tag:'chi', lv:1, top:'#8FA3A0', pat:'none',     fb:'pants', fbc:'#4a4a52', mb:'pants', mbc:'#4a4a52'},
+  {id:'trend',  name:'流行りのコーデ',        tag:'kyu', lv:1, top:'#F2A7B8', pat:'collar',   fb:'skirt', fbc:'#FFFFFF', mb:'pants', mbc:'#C9B59A'},
+  {id:'hoodie', name:'派手な色のパーカー',    tag:'ten', lv:2, top:'#F2C200', pat:'hood',     fb:'pants', fbc:'#7B4FBF', mb:'pants', mbc:'#7B4FBF'},
+  {id:'work',   name:'機能的なワークジャケット',tag:'chi', lv:2, top:'#7A6A4F', pat:'pockets',  fb:'pants', fbc:'#4a4a52', mb:'pants', mbc:'#4a4a52'},
+  {id:'cute',   name:'好感度コーデ',          tag:'kyu', lv:2, top:'#FFFFFF', pat:'collar',   fb:'skirt', fbc:'#86ADEA', mb:'pants', mbc:'#86ADEA'},
+  {id:'ethnic', name:'民族柄のシャツ',        tag:'chi', lv:3, top:'#C4703A', pat:'ethnic',   fb:'skirt', fbc:'#3a3a3a', mb:'pants', mbc:'#3a3a3a'},
+  {id:'odd',    name:'左右ちがう柄の服',      tag:'ten', lv:3, top:'#2EC4B6', alt:'#FF6B6B', pat:'odd', fb:'pants', fbc:'#222', mb:'pants', mbc:'#222'},
+  {id:'same',   name:'みんなとおそろいの服',  tag:'kyu', lv:3, top:'#3B5BA5', pat:'tie',      fb:'skirt', fbc:'#3B5BA5', mb:'pants', mbc:'#3B5BA5'},
+  {id:'jacket', name:'カチッとしたジャケット',tag:'chi', lv:4, top:'#2F3640', pat:'tie',      fb:'pants', fbc:'#2F3640', mb:'pants', mbc:'#2F3640'},
+  {id:'galaxy', name:'宇宙柄のコート',        tag:'ten', lv:5, top:'#1B2550', pat:'galaxy',   fb:'pants', fbc:'#111', mb:'pants', mbc:'#111'},
+  {id:'idol',   name:'キラキラの衣装',        tag:'kyu', lv:5, top:'#FF8FB1', pat:'sparkle',  fb:'skirt', fbc:'#FFD1E0', mb:'pants', mbc:'#FFFFFF'},
+  {id:'yukata', name:'浴衣',                  tag:'all', lv:6, top:'#2E4E8F', pat:'yukata',   fb:'long',  fbc:'#2E4E8F', mb:'long',  mbc:'#2E4E8F'},
+  {id:'overall',name:'作業用のつなぎ',        tag:'chi', lv:6, top:'#5C7A5C', pat:'pockets',  fb:'pants', fbc:'#5C7A5C', mb:'pants', mbc:'#5C7A5C'},
+  {id:'cape',   name:'七色のマント',          tag:'ten', lv:7, top:'#9B5DE5', pat:'cape',     fb:'pants', fbc:'#222', mb:'pants', mbc:'#222'},
+  {id:'party',  name:'パーティーの正装',      tag:'kyu', lv:7, top:'#C9567A', pat:'sparkle',  fb:'skirt', fbc:'#C9567A', mb:'pants', mbc:'#222'}
+];
+const DEF_OUTFIT = {ten:'star', chi:'plain', kyu:'trend'};
+const outfitOf = id => OUTFITS.find(o=>o.id===((S.look&&S.look[id]&&S.look[id].outfit)||DEF_OUTFIT[CH[id].type]));
+const TAG_STYLE = {ten:'個性的で人とかぶらない服', chi:'シンプルで機能的な服', kyu:'流行に沿った、好感を持たれる服'};
+
+/* 上半身の柄 */
+function patSvg(o){
+  const p=o.pat;
+  if(p==='star') return '<path d="M24 70 l1 2.5 2.6.2-2 1.7.7 2.6-2.3-1.4-2.3 1.4.7-2.6-2-1.7 2.6-.2z M39 82 l1 2.5 2.6.2-2 1.7.7 2.6-2.3-1.4-2.3 1.4.7-2.6-2-1.7 2.6-.2z M30 90 l.8 2 2 .1-1.6 1.3.6 2-1.8-1.1-1.8 1.1.6-2-1.6-1.3 2-.1z" fill="#FFE27A"/>';
+  if(p==='collar') return '<path d="M26 57 l6 6 l6-6 l-2 6 l-4 3 l-4-3z" fill="#fff" stroke="#d9c3cc" stroke-width=".8"/>';
+  if(p==='hood') return '<path d="M20 60 q12 10 24 0 q-2 7-12 8 q-10-1-12-8z" fill="rgba(0,0,0,.15)"/><path d="M29 68 v10 M35 68 v10" stroke="#fff" stroke-width="1.2"/>';
+  if(p==='pockets') return '<rect x="19" y="74" width="9" height="8" rx="1" fill="rgba(0,0,0,.18)"/><rect x="36" y="74" width="9" height="8" rx="1" fill="rgba(0,0,0,.18)"/><path d="M32 58 v40" stroke="rgba(0,0,0,.25)" stroke-width="1"/>';
+  if(p==='ethnic') return '<path d="M16 72 l4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4 M16 86 l4-4 4 4 4-4 4 4 4-4 4 4 4-4 4 4" stroke="#FFE7B0" stroke-width="1.6" fill="none"/>';
+  if(p==='odd') return `<path d="M32 56 q-18 0-18 14 v28 h18z" fill="${o.alt}"/><circle cx="22" cy="74" r="2" fill="#fff"/><circle cx="25" cy="84" r="2" fill="#fff"/><path d="M36 66 h10 M36 74 h10 M36 82 h10 M36 90 h10" stroke="#fff" stroke-width="2"/>`;
+  if(p==='tie') return '<path d="M30 58 h4 l-1 4 l2 18 l-3 4 l-3-4 l2-18z" fill="#C8413A"/><path d="M27 57 l5 5 l5-5" stroke="#fff" stroke-width="1.5" fill="none"/>';
+  if(p==='galaxy') return '<circle cx="21" cy="70" r="1" fill="#fff"/><circle cx="40" cy="66" r="1.3" fill="#fff"/><circle cx="28" cy="84" r="1" fill="#fff"/><circle cx="44" cy="88" r="1" fill="#fff"/><circle cx="35" cy="77" r="4" fill="#E6C062" opacity=".8"/><ellipse cx="35" cy="77" rx="7" ry="1.6" fill="none" stroke="#E6C062" stroke-width=".8"/>';
+  if(p==='sparkle') return '<path d="M22 70 l1 3 l3 1 l-3 1 l-1 3 l-1-3 l-3-1 l3-1z M40 80 l1 3 l3 1 l-3 1 l-1 3 l-1-3 l-3-1 l3-1z M31 90 l.8 2 l2 .8 l-2 .8 l-.8 2 l-.8-2 l-2-.8 l2-.8z" fill="#fff"/>';
+  if(p==='yukata') return '<path d="M24 57 l8 14 l8-14" stroke="#fff" stroke-width="1.5" fill="none"/><rect x="16" y="80" width="32" height="6" fill="#E6C062"/><circle cx="22" cy="70" r="2.5" fill="none" stroke="#fff" stroke-width=".8"/><circle cx="42" cy="92" r="2.5" fill="none" stroke="#fff" stroke-width=".8"/>';
+  return '';
+}
+/* 全身の絵（view='bust'＝丸いアイコン用、'full'＝着せ替え用） */
+function drawChar(id, m, view){
+  const g=(S&&S.cfg&&S.cfg[id]&&S.cfg[id].g)||'f';
+  const hair=(S&&S.look&&S.look[id]&&S.look[id].hair)||DEF_HAIR[g][id];
+  const hp=hairPaths(hair), hc=HAIR_COLOR[id], o=outfitOf(id);
+  const bt = g==='f'?o.fb:o.mb, bc = g==='f'?o.fbc:o.mbc;
+  const cape = o.pat==='cape' ? '<path d="M14 60 q18-8 36 0 l8 52 q-26 6-52 0z" fill="#F15BB5"/><path d="M14 60 q18-8 36 0 l4 26 q-22 4-44 0z" fill="#00BBF9" opacity=".7"/>' : '';
+  const bottom = bt==='skirt' ? `<path d="M15 97 h34 l5 16 h-44z" fill="${bc}"/><rect x="24" y="113" width="5" height="7" fill="var(--skin)"/><rect x="35" y="113" width="5" height="7" fill="var(--skin)"/>`
+    : bt==='long' ? `<path d="M15 97 h34 l2 21 h-38z" fill="${bc}"/>`
+    : `<path d="M16 97 h32 v21 h-14 v-14 h-4 v14 h-14z" fill="${bc}"/>`;
+  const body = `${cape}${bottom}<ellipse cx="26" cy="120" rx="5" ry="2.4" fill="#3a3f52"/><ellipse cx="38" cy="120" rx="5" ry="2.4" fill="#3a3f52"/>
+    <path d="M14 62 q-5 3-5 22 h5z M50 62 q5 3 5 22 h-5z" fill="${o.top}"/><circle cx="11.5" cy="85" r="2.6" fill="var(--skin)"/><circle cx="52.5" cy="85" r="2.6" fill="var(--skin)"/>
+    <path d="M14 70 q0-14 18-14 q18 0 18 14 v28 h-36z" fill="${o.top}"/>${patSvg(o)}<rect x="29" y="50" width="6" height="6" fill="var(--skin)"/>`;
+  // キャラのトレードマーク：七海のベレー帽、野土花のメガネ、愛莉のほっぺ
+  const glasses = '<circle cx="26.5" cy="38" r="4.6" fill="none" stroke="#23232b" stroke-width="1.6"/><circle cx="37.5" cy="38" r="4.6" fill="none" stroke="#23232b" stroke-width="1.6"/><path d="M31 38 h2" stroke="#23232b" stroke-width="1.6"/>';
+  const cheeks = '<circle cx="23" cy="43" r="2.4" fill="#F2A7B8" opacity=".8"/><circle cx="41" cy="43" r="2.4" fill="#F2A7B8" opacity=".8"/>';
+  const beret = '<ellipse cx="32" cy="20" rx="15" ry="6.5" fill="#2E63AD"/><circle cx="26" cy="19" r="2" fill="#fff"/><circle cx="34" cy="17.5" r="1.6" fill="#fff"/><circle cx="40" cy="20.5" r="1.3" fill="#fff"/>';
+  const extra = id==='nodoka'?glasses : id==='airi'&&m!=='good'?cheeks : '';
+  const vb = view==='full' ? '0 8 64 116' : '6 12 52 52';
+  return `<svg viewBox="${vb}" aria-hidden="true"><path d="${hp.b}" fill="${hc}"/>${body}${face(m,extra)}<path d="${hp.f}" fill="${hc}"/>${id==='nanami'?beret:''}${mimicLook(id)}</svg>`;
+}
+
+/* 名前と呼び方（性別・名前の設定を画面の文章に反映） */
+function cfgOf(id){ return (S&&S.cfg&&S.cfg[id]) || {g:'f',name:''}; }
+function rankLabel(id){
+  const g=cfgOf(id).g, order=SIS.indexOf(id);
+  const n = SIS.slice(0,order).filter(x=>cfgOf(x).g===g).length;
+  return (g==='f'?['長女','次女','三女']:['長男','次男','三男'])[n];
+}
+function applyCfg(){
+  [BASE_SET?BASE_SET.CH:CH, KID_CH].forEach(T=>{ SIS.forEach(id=>{
+    const nm=cfgOf(id).name||DEF_NAME[id]; T[id].name=nm; T[id].full=rankLabel(id)+'・'+nm; }); });
+}
+function personalize(html){
+  if(!S || !S.cfg) return html;
+  let out=html;
+  const anyM = SIS.some(id=>cfgOf(id).g==='m');
+  SIS.forEach(id=>{
+    const c=cfgOf(id), nm=c.name||DEF_NAME[id], d=DEF_NAME[id];
+    if(c.g==='m') out=out.split(d+'姉ちゃん').join(nm+'兄ちゃん');
+    out=out.split('ななみん').join(id==='nanami'?nm:'ななみん').split('のどちゃん').join(id==='nodoka'?nm:'のどちゃん');
+    if(nm!==d) out=out.split(d).join(nm);
+  });
+  if(cfgOf('airi').g==='m') out=out.split('彼氏').join('彼女');
+  if(anyM) out=out.split('三姉妹').join('三きょうだい').split('姉妹で').join('きょうだいで');
+  return out;
+}
+
+/* はじめの設定（性別と名前） */
+function showSetup(){
+  document.getElementById('tabs').innerHTML='';
+  S.cfg = S.cfg || {nanami:{g:'f',name:''},nodoka:{g:'f',name:''},airi:{g:'f',name:''}};
+  const rows = SIS.map(id=>{ const c=S.cfg[id];
+    return `<div class="setup-row" style="--c:${cOf(id)}">
+      <div class="ava big">${drawChar(id,'good','bust')}</div>
+      <div class="setup-in"><div class="ty">${TYPE[CH[id].type].name}の${MODE==='kids'?'子':'きょうだい'}（${['1','2','3'][SIS.indexOf(id)]}人目）</div>
+        <div class="seg2"><button class="${c.g==='f'?'on':''}" data-g="${id}|f">女の子</button><button class="${c.g==='m'?'on':''}" data-g="${id}|m">男の子</button></div>
+        <input class="kid-name" data-cfgname="${id}" value="${esc(c.name)}" placeholder="${DEF_NAME[id]}" maxlength="8" aria-label="名前"></div></div>`; }).join('');
+  document.getElementById('app').innerHTML = `<div class="title" style="padding-block:24px 20px">
+    <h1>3人の設定</h1><p class="small">性別と名前を決めてください。名前が空欄なら原作の名前になります。あとから着せ替え画面で変えられます。</p>
+    <div class="list" style="width:100%">${rows}</div>
+    <button class="btn" data-setupgo style="width:100%;padding:12px">この3人ではじめる</button></div>`;
+}
+
+/* 着せ替え */
+function openDress(id){
+  id = id || S.dressOf || 'nanami'; S.dressOf=id;
+  const c=S.chars[id], cf=cfgOf(id), cur=outfitOf(id);
+  const hairs = HAIRS[cf.g].map(h=>{ const open=hairOpen(id,h); const on=((S.look&&S.look[id]&&S.look[id].hair)||DEF_HAIR[cf.g][id])===h.id;
+    return `<button class="dr-item ${on?'on':''}" ${open?`data-hair="${id}|${h.id}"`:'disabled'}>${open?h.name:'🔒 Lv'+h.lv}</button>`; }).join('');
+  const clothes = OUTFITS.map(o=>{ const open=o.lv<=c.lv; const k=id+'-'+o.id, l=(S.learned||{})[k];
+    const mark = l===1?'<span class="lk good">好き</span>': l===-1?'<span class="lk bad">苦手</span>':'';
+    return `<button class="dr-cloth ${cur.id===o.id?'on':''}" ${open?`data-wear="${id}|${o.id}"`:'disabled'}><span class="sw" style="background:${open?o.top:'var(--line)'}"></span><span>${open?o.name:'🔒 魂Lv'+o.lv+'で解放'}</span>${mark}</button>`; }).join('');
+  openSheet(`<div class="eyebrow">いつでも着替えられます（時間は進みません）</div><h2>👗 着せ替え</h2>
+    <div class="seg" style="margin-top:8px">${SIS.map(x=>`<button class="${x===id?'on':''}" style="--c:${cOf(x)}" data-dressof="${x}">${CH[x].name}</button>`).join('')}</div>
+    <div class="dress-stage" style="--c:${cOf(id)}"><div class="dress-fig">${drawChar(id,moodOf(id),'full')}</div>
+      <div class="dress-info"><b>${CH[id].full}</b><span class="small">${TYPE[CH[id].type].name}・魂Lv ${c.lv}</span><span class="small">いま：${cur.name}</span>
+      <div class="seg2" style="margin-top:6px"><button class="${cf.g==='f'?'on':''}" data-g="${id}|f">女の子</button><button class="${cf.g==='m'?'on':''}" data-g="${id}|m">男の子</button></div>
+      <input class="kid-name" data-cfgname="${id}" value="${esc(cf.name)}" placeholder="${DEF_NAME[id]}" maxlength="8" aria-label="名前" style="margin-top:6px"></div></div>
+    <p class="small" style="margin:10px 0 4px"><b>服</b>　好きな服を着ると充電がたまりやすく、苦手な服を着続けると疲れて、そのタイプに擬態していきます。</p>
+    <div class="dr-grid">${clothes}</div>
+    <p class="small" style="margin:10px 0 4px"><b>髪型</b></p>
+    <div class="dr-row">${hairs}</div>
+    <p class="small" style="margin:12px 0 4px"><b>3人からのあなたの呼び名</b></p>
+    <input class="kid-name" data-pnamein value="${esc(S.pname||'')}" placeholder="あなた" maxlength="12" aria-label="あなたの呼び名">
+    <div class="foot"><button class="btn" data-close>とじる</button></div>`);
+}
+function wear(id, oid){
+  S.look=S.look||{}; S.look[id]=S.look[id]||{};
+  if(S.look[id].outfit===oid) return;
+  S.look[id].outfit=oid;
+  const o=OUTFITS.find(x=>x.id===oid), c=S.chars[id], t=CH[id].type;
+  S.wearDay=S.wearDay||{};
+  let msg='';
+  // 着たときの反応は1日1回まで
+  if(S.wearDay[id]!==S.day){
+    S.wearDay[id]=S.day;
+    S.learned=S.learned||{};
+    if(o.tag===t){ c.en=clamp(c.en+5,0,100); S.learned[id+'-'+oid]=1; msg=`「この服、好き！」 ${TYPE_STYLE_MSG(t)}（+5%）`; }
+    else if(o.tag!=='all'){ c.en=clamp(c.en-5,0,100); S.learned[id+'-'+oid]=-1; msg=`${TAG_STYLE[o.tag]}は、${CH[id].name}にはしっくりこないみたい。着続けると、疲れてくるわ（-5%）`; }
+    else msg='よく似合ってるわね。';
+  }
+  save(); render(); openDress(id);
+  if(msg){ const st=document.querySelector('.dress-stage'); if(st) st.insertAdjacentHTML('afterend', `<div class="unlock" style="margin-top:8px">${ava('ruruko')} ${esc(msg)}</div>`); }
+}
+const TYPE_STYLE_MSG = t => ({ten:'人とかぶらない服は、天のエネルギーを上げるの。', chi:'シンプルで機能的な服は、地の子を落ち着かせるの。', kyu:'みんなに好かれる服は、地球人の子を元気にするの。'})[t];
+/* 1日の終わり：服の効果 */
+function outfitNight(id){
+  const c=S.chars[id], o=outfitOf(id), t=CH[id].type;
+  if(o.tag===t){ c.en=clamp(c.en+5,0,100); addExp(c,5); return `👗 好きな服で一日ごきげん（+5%）`; }
+  if(o.tag==='all') return '';
+  c.en=clamp(c.en-3,0,100);
+  if(MIMIC[id] && MIMIC[id].as[o.tag]){ c.mp=c.mp||{}; c.mp[o.tag]=Math.min(6,(c.mp[o.tag]||0)+1);
+    if(!c.mimicOn && c.mp[o.tag]>=MIMIC_ON){ c.mimicOn=o.tag; return `👗 しっくりこない服を着続けて、擬態モードに（${MIMIC[id].as[o.tag].label}）（-3%）`; } }
+  return `👗 しっくりこない服で、ちょっと窮屈（-3%）`;
+}
+
+/* ---------- 状態（進み具合） ---------- */
+let KEY = 'soranoko-v1';
+function newState(){
+  return { v:1, day:1, slot:0,
+    chars:{ nanami:{en:15,lv:1,exp:0,dim:5,loop:0}, nodoka:{en:54,lv:1,exp:0,dim:5,loop:0}, airi:{en:100,lv:1,exp:0,dim:4,loop:0} },
+    cat:{data:0,lv:1,exp:0}, items:{}, login:null, medals:0, evGot:{}, read:[], grad:{}, diag:null, ans:Array(36).fill(-1), eans:Array(9).fill(-1),
+    who:'nanami', tab:'home', noteOf:'nanami', resetArm:false };
+}
+let S;
+function load(){ try{ const raw=localStorage.getItem(KEY); if(raw){ const o=JSON.parse(raw); if(o&&o.v===1) return Object.assign(newState(),o); } }catch(e){} return null; }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+/* ---------- 続きから遊ぶための保存（自動保存＋合言葉） ---------- */
+// この端末のブラウザに保存できるかを、起動時に一度だけ確かめる
+const STORE_OK = (()=>{ try{ localStorage.setItem('soranoko-test','1'); const ok=localStorage.getItem('soranoko-test')==='1'; localStorage.removeItem('soranoko-test'); return ok; }catch(e){ return false; } })();
+// ブラウザに「この保存は消さないで」とお願いする（対応しているブラウザだけ）
+try{ navigator.storage && navigator.storage.persist && navigator.storage.persist(); }catch(e){}
+
+// 合言葉＝2つのモードの進み具合をまとめて文字にしたもの。別のスマホでも続きから遊べる
+const b64u = u8=>{ let t=''; u8.forEach(x=>t+=String.fromCharCode(x)); return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
+const unb64u = t=>{ t=t.replace(/-/g,'+').replace(/_/g,'/'); while(t.length%4) t+='='; return Uint8Array.from(atob(t),c=>c.charCodeAt(0)); };
+async function zip(u8, mode){ const cs=new (mode==='z'?CompressionStream:DecompressionStream)('deflate-raw'); return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(cs)).arrayBuffer()); }
+function allSaves(){
+  const o={m:MODE};
+  // いま遊んでいるモードは画面の最新の状態、もう一方はブラウザに残っている分
+  const other = MODE==='kids'?'soranoko-v1':'soranoko-kids-v1';
+  o[MODE==='kids'?'k':'b'] = S;
+  try{ const r=localStorage.getItem(other); if(r) o[MODE==='kids'?'b':'k']=JSON.parse(r); }catch(e){}
+  if(MODE==='kids' && SAVED_OTHER.b && !o.b) o.b=SAVED_OTHER.b;
+  if(MODE!=='kids' && SAVED_OTHER.k && !o.k) o.k=SAVED_OTHER.k;
+  return o;
+}
+const SAVED_OTHER = {};   // 保存できない環境で、合言葉から読み込んだもう一方のモード
+async function makeCode(){
+  const raw = new TextEncoder().encode(JSON.stringify(allSaves()));
+  if(window.CompressionStream){ try{ return 'SORA1-'+b64u(await zip(raw,'z')); }catch(e){} }
+  return 'SORA0-'+b64u(raw);
+}
+async function readCode(code){
+  code = String(code).replace(/\s+/g,'');
+  const m = code.match(/^SORA([01])-([A-Za-z0-9_-]+)$/); if(!m) throw new Error('form');
+  let u8 = unb64u(m[2]);
+  if(m[1]==='1') u8 = await zip(u8,'u');
+  const o = JSON.parse(new TextDecoder().decode(u8));
+  if(!o || !(o.b||o.k)) throw new Error('empty');
+  return o;
+}
+async function openSaveSheet(){
+  const inGame = !!(S && S.cfg);
+  openSheet(`<div class="eyebrow">💾 続きから遊ぶために</div><h2>合言葉</h2>
+    <p class="small">${STORE_OK?'進み具合は、このスマホのブラウザに自動で保存されています。スマホを閉じても、同じブラウザで開けば続きから遊べます。':'<b>いま開いている画面では、自動保存ができません。</b>遊び終わる前に、下の合言葉をコピーしてメモに残してください。'}</p>
+    ${inGame?`<h3 style="margin-top:14px">この合言葉を控える</h3>
+    <p class="small">別のスマホやブラウザで開いたとき、ブラウザの保存が消えたときに、この合言葉で続きから遊べます。メモアプリやLINEの自分用トークに貼っておくと安心です。</p>
+    <textarea id="savecode" readonly rows="4" style="width:100%;font-size:11px;word-break:break-all">作っています…</textarea>
+    <button class="btn" data-copycode>📋 合言葉をコピー</button> <span id="copymsg" class="small"></span>`:''}
+    <h3 style="margin-top:18px">合言葉で続きから</h3>
+    <p class="small">控えておいた合言葉を貼りつけてください。${inGame?'<b>いまの進み具合は、合言葉の時点に置きかわります。</b>':''}</p>
+    <textarea id="loadcode" rows="3" style="width:100%;font-size:11px" placeholder="SORA1-…"></textarea>
+    <button class="btn ghost" data-loadcode>🔑 この合言葉で続きから</button> <span id="loadmsg" class="small"></span>
+    <div class="foot"><button class="btn ghost" data-close>とじる</button></div>`);
+  if(inGame){ save(); S.codeDay=S.day; save(); const t=document.getElementById('savecode'); if(t) t.value=await makeCode(); }
+}
+async function copyCode(){
+  const t=document.getElementById('savecode'), msg=document.getElementById('copymsg'); if(!t) return;
+  try{ await navigator.clipboard.writeText(t.value); msg.textContent='コピーしました'; }
+  catch(e){ t.focus(); t.select(); try{ document.execCommand('copy'); msg.textContent='コピーしました'; }catch(e2){ msg.textContent='長押しで全選択してコピーしてください'; } }
+}
+async function loadCode(){
+  const t=document.getElementById('loadcode'), msg=document.getElementById('loadmsg');
+  let o; try{ o = await readCode(t.value); }catch(e){ msg.textContent='合言葉が読み取れませんでした。最初から最後まで貼れているか確かめてください'; return; }
+  try{ if(o.b) localStorage.setItem('soranoko-v1', JSON.stringify(o.b)); if(o.k) localStorage.setItem('soranoko-kids-v1', JSON.stringify(o.k)); }catch(e){}
+  SAVED_OTHER.b=o.b; SAVED_OTHER.k=o.k;
+  const m = (o.m && o[o.m==='kids'?'k':'b']) ? o.m : (o.b?'base':'kids');
+  try{ localStorage.setItem('soranoko-mode', m); }catch(e){}
+  closeSheet(); applyMode(m);
+  S = Object.assign(newState(), m==='kids'?o.k:o.b); S.mode=m;
+  if(m==='kids'){ S.kids=S.kids||[]; S.koeLog=S.koeLog||[]; S.talentLog=S.talentLog||[]; }
+  save();
+  if(!S.cfg){ showSetup(); return; }
+  bootState();
+}
+
+const has = (s,...ids)=>ids.every(i=>s.read.includes(i));
+const sumLv = s=>SIS.reduce((a,id)=>a+s.chars[id].lv,0);
+const needExp = lv=>25+12*lv;
+const MAXLV = 10, CAT_NEED = 6, CAT_MAX = ZUKAN.length;
+const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
+const unlockedCh = s=>CHAPTERS.filter(c=>c.cond(s)).map(c=>c.id);
+const noteOpen = (s,id,n)=> n.flag ? !!s.chars[id][n.flag] : n.subNote ? !!s.chars[id].sub : n.lv ? s.chars[id].lv>=n.lv : s.chars[id].dim>=n.dim;
+const noteShow = (s,id,n)=> n.koda ? Object.assign({},n,{t:'こだわりポイント：'+KODA[s.koda].name}) : n.subNote && s.chars[id].sub ? {t:'深堀り研究 × '+SUBTYPES[s.chars[id].sub].name, x:SUBTYPES[s.chars[id].sub].x, src:SUBTYPES[s.chars[id].sub].src} : n;
+const notesOf = (s,id)=>NOTES[id].filter(n=>noteOpen(s,id,n));
+const esc = t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+
+/* 卒業イベントが起きる条件を満たしているか */
+function gradInfo(id){
+  const c=S.chars[id], g=GRAD[id+'-'+c.dim];
+  if(!g) return null;
+  return { g, ready: S.read.includes(g.need) && c.lv>=g.lv && c.en>=80 && !c.mimicOn };  // 擬態中は本来の自分ではないので卒業できない
+}
+
+/* ---------- 行動したときの計算 ---------- */
+function effectFor(a, id){
+  const t=CH[id].type, c=S.chars[id];
+  let e=a.eff[t];
+  if(id==='nodoka' && c.sub && SUB_MOD[c.sub][a.id]) e=SUB_MOD[c.sub][a.id];  // タイプが決まったあとの効果
+  if(e.cond) e=e.f({c, who:S.who, r:Math.random()});
+  e=Object.assign({},e);
+  // 天の宇宙人は飽きっぽい：前回と同じ行動はマイナスになる（原作 p.30）
+  if(t==='ten' && c.last===a.id && e.d>0){ e.d=-5; e.exp=0; e.msg='また同じこと？　七海はもう飽きちゃったみたい。天の宇宙人は同じことの繰り返しが苦手なの。'; }
+  // 七海のこだわりポイントに触れると、エネルギーが一気に落ちる
+  if(id==='nanami' && S.koda && KODA[S.koda].acts.includes(a.id)){ e.d-=10; e.msg+=' '+KODA[S.koda].hit+'触れられると、エネルギーが一気に落ちるわ。'; e.koda=true; }
+  // 毎回少しだけ増減をゆらす
+  if(Math.abs(e.d)>=10 && !a.pour) e.d += Math.floor(Math.random()*5)-2;
+  // 元気がないときは、マイナスのダメージが大きくなる（40%以下で1.5倍、20%以下で2倍）
+  if(e.d<0 && !a.pour && c.en<=40){
+    e.d = Math.round(e.d*(c.en<=20?2:1.5));
+    e.msg += ' 元気がないときは、ダメージも大きくなるの。';
+  }
+  return e;
+}
+function addExp(c, n){
+  const ups=[]; c.exp+=n;
+  while(c.lv<MAXLV && c.exp>=needExp(c.lv)){ c.exp-=needExp(c.lv); c.lv++; ups.push(c.lv); }
+  if(c.lv>=MAXLV) c.exp=0;
+  return ups;
+}
+function doAct(aid){
+  if(isRestDay()) return;   // 今日はもうおしまい
+  const a=ACT.find(x=>x.id===aid);
+  const targets = S.who==='all' ? SIS.filter(id=>!isDown(S.chars[id])) : [S.who];
+  const beforeCh = unlockedCh(S);
+  const beforeNotes = Object.fromEntries(SIS.map(id=>[id,notesOf(S,id).length]));
+  const results = targets.map(id=>{
+    const c=S.chars[id]; const before=c.en; let e=effectFor(a,id);
+    let exp = e.exp!=null ? e.exp : Math.max(e.d,0);
+    const low = c.en<=20 && exp>0;
+    if(low) exp=Math.ceil(exp/2);
+    let msg=e.msg, loop=e.loop||0;
+    if(a.pour && id==='nanami' && S.who==='all'){ loop=18; msg+=' 今日は野土花と一緒だから、明日の朝に巡ってくるわ。'; }
+    c.en = clamp(c.en+e.d,0,100);
+    c.loop += loop;
+    c.last = a.id;
+    let mim=null;
+    if(MIMIC[id]){
+      if(c.mimicOn && exp>0){ exp=Math.ceil(exp/2); msg+=` ……でも、本来の${CH[id].name}じゃないから、満喫しきれてないわね。`; }
+      mim = mimicStep(c, a.id, id);
+    }
+    if(id==='nodoka' && !c.sub && SUB_PTS[a.id]){ c.tp=c.tp||{}; for(const k in SUB_PTS[a.id]) c.tp[k]=(c.tp[k]||0)+SUB_PTS[a.id][k]; }
+    const ups = addExp(c,exp);
+    let kodaNew=false;
+    if(e.koda && !c.kodaFound){ c.kodaFound=true; kodaNew=true; }
+    return {id,d:e.d,exp,msg,low,ups,before,mim,kodaNew};
+  });
+  S.cat.data += targets.length + (a.bonusData||0);
+  const present = maybePresent();
+  // 誰と過ごしたかを記録（1日の終わりの反応に使う）
+  S.today = S.today || {};
+  targets.forEach(id=>S.today[id]=(S.today[id]||0)+1);
+  if(S.who==='all') S.today.all=(S.today.all||0)+1;
+  // 充電が0%になったらダウン（原作 p.130「まったく動かなくなる」）
+  const downed = results.filter(r=>S.chars[r.id].en<=0).map(r=>r.id);
+  downed.forEach(id=>{ S.chars[id].until=(S.day+1)*3; results.find(r=>r.id===id).down=true; }); // 行動中のダウン → 翌朝に復活
+  maybeKoe();   // 子育てモード：1日1回、子どもが話しかけてくる
+  // なかよし度（うれしいお世話は1日2回まで）と思い出アルバム
+  results.forEach(r=>{ const nm=CH[r.id].name;
+    if(r.d>0) bondAdd(r.id,1,'care',2);
+    r.ups.filter(l=>[3,5,7,10].includes(l)).forEach(l=>album('⭐',`${nm}が魂Lv${l}に`));
+    if(r.down) album('💤',`${nm}がはじめてダウン。ゆっくり休んだ`,'down-'+r.id);
+    if(r.mim&&r.mim.on) album('🥸',`${nm}がはじめて擬態モードに`,'mim-'+r.id);
+    if(r.kodaNew) album('🔎',`七海のこだわりポイントを知った`);
+  });
+  GREETING=null;
+  // 時間を進める
+  const {revived, dayEnd} = passTime();
+  const newCh = unlockedCh(S).filter(x=>!beforeCh.includes(x));
+  const newNotes = SIS.flatMap(id=>notesOf(S,id).slice(beforeNotes[id]).map(n=>({id,n})));
+  save(); render();
+  showResult(a,results,dayEnd,newCh,newNotes,revived,present);
+}
+/* 時間を1つ進める。ダウン中のキャラは休み、翌朝（夜のダウンは翌日の昼）に20%で復活 */
+function passTime(){
+  let dayEnd=null;
+  if(S.slot===2) dayEnd=endDay();   // 夜が終わる → 1日の終わり（endDayの中で翌朝に進む）
+  else S.slot++;
+  // 復活の時刻が来たキャラは20%で起きる
+  const revived=[];
+  SIS.forEach(id=>{ const c=S.chars[id];
+    if(c.until && c.until<=NOW()){ c.until=0; c.en=20; revived.push(id); } });
+  return {revived, dayEnd};
+}
+/* みんなダウンしているときは、見守って時間だけ進める */
+function skipTime(){
+  if(isRestDay()) return;
+  const {revived, dayEnd} = passTime();
+  save(); render();
+  showResult({name:'みんな眠っている……'},[],dayEnd,[],[],revived);
+}
+const REVIVE = {
+  nanami:'宇宙からのエネルギーが届いて、七海が目を覚ましたわ。',
+  nodoka:'地球に充電してもらって、野土花が起き上がったわ。',
+  airi:'友達が心配して来てくれて、愛莉が元気を取り戻したわ。'};
+function endDay(){
+  const td = S.today || {};
+  const rows = SIS.map(id=>{
+    const c=S.chars[id]; const before=c.en; let note='';
+    if(isDown(c)) return {id,before,after:c.en,back:0,note:'ダウン中。お休みしています'};
+    // 1日一度も選ばれなかったときの反応は、属性で違う
+    if(!td[id]){
+      if(id==='nanami'){ if(MODE==='kids'){ c.en=clamp(c.en-8,0,100); note='平気な顔をしていたけど、実は寂しかったみたい。天の子は、地球人以上に愛情が必要なの（-8%）'; } else note='一人の時間を満喫していたみたい（変化なし）'; }
+      if(id==='nodoka'){ c.en=clamp(c.en+5,0,100); note=MODE==='kids'?'一人で図鑑に没頭して、自分で充電していた（+5%）':'勝手に研究に没頭して、自分で充電していた（+5%）'; }
+      if(id==='airi'){ c.en=clamp(c.en-10,0,100); note='誰にも構ってもらえなくて、すねている（-10%）'; }
+    }
+    // 七海は「みんなで」が続くと合わせ疲れ（診断Q31「人に合わせて行動するのが苦手」）
+    if(id==='nanami' && (td.all||0)>=2){ c.en=clamp(c.en-8,0,100); note='みんなに合わせ続けて、ちょっと疲れたみたい（-8%）'; }
+    const ow = outfitNight(id); if(ow) note+=(note?'<br>':'')+ow;
+    const tl = talentShine(id); if(tl) note+=(note?'<br>':'')+tl;
+    if(c.mimicOn){ c.en=clamp(c.en-5,0,100); note+=(note?'<br>':'')+'🥸 擬態中：本来の姿じゃないから、じわじわ消耗（-5%）'; }
+    // 季節のイベント：属性ごとに疲れやすい／充電しやすい期間
+    activeEvents().forEach(ev=>{ const k=SIS.indexOf(id), dd=ev.day[k];
+      if(dd){ c.en=clamp(c.en+dd,0,100); }
+      note+=(note?'<br>':'')+`${ev.icon}${ev.name}：${ev.msg[k]}（${dd>0?'+':''}${dd}%）`; });
+    c.en=clamp(c.en-12,0,100);
+    let back=0; if(c.loop>0){ back=c.loop; c.en=clamp(c.en+back,0,100); c.loop=0; }
+    if(c.en<=0){ c.until=(S.day+1)*3+1; note+=(note?'。':'')+'充電が0%になってダウン（明日は寝坊して、昼に復活）'; } // 夜のうちのダウン → 翌日の昼に復活
+    return {id,before,after:c.en,back,note};
+  });
+  rows.send = sendData();   // 毎晩、るるこが自動で母星へ送信する
+  S.doneDate = today();     // 今日のお世話はおしまい。続きは本当の明日
+  // 合言葉を7日以上控えていなければ、1日の終わりにそっとすすめる（保存できない環境では毎晩）
+  rows.code = !STORE_OK || (S.codeDay ? S.day - S.codeDay >= 7 : S.day >= 3);
+  S.day++; S.slot=0; S.today={};
+  return rows;
+}
+
+/* ---------- るるこのデータ送信（毎晩、1日の終わりに自動で行う） ---------- */
+function sendData(){
+  const n=S.cat.data, before=S.cat.lv;
+  if(n<=0) return null;
+  S.cat.exp+=n; S.cat.data=0;
+  while(S.cat.lv<CAT_MAX && S.cat.exp>=CAT_NEED){ S.cat.exp-=CAT_NEED; S.cat.lv++; }
+  if(S.cat.lv>=CAT_MAX) S.cat.exp=0;
+  const cards = ZUKAN.filter(z=>z.lv>before && z.lv<=S.cat.lv && (!z.needCh || S.read.includes(z.needCh)));
+  return {n, up:S.cat.lv>before, lv:S.cat.lv, cards};
+}
+
+/* ---------- 画面の組み立て ---------- */
+function render(){
+  const app=document.getElementById('app');
+  if(MODE!=='kids' && S.tab==='family') S.tab='home';
+  const view = {home:viewHome, story:viewStory, note:viewNote, zukan:viewZukan, diag:viewDiag, family:viewFamily}[S.tab]();
+  app.innerHTML = personalize(skyHtml() + view);
+  renderTabs();
+}
+function skyHtml(){
+  const chNow = CHAPTERS.filter(c=>S.read.includes(c.id)).pop();
+  const me = S.diag ? `あなた：${TYPE[S.diag].name}` : '';
+  return `<header class="sky s${S.slot}">
+    <div class="sky-row"><div class="day">${isRestDay()?`${S.day-1}日目 おやすみ中`:`${S.day}日目`} <button class="modesw" data-modesw>${MODE==='kids'?'🧸 子育てモード':'🌙 いつものモード'} ⇄</button><button class="modesw" data-savecode aria-label="合言葉（続きから遊ぶための保存）">💾</button></div>
+      <div class="slots">${isRestDay()?`<span class="on">🌙 朝まで <b data-countdown>${untilTomorrow()}</b></span>`:SLOTS.map((t,i)=>`<span class="${i===S.slot?'on':''}">${t}</span>`).join('')}</div></div>
+    <div class="sub">${chNow?`いま：${chNow.no}「${chNow.title}」`:'はじめに第1章を読んでください'}${me?`　／　${me}`:''}</div>
+    ${activeEvents().map(e=>`<div class="evchip">${e.icon} ${e.name}の期間（〜${mdLabel(e.to)}）</div>`).join('')}
+  </header>`;
+}
+function renderTabs(){
+  const unread = unlockedCh(S).some(id=>!S.read.includes(id));
+  const T=[
+    ['home','リビング','<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>'],
+    ['story','物語','<path d="M4 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-5a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h5z"/>',unread],
+    ['note',MODE==='kids'?'子育てノート':'満喫ノート','<path d="M6 3h11l3 3v15H6zM9 9h8M9 13h8M9 17h5"/>'],
+    MODE==='kids' ? ['family','わが家の取説','<path d="M4 20v-2a4 4 0 0 1 4-4h2M14 20v-1a3 3 0 0 1 3-3h0a3 3 0 0 1 3 3v1M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 13a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/>']
+      : ['zukan','るるこ図鑑','<path d="M5 9l2-5 4 4h2l4-4 2 5c1 2 1 4 0 6-1 4-5 6-7 6s-6-2-7-6c-1-2-1-4 0-6z"/>'],
+    ['diag','診断','<circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/>']
+  ];
+  document.getElementById('tabs').innerHTML = T.map(([id,t,p,b])=>
+    `<button class="${S.tab===id?'on':''}" data-tab="${id}" aria-label="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">${p}</svg>${t}${b?'<span class="badge"></span>':''}</button>`).join('');
+}
+
+function battHtml(en){
+  return `<div class="batt ${en<=20?'low':''}"><div class="cell"><div class="fill" style="width:${en}%"></div></div><span class="pct">${en}%</span></div>`;
+}
+function viewHome(){
+  // お知らせ
+  const unread = CHAPTERS.filter(c=>c.cond(S)&&!S.read.includes(c.id));
+  const grads = SIS.map(id=>({id,gi:gradInfo(id)})).filter(x=>x.gi&&x.gi.ready);
+  const subN = subReady() ? `<button class="notice grad" data-subev><span class="tag">タイプ判明</span><span><b>野土花</b>のもう一つのタイプがわかる</span><span class="go">見る ›</span></button>` : '';
+  let notices = subN + unread.map(c=>`<button class="notice" data-read="${c.id}"><span class="tag">新しい章</span><span><b>${c.no}「${c.title}」</b></span><span class="go">読む ›</span></button>`).join('');
+  if(S.read.includes('end') && !S.giftSeen) notices += `<button class="notice grad" data-giftopen><span class="tag">特典</span><span><b>あなたに合う神社</b>が開きました</span><span class="go">見る ›</span></button>`;
+  notices += grads.map(x=>`<button class="notice grad" data-grad="${x.id}"><span class="tag">卒業のチャンス</span><span><b>${CH[x.id].name}</b>：${x.gi.g.to}次元へ</span><span class="go">見る ›</span></button>`).join('');
+
+  const cards = SIS.map(id=>{
+    const c=S.chars[id], gi=gradInfo(id);
+    const pct = c.lv>=MAXLV?100:Math.round(c.exp/needExp(c.lv)*100);
+    const m=moodOf(id);
+    if(isRestDay()) return `<button class="card sleeping" style="--c:${cOf(id)}" data-sleep="${id}">
+      <div class="top">${ava(id,'down')}<div><div class="nm">${CH[id].name}</div><div class="ty">${TYPE[CH[id].type].name}</div><div class="mood m-ok">すやすや<br><span class="small">タップで寝言</span></div></div></div>
+      ${battHtml(c.en)}<div class="bond">${hearts(id)}</div></button>`;
+    return `<button class="card ${S.who===id?'sel':''} ${m==='down'?'isdown':''}" style="--c:${cOf(id)}" data-who="${id}" aria-pressed="${S.who===id}" ${m==='down'?'disabled':''}>
+      ${gi&&gi.ready?'<span class="gradflag">卒業のチャンス</span>':''}
+      <div class="top">${ava(id,m)}<div><div class="nm">${CH[id].name}</div><div class="ty">${TYPE[CH[id].type].name}${id==='nodoka'?`<br><span class="subty">${c.sub?'深堀り研究×'+SUBTYPES[c.sub].name.replace('タイプ',''):'深堀り研究×？？？'}</span>`:''}</div><div class="mood m-${m}">${MOOD_NAME[m]}${m==='down'?`<br>${wakeLabel(c)}`:''}</div></div></div>
+      ${battHtml(c.en)}
+      <div class="chips"><span class="chip">魂Lv ${c.lv}</span>${MODE==='kids'?'':`<span class="chip dim">${c.dim}次元</span>`}${c.mimicOn?`<span class="chip mimic">🥸 擬態中（${MIMIC[id].as[c.mimicOn].label}）</span>`:''}</div>
+      <div class="expbar" title="次のレベルまで"><i style="width:${pct}%"></i></div>
+      <div class="bond" title="なかよし度">${hearts(id)}</div>
+    </button>`;
+  }).join('');
+
+  const cat = S.cat;
+  const catCard = `<div class="card cat-card">${ava('ruruko')}
+    <div class="meta"><div class="nm">るるこ <span class="small">宇宙の探査動物</span></div>
+      <div class="dot">管理人Lv ${cat.lv}／観察データ ${cat.data}件</div>
+      <div class="small">毎晩、窓辺から母星へデータを送ります</div></div></div>`;
+
+  // 次の目標
+  const sel = S.who==='all'?null:S.who;
+  let goal='';
+  if(!S.read.includes('ch1')) goal='まずは<b>第1章</b>を読んでください。';
+  else if(sel){
+    const gi=gradInfo(sel);
+    if(gi){
+      const g=gi.g, c=S.chars[sel];
+      const need=[];
+      if(!S.read.includes(g.need)) need.push(CHAPTERS.find(x=>x.id===g.need).no+'を読む');
+      if(c.lv<g.lv) need.push('魂Lv '+g.lv);
+      if(c.en<80) need.push('充電80%以上');
+      if(c.mimicOn) need.push(`擬態を解く（${MIMIC[sel].self}行動を）`);
+      goal = gi.ready ? `<b>${CH[sel].name}</b>に、${g.to}次元へ卒業するチャンスが来ています。`
+        : `<b>${CH[sel].name}</b>が${g.to}次元とつながるには：${need.join('・')}（テーマ：${g.theme}）`;
+    } else if(MODE==='kids'){
+      const c=S.chars[sel];
+      goal = `<b>${CH[sel].name}</b>（${TYPE[CH[sel].type].name}の子）：充電80%以上で1日を終えると、才能が光ります。${c.mimicOn?`<br>🥸 いま${MIMIC[sel].as[c.mimicOn].label}。${MIMIC[sel].self}過ごし方を。`:''}`;
+    } else goal=`<b>${CH[sel].name}</b>は7次元「凪と平和」とつながっています。`;
+  } else goal='「みんなで」を選ぶと、同じ行動でも3人の反応の違いが見られます。';
+
+  // ダウン中のキャラは選べない
+  const up = SIS.filter(id=>!isDown(S.chars[id]));
+  if(S.who!=='all' && !up.includes(S.who)) S.who = up[0] || 'all';
+  const koeK = S.koePending && KOE.find(k=>k.id===S.koePending);
+  const acts = !S.read.includes('ch1') ? '' : koeK
+    ? `<button class="act koe" data-koeopen style="grid-column:1/-1"><span class="ic">💬</span><span class="tx"><b>${CH[koeK.kid].name}が何か話したそう</b><span>先に話を聞いてあげてください</span></span></button>`
+    : isRestDay()
+    ? `<div class="act restday" style="grid-column:1/-1"><span class="ic">🌙</span><span class="tx"><b>今日のお世話はおしまい。みんな眠っています</b><span class="cd-big">⏰ 朝まで あと <b data-countdown>${untilTomorrow()}</b></span><span>プレゼント・着せ替え・診断・図鑑は今日も見られます</span></span></div>
+       <button class="btn ghost" data-ffwd style="grid-column:1/-1;font-size:12px">⏩ 試作用：明日まで早送り（著者さんの確認用。公開前に外します）</button>`
+    : !up.length
+    ? `<button class="act" data-skip style="grid-column:1/-1"><span class="ic">💤</span><b>みんな眠っている……見守って時間を進める</b></button>`
+    : getHand(S.who).map(id=>{
+      const a=ACT.find(x=>x.id===id);
+      return `<button class="act ${a.pour?'pour':''}" data-act="${a.id}"><span class="ic">${ICON[a.id]}</span><span class="tx"><b>${a.name}</b><span>${a.note}</span></span></button>`;
+    }).join('');
+
+  const greet = GREETING ? `<div class="greet">${ava(GREETING.id, GREETING.id==='ruruko'?'ok':'good')}<div class="bubble"><b>${GREETING.id==='ruruko'?'るるこ':CH[GREETING.id].name}</b><span>${esc(GREETING.t)}</span></div><button class="gx" data-greetx aria-label="とじる">×</button></div>` : '';
+  if((S.bondUp||[]).length) notices = `<button class="notice grad" data-bondup><span class="tag">💗</span><span><b>${CH[S.bondUp[0].id].name}</b>となかよし度が上がった！</span><span class="go">見る ›</span></button>` + notices;
+  return `${greet}${notices?`<div class="notes-bar">${notices}</div>`:''}
+  <div class="section-h"><h2>リビング</h2><small>カードをタップして選ぶ</small></div>
+  <div class="cards">${cards}${catCard}</div>
+  <div class="boxrow"><button class="boxbtn" data-dress><span class="bx-ic">👗</span><span><b>着せ替え</b></span></button><button class="boxbtn" data-box><span class="bx-ic">🎁</span><span><b>プレゼント</b></span><span class="bx-n">${itemCount()}</span></button>
+  <button class="boxbtn" data-gacha><span class="bx-ic">🎰</span><span><b>ガチャ</b></span><span class="bx-n">⭐${S.medals||0}</span></button>
+  <button class="boxbtn" data-shop><span class="bx-ic">🌙</span><span><b>交換所</b></span><span class="bx-n">${S.lpt||0}</span></button>
+  <button class="boxbtn" data-album><span class="bx-ic">📔</span><span><b>アルバム</b></span></button></div>
+  <div class="section-h"><h2>${isRestDay()?`${S.day}日目の朝は、明日`:`${S.day}日目の${SLOTS[S.slot]}、誰と過ごす？`}</h2></div>
+  <div class="who">${SIS.map(id=>`<button class="${S.who===id?'on':''}" data-who="${id}" ${isDown(S.chars[id])?'disabled':''}>${CH[id].name}</button>`).join('')}<button class="${S.who==='all'?'on':''}" data-who="all">みんなで</button></div>
+  <div class="goal">${goal}</div>
+  <div class="acts">${acts}</div>`;
+}
+
+function viewStory(){
+  const rows = CHAPTERS.map(c=>{
+    const ok=c.cond(S), read=S.read.includes(c.id);
+    if(!ok) return `<div class="row locked"><span class="no">${c.no}</span><span><span class="t">？？？</span><br><span class="h">解放条件：${c.hint}</span></span></div>`;
+    return `<button class="row" data-read="${c.id}"><span class="no">${c.no}</span><span><span class="t">${c.title}</span>${read?'':'<span class="new">NEW</span>'}<br><span class="h">原作 ${c.src}</span></span></button>`;
+  }).join('');
+  const grads = Object.keys(S.grad).map(k=>{const g=GRAD[k]; const id=k.split('-')[0]; return `<div class="row"><span class="no" style="color:${cOf(id)}">${g.to}次元</span><span><span class="t">${CH[id].name}「${g.title}」</span><br><span class="h">${g.theme}（${S.grad[k]}日目）</span></span></div>`;}).join('');
+  return `<div class="section-h"><h2>物語</h2><small>レベルと次元が上がると章が進みます</small></div>
+  <div class="list">${rows}</div>
+  ${grads?`<div class="section-h"><h2>卒業の記録</h2></div><div class="list">${grads}</div>`:''}`;
+}
+
+function viewNote(){
+  const id=S.noteOf, c=S.chars[id];
+  const dimKnown = S.read.includes('ch5'), dimKnown2 = S.read.includes('ch8');
+  const ladder = [7,6,5,4].map(d=>{
+    const show = d<=5 ? dimKnown : dimKnown2;
+    const on = SIS.filter(x=>S.chars[x].dim===d);
+    return `<div class="rung"><span class="d">${d}次元</span><span><span class="k">${show?DIM_NAME[d]:'？？？（物語で解放）'}</span>
+      <span class="who-on">${on.map(x=>`<span style="background:${cOf(x)}">${CH[x].name}</span>`).join('')}</span></span></div>`;
+  }).join('');
+  const all = NOTES[id];
+  const tips = all.map(n=>{
+    const open = noteOpen(S,id,n);
+    if(!open) return `<div class="tip locked"><h3>？？？</h3><p class="small">${n.flag?'ある出来事のあとに解放':n.subNote?'魂Lv4の「タイプ判明イベント」で解放。育て方でタイプが変わります':n.lv?`魂Lv ${n.lv}で解放`:`${n.dim}次元とつながると解放`}</p></div>`;
+    n = noteShow(S,id,n);
+    return `<div class="tip"><h3>${n.t}</h3><p>${n.x}</p><div class="src">${srcLabel(n.src)}</div></div>`;
+  }).join('');
+  const got = all.filter(n=>noteOpen(S,id,n)).length;
+  return `${MODE==='kids'?'':`<div class="section-h"><h2>次元のはしご</h2><small>上が偉いわけではありません</small></div>
+  <div class="ladder">${ladder}</div>`}
+  <div class="section-h"><h2>${MODE==='kids'?'子育てノート':'満喫ノート'}</h2><small>${got}／${all.length}枚</small></div>
+  <p class="lead">${MODE==='kids'?'その子のタイプに合った充電のしかた、才能の出どころ、声のかけ方。魂レベルが上がるたびに増えます。':'それぞれが地球を楽しむためのコツ。魂レベルと次元が上がるたびに増えます。'}</p>
+  <div class="seg">${SIS.map(x=>`<button class="${x===id?'on':''}" style="--c:${cOf(x)}" data-noteof="${x}">${CH[x].name}</button>`).join('')}</div>
+  <div class="list" style="margin-top:10px;--c:${cOf(id)}">${tips}</div>
+  <div class="confirm">${S.resetArm
+    ? `本当に最初からやり直しますか？<button class="btn" style="background:var(--alert)" data-reset="do">やり直す</button><button class="btn ghost" data-reset="cancel">やめる</button>`
+    : `<button class="btn ghost" data-reset="arm">最初からやり直す</button><span>${STORE_OK?'進み具合はこの端末のブラウザに保存されています':'この画面では自動保存ができません'}。<button class="btn ghost" data-savecode>💾 合言葉</button>で別のスマホでも続きから遊べます</span>`}</div>`;
+}
+
+function viewZukan(){
+  // 次元のカードは、物語でその話を読むまで伏せておく
+  const open = z=> z.lv<=S.cat.lv && (!z.needCh || S.read.includes(z.needCh));
+  const list = ZUKAN.map(z=> open(z)
+    ? `<div class="tip"><h3>${z.t}</h3>${z.h}<div class="src">${srcLabel(z.src)}</div></div>`
+    : `<div class="tip locked"><h3>？？？</h3><p class="small">るるこの管理人Lv ${z.lv}${z.needCh?`＋${CHAPTERS.find(c=>c.id===z.needCh).no}を読む`:''}で解放</p></div>`).join('');
+  return `${giftHtml()}<div class="section-h"><h2>るるこ図鑑</h2><small>${ZUKAN.filter(open).length}／${ZUKAN.length}枚</small></div>
+  <p class="lead">るるこは毎晩、三姉妹の観察データを母星へ送っています。たくさん一緒に過ごすほど管理人レベルが上がって、図鑑が増えます。</p>
+  <div class="list zukan" style="margin-top:10px">${list}</div>`;
+}
+
+/* 特典：プレイヤーの属性に合う神社（終章を読むと解放） */
+function giftHtml(){
+  const head = `<div class="section-h"><h2>特典：あなたに合う神社</h2><small>終章クリアで解放</small></div>`;
+  if(!S.read.includes('end'))
+    return head+`<div class="gift locked"><p>三姉妹全員が6次元とつながり、終章を読むと、<b>あなたの属性に合う神社と、その効能</b>がわかります。</p></div>`;
+  if(!S.diag)
+    return head+`<div class="gift"><p>特典が開きました。どの神社が合うかは魂の由来で変わるので、先に宇宙人診断をしてください。</p><button class="btn" data-tab="diag">診断へ</button></div>`;
+  const t=S.diag, list=SHRINES[t];
+  const cards = list.map((x,i)=>`<div class="shrine">
+      <div class="sh-top"><span class="sh-no">${i+1}</span><span><b>${x.name||'（神社名・準備中）'}</b><span class="small">${x.area?'　'+x.area:''}</span></span></div>
+      <dl class="kv"><dt>効能</dt><dd>${x.effect||'準備中'}</dd><dt>境内のポイント</dt><dd>${x.spot||'準備中'}</dd><dt>お供え物</dt><dd>${x.offer||'準備中'}</dd></dl>
+      ${x.memo?`<p class="small" style="margin:4px 0 0">${x.memo}</p>`:''}</div>`).join('');
+  return head+`<div class="gift" style="--c:${TYPE[t].color}">
+    <div class="eyebrow">${TYPE[t].name}のあなたへ</div>
+    <p style="margin:2px 0 8px">${SAME[t]}と同じ魂の由来を持つあなたが、エネルギーを受け取りやすい神社です。</p>
+    ${SHRINE_READY?'':'<p class="small" style="margin:0 0 8px">※いま美奈子さんに神社を選んでいただいているところです。</p>'}
+    <div class="list">${cards}</div>
+    <p class="small" style="margin:10px 0 0">${GUIDE_TEXT}</p>
+    <p class="small" style="margin:4px 0 0">ほかの属性の神社は、家族や友達の診断結果で見てみてください。<button class="btn ghost" style="padding:3px 10px;font-size:12px" data-tab="diag">診断をやり直す</button></p></div>`;
+}
+
+function viewDiag(){
+  const done = S.ans.filter(v=>v>=0).length + S.eans.filter(v=>v>=0).length, ALLQ = 36+EQS.length;
+  let res='';
+  if(S.diag){
+    const sc = scoreDiag(), en = scoreEnergy(), t36 = S.diag36 || judge36();
+    const bars = (o,mx)=>['ten','chi','kyu'].map(t=>`<div class="s"><span>${TYPE[t].name}</span><span class="bar"><i style="width:${o[t]/mx*100}%;background:${TYPE[t].color}"></i></span><span class="n">${o[t]}点</span></div>`).join('');
+    const gap = t36!==S.diag ? `<div class="gapnote">🥸 36問の結果は<b>${TYPE[t36].name}</b>でした。${GAP_MSG[S.diag+'>'+t36]}</div>` : '';
+    res = `<div class="result"><div class="eyebrow">あなたの魂の由来（エネルギー源で判定）</div><h2>${TYPE[S.diag].name}</h2>
+      <p style="margin:6px 0 0">あなたのエネルギー源は<b>${SRC_NAME[S.diag]}</b>。同じタイプは<b>${SAME[S.diag]}</b>です。${SAME[S.diag]}の満喫ノートが、ヒントになるかもしれません。</p>
+      ${gap}
+      <p class="small" style="margin:10px 0 0"><b>エネルギー源チェック</b></p><div class="scores">${bars(en,6)}</div>
+      <p class="small" style="margin:10px 0 0"><b>36問（今の在り方）</b></p><div class="scores">${bars(sc,24)}</div>
+      <p class="small" style="margin:10px 0 0">3つのタイプの違いは、どこをエネルギー源にしているか。36問には「今のあなたの在り方」が出るので、最後はエネルギー源で判定しています。</p></div>`;
+  }
+  const opts=['当てはまらない','どちらとも言えない','当てはまる'];
+  const qs = QS.map((q,i)=>`<div class="q"><p><b>Q${i+1}</b>${q}</p><div class="opts">${opts.map((o,v)=>`<button class="${S.ans[i]===v?'on':''}" data-q="${i}" data-v="${v}">${o}</button>`).join('')}</div></div>`).join('');
+  const eqs = EQS.map((x,i)=>`<div class="q"><p><b>E${i+1}</b>${x.q}</p><div class="opts">${opts.map((o,v)=>`<button class="${S.eans[i]===v?'on':''}" data-eq="${i}" data-v="${v}">${o}</button>`).join('')}</div></div>`).join('');
+  return `<div class="section-h"><h2>${MODE==='kids'?'あなたの診断':'宇宙人診断'}</h2><small>${done}／${ALLQ}問</small></div>
+  <p class="lead">あなたの魂の由来は？　36の問い（原作 p.164〜170）と、最後にエネルギー源チェックに答えてみましょう。</p>
+  ${res?`<div style="margin-top:12px">${res}</div>`:''}
+  <div class="list" style="margin-top:12px">${qs}</div>
+  <div class="section-h"><h2>最後に：エネルギー源チェック</h2><small>何で回復する？</small></div>
+  <p class="lead">3つのタイプの違いは、どこからエネルギーをもらっているか。最終判定はここで決まります。</p>
+  <div class="list" style="margin-top:10px">${eqs}</div>
+  <div style="margin-top:14px;display:flex;justify-content:flex-end"><button class="btn" data-diag ${done===ALLQ?'':'disabled'}>${done===ALLQ?'結果を見る':`あと${ALLQ-done}問`}</button></div>
+  ${MODE==='kids'?kidsDiagHtml():''}`;
+}
+function scoreDiag(){
+  const r={};
+  for(const t in QMAP) r[t]=QMAP[t].reduce((a,q)=>a+Math.max(S.ans[q-1],0),0);
+  return r;
+}
+function judge36(){
+  const sc=scoreDiag(), max=Math.max(sc.ten,sc.chi,sc.kyu);
+  if(sc.chi===max) return 'chi';   // 天と地が同点のときは地（原作 p.161）
+  if(sc.ten===max) return 'ten';
+  return 'kyu';
+}
+function scoreEnergy(){
+  const r={ten:0,chi:0,kyu:0};
+  EQS.forEach((x,i)=>r[x.t]+=Math.max(S.eans[i],0));
+  return r;
+}
+/* 最終判定はエネルギー源で。同点のときは36問の結果を優先 */
+function judge(){
+  const t36=judge36(), e=scoreEnergy(), max=Math.max(e.ten,e.chi,e.kyu);
+  const top=['ten','chi','kyu'].filter(t=>e[t]===max);
+  S.diag36=t36;
+  return top.includes(t36) ? t36 : top[0];
+}
+
+/* ---------- シート（結果・物語） ---------- */
+function openSheet(html){
+  const v=document.getElementById('veil'), sh=document.getElementById('sheet');
+  sh.innerHTML=personalize(html); v.hidden=false; sh.scrollTop=0;
+}
+function closeSheet(){ document.getElementById('veil').hidden=true; }
+function talkHtml(lines){
+  return `<div class="talk">${lines.map(([s,t])=> s==='n'
+    ? `<div class="narr">${esc(t)}</div>`
+    : `<div class="say" style="--c:${cOf(s)}">${ava(s)}<div class="bub"><span class="who-n">${CH[s].name}</span>${esc(t)}</div></div>`).join('')}</div>`;
+}
+/* ノベル形式：タップで1行ずつ進む。最後に endHtml（読んだボタンや選択肢）を出す */
+let NV=null;
+const lineMood = t => /！|♪|最高|素敵|やった/.test(t)?'good' : /……|はあ|無理|ダメ|どうしよう|疲れ/.test(t)?'tired':'ok';
+function novel(head, lines, endHtml){
+  NV={head, lines, endHtml, i:0};
+  openSheet('<div id="nv"></div>'); drawNovel();
+}
+function drawNovel(){
+  const {head,lines,endHtml,i}=NV, [s,t]=lines[i], last=i===lines.length-1;
+  const who = s==='n' ? '' : `<div class="stage-ava" style="--c:${cOf(s)}">${ava(s,lineMood(t))}</div>`;
+  document.getElementById('nv').innerHTML = personalize(`${head}
+    <div class="stage ${s==='n'?'is-narr':''}">${who}
+      <div class="stage-bub" style="--c:${s==='n'?'var(--muted)':cOf(s)}">${s==='n'?'':`<span class="who-n">${CH[s].name}</span>`}${esc(t)}</div>
+      <div class="stage-prog">${i+1} / ${lines.length}</div></div>
+    ${last ? endHtml : `<div class="foot"><button class="btn ghost" data-nv="all">まとめて読む</button><button class="btn" data-nv="next">次へ ▶</button></div>`}`);
+}
+function novelStep(k){
+  if(!NV) return;
+  if(k==='next' && NV.i<NV.lines.length-1){ NV.i++; drawNovel(); return; }
+  if(k==='all'){ document.getElementById('nv').innerHTML = personalize(NV.head + talkHtml(NV.lines) + NV.endHtml); }
+}
+function readChapter(id){
+  const c=CHAPTERS.find(x=>x.id===id);
+  novel(`<div class="eyebrow">${c.no}　原作 ${c.src}</div><h2>${c.title}</h2>`, c.lines,
+    `<div class="foot"><button class="btn" data-done="${id}">${S.read.includes(id)?'とじる':'読んだ'}</button></div>`);
+}
+function finishChapter(id){
+  const before=unlockedCh(S);
+  if(!S.read.includes(id)){ S.read.push(id); const c=CHAPTERS.find(y=>y.id===id); if(c) album('📖',`${c.no}「${c.title}」を読んだ`); }
+  save(); closeSheet(); render();
+  const nu=unlockedCh(S).filter(x=>!before.includes(x));
+  if(nu.length) readChapter(nu[0]);
+}
+function openGrad(id){
+  const gi=gradInfo(id); if(!gi||!gi.ready) return;
+  const g=gi.g;
+  novel(`<div class="eyebrow">🌟 卒業イベント｜${CH[id].name}　${S.chars[id].dim}次元 → ${g.to}次元</div><h2>${g.title}</h2>`, g.lines,
+    `<div class="choices">${g.choices.map((ch,i)=>`<button data-choose="${id}" data-i="${i}">${esc(ch.t)}</button>`).join('')}</div>`);
+}
+function choose(id,i){
+  const key=id+'-'+S.chars[id].dim, g=GRAD[key], ok=g.choices[i].ok;
+  const sh=document.getElementById('sheet');
+  sh.querySelector('.choices').remove();
+  const fo=sh.querySelector('.foot'); if(fo) fo.remove();
+  let extra='';
+  if(ok){
+    const before=unlockedCh(S), bn=notesOf(S,id).length;
+    S.chars[id].dim=g.to; S.grad[key]=S.day; album('🌟',`${CH[id].name}が${g.to}次元へ卒業「${g.title}」`);
+    const nn=notesOf(S,id).slice(bn);
+    const nu=unlockedCh(S).filter(x=>!before.includes(x));
+    extra = talkHtml(g.okLines)
+      + nn.map(n=>`<div class="unlock">満喫ノートに追加：<b>${n.t}</b></div>`).join('')
+      + nu.map(x=>{const c=CHAPTERS.find(y=>y.id===x); return `<div class="unlock">物語が解放：<b>${c.no}「${c.title}」</b></div>`;}).join('');
+    save(); render();
+  } else {
+    S.chars[id].en=clamp(S.chars[id].en-10,0,100);
+    extra = talkHtml(GRAD_NG)+`<div class="unlock">充電が少し減りました。もう一度80%まで満ちたら、またチャンスが来ます。</div>`;
+    save(); render();
+  }
+  sh.insertAdjacentHTML('beforeend', personalize(extra)+`<div class="foot"><button class="btn" data-close>とじる</button></div>`);
+}
+
+function moodAt(en){ return en>=60?'good':en>20?'ok':'tired'; }
+function showResult(a,results,dayEnd,newCh,newNotes,revived=[],present=null){
+  const items = results.map(r=>{
+    const cls = r.d>0?'up':r.d<0?'down':'flat';
+    const sign = r.d>0?'+':'';
+    const after = r.down?'down':moodAt(S.chars[r.id].en);
+    return `<div class="res-item" style="--c:${cOf(r.id)}">
+      <div class="res-faces">${ava(r.id,moodAt(r.before))}<span class="arrow">→</span>${ava(r.id,after)}
+        <span class="res-nm"><b>${CH[r.id].name}</b><span class="small">${S.chars[r.id].en}%</span></span><span class="delta ${cls}">${sign}${r.d}%</span></div>
+      <div class="msg">${ava('ruruko')}<span>${esc(r.msg)}${r.low?'（充電20%以下なので、経験値は半分。「めんどくさい」は、エネルギーが足りないサインのことが多いの）':''}</span></div>
+      ${r.kodaNew?`<div class="mimic-note">${ava('ruruko')}<span><b>七海のこだわりポイントがわかった：「${KODA[S.koda].name}」</b>天の宇宙人は、実はとても繊細でこだわりが強いの。どこにこだわるかは人それぞれ。知っていれば、触れないように守れるわ。満喫ノートに1ページ増えたわ。</span></div>`:''}
+      ${r.down?`<div class="downnote">充電が0%に。まったく動けなくなって、今日はお休み。明日の朝に20%で復活します。</div>`:''}
+      ${r.mim&&r.mim.on?`<div class="mimic-note">${ava('ruruko')}<span><b>${CH[r.id].name}が擬態モードに（${MIMIC[r.id].as[r.mim.on].label}）。</b>${MIMIC[r.id].as[r.mim.on].on}でも、エネルギー源は変わらないの。本来の姿じゃないから、満喫できないし、少しずつ消耗していくわ。</span></div>`:''}
+      ${r.mim&&r.mim.off?`<div class="mimic-note off">${ava('ruruko')}<span><b>擬態が解けた！</b>やっと${CH[r.id].name}らしさが戻ったわね。</span></div>`:''}
+      ${r.ups.map(l=>`<div class="lvup">★ 魂レベル ${l} にアップ！</div>${OUTFITS.filter(o=>o.lv===l).map(o=>`<div class="unlock">👗 新しい服が解放：<b>${o.name}</b></div>`).join('')}${HAIRS[cfgOf(r.id).g].filter(h=>h.lv===l).map(h=>`<div class="unlock">💇 新しい髪型が解放：<b>${h.name}</b></div>`).join('')}`).join('')}
+    </div>`;
+  }).join('');
+  const rv = revived.map(id=>`<div class="unlock rv">${ava(id,'tired')}<span>${REVIVE[id]}（20%で復活）</span></div>`).join('');
+  const notes = newNotes.map(x=>`<div class="unlock">📗 ${CH[x.id].name}の満喫ノートに追加：<b>${x.n.t}</b></div>`).join('');
+  const chs = newCh.map(id=>{const c=CHAPTERS.find(y=>y.id===id); return `<div class="unlock">📖 物語が解放：<b>${c.no}「${c.title}」</b></div>`;}).join('');
+  const de = dayEnd ? `<div class="dayend"><b>🌙 1日が終わりました</b>
+    <div class="de-rows">${dayEnd.map(r=>`<div class="de-row" style="--c:${cOf(r.id)}">${ava(r.id,isDown(S.chars[r.id])?'down':moodAt(r.after))}<span><b>${CH[r.id].name}</b> ${r.before}% → ${r.after}%${r.back?`<br><span class="small">注いだエネルギーが +${r.back}% 巡ってきた</span>`:''}${r.note?`<br><span class="small">${r.note}</span>`:''}</span></div>`).join('')}</div>
+    ${dayEnd.send?`<div class="log">${['> るるこが窓辺で夜空を見上げている……','> 観察データ '+dayEnd.send.n+' 件を母星へ送信','> 管理人レベル '+dayEnd.send.lv+(dayEnd.send.up?'（UP）':''),...dayEnd.send.cards.map(z=>'> 図鑑に追加：'+z.t)].map((l,i)=>`<div class="ln" style="animation-delay:${i*.3}s">${esc(l)}</div>`).join('')}</div>`:''}</div>` : '';
+  const gr = SIS.filter(id=>{const g=gradInfo(id); return g&&g.ready;});
+  const when = dayEnd?`${S.day-1}日目の夜`:`${S.day}日目の${SLOTS[S.slot-1]}`;
+  const top = dayEnd ? `<div class="dayover">🌙 <b>${S.day-1}日目はおしまい</b><br><span class="small">続きは明日、また開いてね。${S.day}日目の朝から始まります</span></div>
+    ${dayEnd.code?`<div class="codehint">💾 ${STORE_OK?'合言葉を控えておくと、スマホを替えたり保存が消えたりしても、続きから遊べます':'この画面では自動保存ができません。合言葉を控えてください'}<button class="btn" data-savecode>合言葉を見る</button></div>`:''}` : '';
+  openSheet(`${top}<div class="eyebrow">${when}</div><h2>${a.id?ICON[a.id]+' ':''}${esc(a.name)}</h2>
+    <div class="res">${items}${present?`<div class="gift-pop small-pop"><div class="gp-icon">${itemOf(present.id).icon}</div><div><b>突然のプレゼント！</b><br>${present.from}：${itemOf(present.id).name}<br><span class="small">プレゼント箱に入れておいたわ。</span></div></div>`:''}${rv}${notes}${chs}${de}
+    ${gr.map(id=>`<div class="unlock" style="border:1px solid var(--star)">🌟 <b>${CH[id].name}</b>に、次の次元へ卒業するチャンスが来ています。</div>`).join('')}</div>
+    <div class="foot">${dayEnd&&dayEnd.send&&dayEnd.send.cards.length?`<button class="btn ghost" data-go="zukan">図鑑を見る</button>`:''}${newCh.length?`<button class="btn ghost" data-read="${newCh[0]}">物語を読む</button>`:''}${present?'<button class="btn ghost" data-box>箱を開ける</button>':''}${S.koePending?'<button class="btn star" data-koeopen>💬 話を聞く</button>':'<button class="btn" data-close>つづける</button>'}</div>`);
+}
+
+/* ---------- 操作の受け付け ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b){ if(e.target.id==='veil') closeSheet(); return; }
+  const d=b.dataset;
+  if(d.mode){ chooseMode(d.mode); return; }
+  if(d.g){ const [id,g]=d.g.split('|'); S.cfg[id].g=g; S.look=S.look||{}; if(S.look[id]) delete S.look[id].hair; applyCfg(); save();
+    if(document.getElementById('veil').hidden){ showSetup(); } else { render(); openDress(id); } return; }
+  if(d.setupgo!==undefined){ applyCfg(); save(); bootState(); return; }
+  if(d.dress!==undefined){ openDress(null); return; }
+  if(d.dressof){ openDress(d.dressof); return; }
+  if(d.wear){ const [id,o]=d.wear.split('|'); wear(id,o); return; }
+  if(d.hair){ const [id,h]=d.hair.split('|'); S.look=S.look||{}; S.look[id]=S.look[id]||{}; S.look[id].hair=h; save(); render(); openDress(id); return; }
+  if(d.modesw!==undefined){ save(); if(S&&S.cfg) SAVED_OTHER[MODE==='kids'?'k':'b']=JSON.parse(JSON.stringify(S)); showTitle(); return; }
+  if(d.savecode!==undefined){ openSaveSheet(); return; }
+  if(d.copycode!==undefined){ copyCode(); return; }
+  if(d.loadcode!==undefined){ loadCode(); return; }
+  if(d.koeopen!==undefined){ openKoe(); return; }
+  if(d.koe!==undefined){ answerKoe(+d.koe); return; }
+  if(d.kq){ const [ki,i,v]=d.kq.split('|').map(Number); S.kids[ki].ans[i]=v; save(); const y=window.scrollY; render(); window.scrollTo(0,y); return; }
+  if(d.kidadd!==undefined){ S.kids=S.kids||[]; S.kids.push({name:'', ans:Array(CHILD_QS.length).fill(-1)}); save(); const y=window.scrollY; render(); window.scrollTo(0,y); return; }
+  if(d.kiddel!==undefined){ S.kids.splice(+d.kiddel,1); save(); render(); return; }
+  if(d.giftopen!==undefined){ S.giftSeen=true; S.tab='zukan'; save(); render(); window.scrollTo(0,0); return; }
+  if(d.tab){ closeSheet(); if(d.tab==='zukan'&&S.read.includes('end')) S.giftSeen=true; S.tab=d.tab; S.resetArm=false; save(); render(); window.scrollTo(0,0); return; }
+  if(d.who){ S.who=d.who; save(); render(); return; }
+  if(d.act){ doAct(d.act); return; }
+  if(d.skip!==undefined){ skipTime(); return; }
+  if(d.shop!==undefined){ openShop(); return; }
+  if(d.buy){ buy(d.buy); return; }
+  if(d.sleep){ openSleep(d.sleep); return; }
+  if(d.bondup!==undefined){ openBondUp(); return; }
+  if(d.pname!==undefined){ const v=(document.getElementById('pname').value||'').trim(); if(v) S.pname=v; save(); if((S.bondUp||[]).length) openBondUp(); else { closeSheet(); render(); } return; }
+  if(d.album!==undefined){ openAlbum(); return; }
+  if(d.greetx!==undefined){ GREETING=null; render(); return; }
+  if(d.ffwd!==undefined){ S.doneDate=null; save(); render(); return; }   // 試作用の早送り
+  if(d.box!==undefined){ openBox(null); return; }
+  if(d.gacha!==undefined){ openGacha(null); return; }
+  if(d.pull!==undefined){ pullGacha(); return; }
+  if(d.item){ openBox(d.item); return; }
+  if(d.give){ const [i,t]=d.give.split('|'); giveItem(i,t); return; }
+  if(d.nv){ novelStep(d.nv); return; }
+  if(d.read){ readChapter(d.read); return; }
+  if(d.done){ finishChapter(d.done); return; }
+  if(d.grad){ openGrad(d.grad); return; }
+  if(d.subev!==undefined){ openSubEvent(); return; }
+  if(d.choose){ choose(d.choose,+d.i); return; }
+  if(d.close!==undefined){ closeSheet(); return; }
+  if(d.go){ closeSheet(); S.tab=d.go; save(); render(); window.scrollTo(0,0); return; }
+  if(d.noteof){ S.noteOf=d.noteof; save(); render(); return; }
+  if(d.eq){ S.eans[+d.eq]=+d.v; save(); const y=window.scrollY; render(); window.scrollTo(0,y); return; }
+  if(d.q){ S.ans[+d.q]=+d.v; save(); const y=window.scrollY; render(); window.scrollTo(0,y); return; }
+  if(d.diag!==undefined){ S.diag=judge(); save(); render(); window.scrollTo(0,0); return; }
+  if(d.reset==='arm'){ S.resetArm=true; render(); return; }
+  if(d.reset==='cancel'){ S.resetArm=false; render(); return; }
+  if(d.reset==='do'){ S=newState(); S.mode=MODE; if(MODE==='kids'){ S.kids=[]; S.koeLog=[]; S.talentLog=[]; } save(); render(); readChapter('ch1'); return; }
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
+// お子さんの名前の入力（入力中は画面を作り直さない）
+document.addEventListener('input',e=>{ const cn=e.target.dataset&&e.target.dataset.cfgname; if(cn){ S.cfg[cn].name=e.target.value.trim(); applyCfg(); save(); return; } });
+document.addEventListener('change',e=>{ if(e.target.dataset&&e.target.dataset.cfgname && !document.getElementById('veil').hidden){ render(); openDress(e.target.dataset.cfgname); } });
+document.addEventListener('input',e=>{ if(e.target.dataset&&e.target.dataset.pnamein!==undefined){ S.pname=e.target.value.trim(); save(); } });
+document.addEventListener('input',e=>{ const ki=e.target.dataset&&e.target.dataset.kidname; if(ki!==undefined){ S.kids[+ki].name=e.target.value; save(); } });
+document.addEventListener('change',e=>{ if(e.target.dataset&&e.target.dataset.kidname!==undefined){ const y=window.scrollY; render(); window.scrollTo(0,y); } });
+
+/* ---------- 起動 ---------- */
+function start(data){
+  let m = data && data.mode;
+  if(!m){ try{ m = localStorage.getItem('soranoko-mode'); }catch(e){} }
+  if(!m){ applyMode('base'); S=newState(); showTitle(); return; }   // はじめての人はモード選択から
+  applyMode(m);
+  S = (data && data.v===1) ? Object.assign(newState(),data) : (load() || newState());
+  S.mode = m;
+  if(m==='kids'){ S.kids = S.kids || []; S.koeLog = S.koeLog || []; S.talentLog = S.talentLog || []; }
+  if(!S.cfg){ showSetup(); return; }
+  bootState();
+}
+function bootState(){
+  applyCfg();
+  if(!S.koda) S.koda = pick(Object.keys(KODA));   // 七海のこだわりポイント（隠れて決まる）
+  S.look = S.look || {};
+  SIS.forEach(id=>{ const c=S.chars[id]; if(c.rest>0){ c.until=NOW()+c.rest; } delete c.rest; if(c.mimicOn===true) c.mimicOn='chi'; });
+  if(!S.eans) S.eans=Array(EQS.length).fill(-1);
+  if(!S.items) S.items={};
+  const lb = loginBonus();
+  onOpen();
+  render();
+  if(!S.read.includes('ch1')) readChapter('ch1');
+  else if(lb) showLogin(lb);
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? null);
+</script>
