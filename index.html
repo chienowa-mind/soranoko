@@ -328,6 +328,9 @@ h1,h2,h3{font-family:var(--f-disp);text-wrap:balance;margin:0}
 .scores .bar i{display:block;height:100%}
 .scores .n{font-variant-numeric:tabular-nums;text-align:right}
 
+/* 「隠す」指定（hidden）を確実に効かせる。claude.aiでは自動で補われていたが、GitHub Pagesでは自分で書く必要がある */
+[hidden]{display:none!important}
+
 /* ===== 下から出るシート（結果・物語） ===== */
 .veil{position:fixed;inset:0;z-index:20;background:rgba(10,16,34,.5);display:flex;align-items:flex-end;justify-content:center}
 .sheet{width:100%;max-width:540px;max-height:88%;overflow-y:auto;background:var(--bg);border-radius:20px 20px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom,0px));animation:up .28s ease-out}
