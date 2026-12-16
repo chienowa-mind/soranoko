@@ -100,6 +100,7 @@ h1,h2,h3{font-family:var(--f-disp);text-wrap:balance;margin:0}
 .chip.dim{color:var(--c);border-color:var(--c);font-weight:700}
 
 /* スマホの充電表示（本の「充電残量」のたとえをそのまま使う） */
+.mc-prog{display:inline-block;margin-left:8px;font-size:11.5px;font-weight:700;color:var(--blue);background:var(--paper2);border-radius:10px;padding:1px 8px}
 .sk{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
 .sk .cell{flex:1;height:6px;background:var(--paper2);border-radius:3px;overflow:hidden}
 .sk .fill{height:100%;background:#E59AA8}
@@ -279,6 +280,9 @@ h1,h2,h3{font-family:var(--f-disp);text-wrap:balance;margin:0}
 .mode-card{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--paper);border:2px solid var(--blue);border-radius:16px;padding:14px}
 .mode-card.kids{border-color:var(--kyu)}
 .mode-card .mc-ic{font-size:34px}
+.modetag{margin-left:8px;font-size:11px;font-weight:700;color:#fff;opacity:.9;vertical-align:4px}
+.modesw.exit{background:#fff}
+.titlemsg{font-size:12.5px;color:var(--ok,#2f7d5b);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:8px auto 0;max-width:360px}
 .modesw{margin-left:8px;font-size:11px;font-family:var(--f-body);font-weight:700;background:rgba(255,255,255,.9);color:#1C2740;border:none;border-radius:999px;padding:2px 10px;vertical-align:4px}
 .act.koe{border:2px solid var(--star);background:var(--paper)}
 .koe-tip{background:var(--paper);border:2px solid var(--ok);border-radius:12px;padding:10px 12px;font-size:13.5px}
@@ -1774,7 +1778,12 @@ function chooseMode(m){
   if(!S.cfg){ showSetup(); return; }   // はじめに3人の性別と名前を決める
   bootState();
 }
-function showTitle(){
+// モードごとの進み具合（タイトル画面のボタンに出す）
+function modeProgress(key){
+  try{ const o=JSON.parse(localStorage.getItem(key)||'null'); if(o&&o.v===1&&o.cfg) return `<span class="mc-prog">▶ 続きから（${o.day}日目）</span>`; }catch(e){}
+  return '';
+}
+function showTitle(saved){
   document.getElementById('tabs').innerHTML='';
   closeSheet();
   document.getElementById('app').innerHTML = `<div class="title">
@@ -1782,8 +1791,9 @@ function showTitle(){
     <h1>そらのこそだて</h1>
     <p class="subtitle">〜天と地と地球のこどもたち〜</p>
     <p class="small">原案・監修：藤井ミナコ</p>
-    <button class="mode-card" data-mode="base"><span class="mc-ic">🌙</span><span><b>いつものモード</b><br><span class="small">大人になった3きょうだいとほしまる。充電して、次元を卒業して、地球を満喫する物語</span></span></button>
-    <button class="mode-card kids" data-mode="kids"><span class="mc-ic">🧸</span><span><b>子育てモード</b><br><span class="small">3きょうだいの子ども時代を、あなたが親として育てる。あなたとお子さんのタイプの違いがわかる</span></span></button>
+    ${saved?`<p class="titlemsg">💾 ここまでの進み具合を保存しました。このまま閉じても大丈夫です。</p>`:''}
+    <button class="mode-card" data-mode="base"><span class="mc-ic">🌙</span><span><b>いつものモード</b>${modeProgress('soranoko-v1')}<br><span class="small">大人になった3きょうだいとほしまる。充電して、次元を卒業して、地球を満喫する物語</span></span></button>
+    <button class="mode-card kids" data-mode="kids"><span class="mc-ic">🧸</span><span><b>子育てモード</b>${modeProgress('soranoko-kids-v1')}<br><span class="small">3きょうだいの子ども時代を、あなたが親として育てる。あなたとお子さんのタイプの違いがわかる</span></span></button>
     <p class="small">それぞれの進み具合は別々に保存されます。あとからいつでも切り替えられます。</p>
     <button class="btn ghost" data-savecode>🔑 合言葉で続きから</button>
   </div>`;
@@ -2096,7 +2106,8 @@ function showSetup(){
   document.getElementById('app').innerHTML = `<div class="title" style="padding-block:24px 20px">
     <h1>3人の設定</h1><p class="small">性別と名前を決めてください。名前が空欄なら「そら・こはく・こころ」になります。あとから着せ替え画面で変えられます。</p>
     <div class="list" style="width:100%">${rows}</div>
-    <button class="btn" data-setupgo style="width:100%;padding:12px">この3人ではじめる</button></div>`;
+    <button class="btn" data-setupgo style="width:100%;padding:12px">この3人ではじめる</button>
+    <button class="btn ghost" data-setupback style="width:100%;margin-top:8px">← モード選択にもどる</button></div>`;
 }
 
 /* 着せ替え */
@@ -2418,7 +2429,7 @@ function skyHtml(){
   const chNow = CHAPTERS.filter(c=>S.read.includes(c.id)).pop();
   const me = S.diag ? `あなた：${TYPE[S.diag].name}` : '';
   return `<header class="sky s${S.slot}">
-    <div class="sky-row"><div class="day">${isRestDay()?`${S.day-1}日目 おやすみ中`:`${S.day}日目`} <button class="modesw" data-modesw>${MODE==='kids'?'🧸 子育てモード':'🌙 いつものモード'} ⇄</button><button class="modesw" data-savecode aria-label="合言葉（続きから遊ぶための保存）">💾</button></div>
+    <div class="sky-row"><div class="day">${isRestDay()?`${S.day-1}日目 おやすみ中`:`${S.day}日目`} <span class="modetag">${MODE==='kids'?'🧸 子育てモード':'🌙 いつものモード'}</span><button class="modesw exit" data-modesw aria-label="モード選択にもどる（進み具合は保存されます）">🏠 もどる</button><button class="modesw" data-savecode aria-label="合言葉（続きから遊ぶための保存）">💾</button></div>
       <div class="slots">${isRestDay()?`<span class="on">🌙 朝まで <b data-countdown>${untilTomorrow()}</b></span>`:SLOTS.map((t,i)=>`<span class="${i===S.slot?'on':''}">${t}</span>`).join('')}</div></div>
     <div class="sub">${chNow?`いま：${chNow.no}「${chNow.title}」`:'はじめに第1章を読んでください'}${me?`　／　${me}`:''}</div>
     ${activeEvents().map(e=>`<div class="evchip">${e.icon} ${e.name}の期間（〜${mdLabel(e.to)}）</div>`).join('')}
@@ -2770,7 +2781,9 @@ document.addEventListener('click',e=>{
   if(d.dressof){ openDress(d.dressof); return; }
   if(d.wear){ const [id,o]=d.wear.split('|'); wear(id,o); return; }
   if(d.hair){ const [id,h]=d.hair.split('|'); S.look=S.look||{}; S.look[id]=S.look[id]||{}; S.look[id].hair=h; save(); render(); openDress(id); return; }
-  if(d.modesw!==undefined){ save(); if(S&&S.cfg) SAVED_OTHER[MODE==='kids'?'k':'b']=JSON.parse(JSON.stringify(S)); showTitle(); return; }
+  // 3人の設定の途中で戻る：まだ始めていないので保存しない
+  if(d.setupback!==undefined){ applyMode('base'); S=newState(); showTitle(false); return; }
+  if(d.modesw!==undefined){ const had=S&&S.cfg; if(had){ save(); SAVED_OTHER[MODE==='kids'?'k':'b']=JSON.parse(JSON.stringify(S)); } showTitle(had); return; }
   if(d.savecode!==undefined){ openSaveSheet(); return; }
   if(d.copycode!==undefined){ copyCode(); return; }
   if(d.loadcode!==undefined){ loadCode(); return; }
@@ -2824,8 +2837,8 @@ document.addEventListener('change',e=>{ if(e.target.dataset&&e.target.dataset.ki
 /* ---------- 起動 ---------- */
 function start(data){
   let m = data && data.mode;
-  if(!m){ try{ m = localStorage.getItem('soranoko-mode'); }catch(e){} }
-  if(!m){ applyMode('base'); S=newState(); showTitle(); return; }   // はじめての人はモード選択から
+  // 開くたびに、まずモードを選ぶ画面を出す（進み具合は各モードのボタンに「続きから○日目」と表示）
+  if(!m){ applyMode('base'); S=newState(); showTitle(); return; }
   applyMode(m);
   S = (data && data.v===1) ? Object.assign(newState(),data) : (load() || newState());
   S.mode = m;
