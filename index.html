@@ -94,6 +94,14 @@ h1,h2,h3{font-family:var(--f-disp);text-wrap:balance;margin:0}
 .chip.dim{color:var(--c);border-color:var(--c);font-weight:700}
 
 /* スマホの充電表示（本の「充電残量」のたとえをそのまま使う） */
+.sk{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+.sk .cell{flex:1;height:6px;background:var(--paper2);border-radius:3px;overflow:hidden}
+.sk .fill{height:100%;background:#E59AA8}
+.sk.high .fill{background:#E36A86}
+.sk.low .fill{background:#9aa3b5}
+.sk.low{color:#6b7280}
+.sknote{font-size:12.5px;margin-top:6px;padding:4px 8px;border-radius:8px;background:#FDEEF2;color:#B4415E}
+.sknote.down{background:#EEF0F5;color:#5b6475}
 .batt{display:flex;align-items:center;gap:6px;font-size:12px;font-variant-numeric:tabular-nums}
 .batt .cell{position:relative;flex:1;height:14px;border:1.5px solid var(--muted);border-radius:4px;padding:1.5px}
 .batt .cell::after{content:"";position:absolute;right:-5px;top:3px;width:3px;height:5px;background:var(--muted);border-radius:0 2px 2px 0}
@@ -1478,6 +1486,15 @@ const KID_ACT = [
     ten:V(20,'天の子は、実は地球人以上に愛情が必要なの。いてくれるだけでいい、が一番届くわ。'),
     chi:V(10,'照れてたけど、ちゃんと届いてるわ。'),
     kyu:V(20,'存在そのものをほめてもらえて、こころは満たされたわ。')}},
+  // ↓ 2026-12-15 美奈子さんのお話より（理解者・他者貢献）。ほしまるのセリフはClaudeが書いたもの
+  {id:'k_mentor', name:'同じタイプの大人に会わせる', note:'好きなものが似ている大人に', eff:{
+    ten:V(15,'そら、目がキラキラしてる。天の子は、自分が「この人だ」と思う相手からの言葉しか受け取らないの。わかってくれる人が1人いるだけで、ぜんぜん違うわ。'),
+    chi:V(10,'質問攻めにしてたわね。こはくが納得できる答えをくれる大人、貴重よ。'),
+    kyu:V(10,'すぐ仲良くなって、もう「また会いたい」って。')}},
+  {id:'k_give', name:'誰かのために何かをさせる', note:'おばあちゃんに手紙を書く', eff:{
+    ten:V(10,'「わたしの手紙、最高でしょ」って得意顔。天の子は、自分を好きだと思いながら誰かのために動くと、エネルギーが回り始めるの。'),
+    chi:V(5,'字の大きさをそろえて、きっちり書き上げたわ。'),
+    kyu:V(15,'「ありがとう」の電話が来て、こころは大喜び。返ってくる相手がいると、心の栄養になるの。')}},
   {id:'k_tears', name:'感動するアニメを一緒に見て泣く', note:'家族で', eff:{
     ten:TEARS, chi:TEARS, kyu:TEARS}},
   {id:'k_danshari', name:'プリントやおもちゃを一緒に整理する', note:'いる・いらないを分ける', eff:{
@@ -1489,7 +1506,7 @@ const KID_ACT = [
     chi:V(0,'こはくは犬派なのよね。……別にいいけど。'),
     kyu:V(5,'かわいいって、なでてくれたわ。')}}
 ];
-const KID_ICON = {k_star:'🌌',k_sea:'🌊',k_onsen:'♨️',k_park:'🐜',k_friends:'🧒',k_lesson:'🎹',k_practice:'🔁',k_homework:'📝',k_zukan:'📚',k_free:'🎈',k_talk:'💬',k_sports:'🏃',k_craft:'✂️',k_tidy:'🧹',k_help:'👕',k_game:'🎮',k_show:'🎭',k_alone:'🚪',k_shrine:'⛩️',k_cat:'🐈',k_love:'💗',k_tears:'📺',k_danshari:'🗑️'};
+const KID_ICON = {k_star:'🌌',k_sea:'🌊',k_onsen:'♨️',k_park:'🐜',k_friends:'🧒',k_lesson:'🎹',k_practice:'🔁',k_homework:'📝',k_zukan:'📚',k_free:'🎈',k_talk:'💬',k_sports:'🏃',k_craft:'✂️',k_tidy:'🧹',k_help:'👕',k_game:'🎮',k_show:'🎭',k_alone:'🚪',k_shrine:'⛩️',k_cat:'🐈',k_love:'💗',k_tears:'📺',k_mentor:'🤝',k_give:'💌',k_danshari:'🗑️'};
 const KID_SUB_PTS = {k_zukan:{data:1}, k_homework:{square:2}, k_tidy:{square:1}, k_practice:{strat:1,square:1}, k_help:{support:2}, k_talk:{support:1}, k_onsen:{earth:2}, k_park:{earth:2}, k_shrine:{earth:2}, k_sea:{earth:1}, k_game:{data:1,strat:1}, k_sports:{strat:1}};
 const KID_SUB_MOD = {
   data:{k_zukan:V(25,'データ分析タイプのこはくは、図鑑の数字や記録に夢中ね。'), k_game:V(15,'攻略データを表にまとめ始めたわ。')},
@@ -1510,6 +1527,9 @@ const KID_MIMIC = {
 };
 const KID_NOTES = {
   nanami:[
+    {lv:2,t:'天の子の自己肯定感は、無条件の愛から',x:'自分より上だと認める相手からの、無条件の愛情が必要。子どものうちは、それが親。「いい子だから」「頭がいいから」という条件付きでは届かない。',src:'美奈子さんのお話より'},
+    {flag:'skLow',t:'閉じこもるのは、自分を守るため',x:'愛情をうまく受け取れないと、人とのやりとりのたびに魂に小さな傷が入っていく。傷つきすぎると、ちょっとの刺激でも痛くなって、自分を守るために閉じこもることがある。ピュアで純粋だから。わかってくれる人が1人いると違う。',src:'美奈子さんのお話より'},
+    {lv:4,t:'自己陶酔しながら他者貢献',x:'まず自分のことを好きと思えること。でも自分にだけエネルギーを向けていると、エネルギーは動かずに減っていく。「わたし最高」と思いながら誰かのために動くと、エネルギーが回り始める。',src:'美奈子さんのお話より'},
     {flag:'kodaFound',koda:true,t:'こだわりポイント',x:'天の宇宙人の根本は、とても繊細で神経質で、こだわりが強い。どこにこだわるかは人それぞれで、そこに触れられるとエネルギーが一気に落ちる。自分で知っていれば、触れさせないように守れる。でも触れさせなさすぎると弱いままなので、信頼できる人にだけ、少しずつ触れてもらって強くしていく。',src:'美奈子さんのお話より'},
     {lv:3,t:'天の子には、たっぷりの愛情を',x:'天の子は、実は地球人以上に愛情が必要。好奇心・可能性・自由に生きたい気持ちを潰さず、盾になって守る。先回りしてあれこれやってあげる過保護とは違う。そこまで満たされると、わがままには育たず、自己肯定感も下がらない。',src:'美奈子さんのお話より'},
     {flag:'mimicked',t:'いい子を演じていたとき',x:'怒られないように、親の期待に合わせて「きちんとした子」を演じることがある。でもエネルギー源は宇宙。演じている間は、才能が出てこない。',src:'p.160をもとに'},
@@ -1521,6 +1541,9 @@ const KID_NOTES = {
     {lv:6,t:'向いている道',x:'企画、アーティスト、発明家、起業家、デザイナー、作家、漫画家など。',src:'p.40'}
   ],
   nodoka:[
+    {lv:2,t:'地の子の自己肯定感は、自家発電',x:'自分の成果で「自分でやれるじゃん」となると上がる。親や周りに認められても、自分が認めなかったら上がらない。自分との戦い。',src:'美奈子さんのお話より'},
+    {lv:4,t:'障害なんてプロテイン',x:'地の子にとって、摩擦や障害は「いいおやつ」。問題を解決したときのスッキリ感を知っているから。',src:'美奈子さんのお話より'},
+    {flag:'skLow',t:'「できた」が見つからないとき',x:'地の子は、自分で納得できないとエネルギーが出ない。小さくても「自分でできた」と思える場をつくる。',src:'美奈子さんのお話をもとに'},
     {lv:3,t:'地の子の心を満たすのは探求心',x:'「これ、もっと知りたい」と思えるものを1つ見つけられたら、地の子の心は満たされる。「フェアじゃない」と感じたときは、理由をきちんと説明する。',src:'美奈子さんのお話よりをもとに'},
     {lv:1,t:'地の子は地球に帰化した宇宙人',x:'エネルギーの供給源を宇宙から地球に変えた魂。合理的で、筋トレのようにコツコツ力をつけていく。',src:'p.42〜52'},
     {subNote:true,t:'もう一つのタイプ',x:'',src:''},
@@ -1531,6 +1554,8 @@ const KID_NOTES = {
     {lv:6,t:'向いている道',x:'学者、医師、エンジニア、職人、マーケター、料理人など。',src:'p.65'}
   ],
   airi:[
+    {lv:2,t:'地球人の子は、愛情を全取りできる',x:'親からでも、友達からでも、あらゆるところからの愛情を全部受け取れる。だから、身近な人を大事にするのが一番。',src:'美奈子さんのお話より'},
+    {flag:'skLow',t:'お試し行動は、愛情の確認',x:'愛情が足りないと感じると「どうせ愛されてない」と、愛情を確かめるお試し行動が増える。満たされればいいけれど、足りないままだと底なし沼になってしまう。天の親の愛情は、地球人の子に届きにくいことがある。',src:'美奈子さんのお話より'},
     {flag:'mimicked',t:'平気なふりをしていたとき',x:'構ってもらえない日が続くと、一人でも平気なふりをすることがある。でもエネルギー源は人とのつながり。本当は、気持ちを分け合える人を待っている。',src:'著者さんの考え（書籍外）をもとに'},
     {lv:3,t:'いてくれるだけで嬉しい',x:'いいことをした時だけほめると、期待になってプレッシャーに。何もしていない時に「いてくれるだけで可愛い」と伝えると、自己肯定感が下がらない。',src:'美奈子さんのお話より'},
     {lv:1,t:'地球人の子は地球の地元民',x:'地球で何度も生まれ変わってきた魂。共感力が高く、人の痛みを自分のことのように感じる。',src:'p.73〜79'},
@@ -1599,6 +1624,19 @@ const KID_CHAPTERS = [
 /* ---------- 声かけイベント（1日1回） ----------
    子どもが話しかけてくる。合う言葉なら充電、合わない言葉なら消耗。by＝その言葉を言いがちな親のタイプ */
 const KOE = [
+ // ↓ 2026-12-15 美奈子さんのお話より（自己肯定感と愛情）。子どものセリフと選択肢はClaudeが書いたもの
+ {id:'n6',kid:'nanami',say:'見て見て！　自分で考えた、新しい遊び！',
+  ch:[{t:'「いい子にしてたら、あとで見てあげる」',d:-10,by:'chi'},{t:'「すごいね、さすが頭がいいね」',d:0},{t:'「あなたが考えたものを見るの、ママ大好き」',d:15}],
+  why:'美奈子さんのお話では、天の子には無条件の無償の愛が必要。「いい子だからあなたはいいわね」「頭がいいからお母さんは好きよ」じゃダメなの。',
+  tip:'条件をつけずに、その子が考えたこと・その子そのものを喜んでみてください。天の子は「自分より上だと認める相手」からの愛情を受け取ります。子どものうちは、それが親です。'},
+ {id:'d6',kid:'nodoka',say:'逆上がり、やっとできた！',
+  ch:[{t:'「みんなできてるんだから、当然だよ」',d:-10,by:'ten'},{t:'「えらい！　ママうれしい！」',d:5},{t:'「やったね！　自分ではどう思う？」',d:15}],
+  why:'美奈子さんのお話では、地の子は自家発電。自分の成果によって「自分でやれるじゃん」となると自己肯定感が上がるの。周りに認められても、自分が認めなかったらダメ。',
+  tip:'ほめる前に「自分ではどう思う？」と聞いてみてください。自分の言葉で「できた」と言えたとき、地の子の自信になります。',sk:8},
+ {id:'a6',kid:'airi',lowOnly:true,say:'ねえ、こころのこと好き？　ほんとに？　じゃあ明日、お仕事休んでよ',
+  ch:[{t:'「わがまま言わないの」',d:-15,by:'chi'},{t:'「好きに決まってるでしょ。何回も聞かないで」',d:-5,by:'ten'},{t:'「大好きだよ。お仕事は休めないけど、帰ったらぎゅってしようね」',d:15}],
+  why:'美奈子さんのお話では、愛情が足りないと「どうせ愛されてない」と感じて、愛情を確かめる“お試し行動”が増えるの。満たされればいいけれど、足りないままだと底なし沼になってしまう。',
+  tip:'地球人の子は、親だけでなく、友達・祖父母・身近な人、あらゆるところからの愛情を全部受け取れます。一人で満たそうとせず、身近な人の手も借りてください。',sk:12},
  {id:'n5',kid:'nanami',say:'学校で「変わってる」って言われた。でも、好きなことやめたくない',
   ch:[{t:'「みんなに合わせたほうが楽だよ」',d:-15,by:'kyu'},{t:'「先生に相談してみようか」',d:0},{t:'「やめなくていいよ。何かあったら、ママが守るから」',d:15}],
   why:'美奈子さんのお話では、天の子は実は地球人以上に愛情が必要。好奇心や、自由に生きたい気持ちを潰さず、盾になって守る愛情が届くの。',
@@ -1698,6 +1736,11 @@ const PAIR = {
   'kyu>chi':{h:'親の感情表現の豊かさが、地の子には少し重いことも。地の子は理由で納得する。', ng:'「ママ、悲しいよ」', ok:'「こういう理由でお願いしたいの」'},
   'kyu>kyu':{h:'気持ちを分け合える。ただ、一緒に落ち込みやすい。', ng:'「ママも泣きたいよ」', ok:'気持ちを受け止めたら、一緒に外へ出て人と会って充電する'}
 };
+// 2026-12-15 美奈子さんのお話より：理解者と、親子のねじれ
+const PAIR_EXTRA = {
+  'ten>kyu':'天の愛情は、地球人の子に届きにくいことがあります。愛情不足が続くと「どうせ愛されてない」と感じて、愛情を確かめる“お試し行動”が増え、底なし沼になりやすい組み合わせです。身近な人からの愛情を、たくさん受け取れるようにしてください。',
+  'kyu>ten':'天の子は、自分が「この人から欲しい」と思う相手からしか愛情を受け取りません。地球人の親の愛情は届きにくいこともあります。うまく受け取れないと、人とのやりとりのたびに魂に傷が入り、自分を守るために閉じこもることも。'
+};
 const TYPE_GUIDE = {
   ten:{src:'宇宙', charge:'星空・海・高い場所・新しいこと・自由な時間・工作', drain:'同じことの繰り返し・言われた通り・「ちゃんとしなさい」・みんなと同じ', talent:'ひらめき・0から生み出す力・直感'},
   chi:{src:'地球', charge:'温泉・山や公園の自然・好きなことへの没頭・決まった手順', drain:'急な予定変更・思いつきの行動・意味のわからないこと・注目される場', talent:'とことん調べる力・コツコツ積み上げる力'},
@@ -1721,7 +1764,7 @@ function chooseMode(m){
   const memo = SAVED_OTHER[m==='kids'?'k':'b'];
   S = load() || (memo ? Object.assign(newState(),memo) : newState());
   S.mode = m;
-  if(m==='kids'){ S.kids = S.kids || []; S.koeLog = S.koeLog || []; S.talentLog = S.talentLog || []; }
+  if(m==='kids'){ S.kids = S.kids || []; S.koeLog = S.koeLog || []; S.talentLog = S.talentLog || []; SIS.forEach(id=>{ if(S.chars[id].sk==null) S.chars[id].sk=50; }); }
   if(!S.cfg){ showSetup(); return; }   // はじめに3人の性別と名前を決める
   bootState();
 }
@@ -1740,6 +1783,55 @@ function showTitle(){
   </div>`;
 }
 
+/* ---------- 自己肯定感（子育てモードだけ）----------
+   2026-12-15 美奈子さんのお話より（文字起こし：【文字起こし】美奈子さん_自己肯定感と愛情・ブーストの先_20261215.txt）
+   ・天の子：自分より上だと認める相手（子どものうちは親）からの、無条件の愛情で上がる。条件付きのほめ言葉では上がらない。
+            地球人の親の愛情は届きにくいことがある
+   ・地の子：自家発電。自分の成果で「自分でやれるじゃん」となると上がる。周りに認められても、自分が認めないと上がらない
+   ・地球人の子：親・友達・身近な人、あらゆるところからの愛情を全部受け取る（全取り）。天の親の愛情は届きにくいことがある
+   数値の大きさ・どの行動で上がるかはClaudeが決めたもの（ゲームの調整用）
+   ------------------------------------------------------------ */
+const SK_SELF = ['k_zukan','k_homework','k_practice','k_tidy','k_craft','k_park','k_game','k_danshari','k_sports'];  // 地の子が「自分でできた」と感じやすい行動
+const SK_PEOPLE = ['k_friends','k_talk','k_help','k_tears','k_show','k_sports','k_mentor','k_give','k_love'];          // 人とのつながりがある行動
+function skDelta(id, aid, d, who){
+  const t=KID_CH[id].type, me=S.diag;
+  if(aid==='k_mentor') return t==='ten'?15:8;                       // 理解者に出会う
+  if(aid==='k_give') return t==='ten' ? (S.chars[id].sk>=50?6:2) : t==='kyu'?6:3;  // 天は自分を好きと思えてからの他者貢献
+  if(t==='ten'){
+    if(aid==='k_love') return me==='kyu'?3:12;                      // 地球人の親の愛情は届きにくい
+    if(['k_free','k_craft','k_star'].includes(aid) && d>0) return 3; // 好奇心を潰さない
+    if(aid==='k_tidy') return -3;
+    return 0;
+  }
+  if(t==='chi'){
+    if(SK_SELF.includes(aid) && d>0) return 6;                       // 自家発電
+    if(aid==='k_love') return 2;                                     // うれしいけれど、自分が認めないと上がらない
+    return 0;
+  }
+  // 地球人の子
+  if(aid==='k_love') return me==='ten'?4:12;                        // 天の愛情は届きにくい
+  if(d>0 && (who==='all' || SK_PEOPLE.includes(aid))) return 8;
+  if(d<0) return -5;
+  return 0;
+}
+// 自己肯定感を動かす（0〜100）。30以下になったら、その子の「ねじれ」のメモが開く
+function skAdd(id, n){
+  const c=S.chars[id]; if(c.sk==null) c.sk=50;
+  c.sk=clamp(c.sk+n,0,100);
+  if(c.sk<=30 && !c.skLow){ c.skLow=true; album('🫧',`${KID_CH[id].name}の自己肯定感が下がった日`,'sklow-'+id); }
+  return n;
+}
+function skHtml(c){
+  const v=c.sk==null?50:c.sk;
+  return `<div class="sk ${v<=30?'low':v>=70?'high':''}" title="自己肯定感"><span>自己肯定感</span><div class="cell"><div class="fill" style="width:${v}%"></div></div><span class="pct">${v}</span></div>`;
+}
+// 1日の終わり：自己肯定感が低い子には、タイプごとの「ねじれ」のサインが出る（美奈子さんのお話より）
+const SK_NIGHT = {
+  nanami:'人とのやりとりで、小さな傷がたまっているみたい。自分を守るために、部屋にこもりがち（-3%）',
+  nodoka:'自分で「できた」と思えることがなくて、エネルギーが出ないみたい（-3%）',
+  airi:'「どうせ愛されてない」って、愛情を確かめる“お試し行動”が増えてきた（-3%）'
+};
+
 /* ---------- 声かけ ---------- */
 function maybeKoe(){
   if(MODE!=='kids' || S.koePending) return;
@@ -1749,7 +1841,9 @@ function maybeKoe(){
   if(S.slot<2 && Math.random()<0.5) return;
   const awake = SIS.filter(id=>!isDown(S.chars[id]));
   const used = (S.koeLog||[]).slice(-6).map(x=>x.id);
-  const pool = KOE.filter(k=>awake.includes(k.kid) && !used.includes(k.id));
+  let pool = KOE.filter(k=>awake.includes(k.kid) && !used.includes(k.id) && !(k.lowOnly && !(S.chars[k.kid].sk<=35)));
+  const urgent = pool.filter(k=>k.lowOnly);
+  if(urgent.length) pool = urgent;
   const k = pick(pool.length?pool:KOE.filter(k=>awake.includes(k.kid)));
   if(!k) return;
   S.koePending = k.id; S.koeDay = S.day;
@@ -1771,6 +1865,10 @@ function answerKoe(i){
   if(d>0) addExp(c,d);
   S.koeLog=S.koeLog||[]; S.koeLog.push({id:k.id, i, good:choice.d>0, day:S.day});
   if(choice.d>0) bondAdd(k.kid,1,'koe');
+  // 自己肯定感：天・地球人の子には届いた言葉がそのまま効く。地の子は「自分で認める」が大事なので少しだけ
+  const t=KID_CH[k.kid].type;
+  const skd = choice.d>0 ? (k.sk!=null ? k.sk : t==='chi'?3:10) : choice.d<0 ? -6 : 0;
+  if(skd) skAdd(k.kid, skd);
   S.koePending=null; save(); render();
   const best = k.ch.find(x=>x.d===Math.max(...k.ch.map(y=>y.d)));
   const mine = S.diag && choice.by===S.diag ? `<div class="unlock">🪞 ${TYPE[S.diag].name}のあなたは、この言葉をつい言いがちかもしれません。</div>` : '';
@@ -1778,7 +1876,8 @@ function answerKoe(i){
   openSheet(`<div class="eyebrow">💬 声かけの結果</div><h2>${esc(choice.t)}</h2>
     <div class="res"><div class="res-item" style="--c:${cOf(k.kid)}"><div class="res-faces">${ava(k.kid,moodAt(before))}<span class="arrow">→</span>${ava(k.kid,isDown(c)?'down':moodAt(c.en))}
       <span class="res-nm"><b>${CH[k.kid].name}</b><span class="small">${c.en}%</span></span><span class="delta ${cls}">${d>0?'+':''}${d}%</span></div>
-      <div class="msg">${ava('ruruko')}<span>${esc(k.why)}</span></div></div>
+      <div class="msg">${ava('ruruko')}<span>${esc(k.why)}</span></div>
+      ${skd?`<div class="sknote ${skd>0?'up':'down'}">自己肯定感 ${skd>0?'+':''}${skd}（いま ${c.sk}）</div>`:''}</div>
     ${choice.d<15?`<div class="unlock">🌱 この子に届きやすい言葉：<b>${esc(best.t)}</b></div>`:''}
     ${mine}
     <div class="koe-tip"><b>現実の子育てのヒント</b><br>${esc(k.tip)}</div></div>
@@ -1840,7 +1939,10 @@ function viewFamily(){
     const g=TYPE_GUIDE[k.t], p=me?PAIR[me+'>'+k.t]:null;
     return `<div class="fam-card" style="--c:${TYPE[k.t].color}"><div class="eyebrow">${esc(k.name)}</div><h3>${TYPE[k.t].name}の子 <span class="small">（${SAME[k.t]}と同じ）</span></h3>
       <dl class="kv"><dt>エネルギー源</dt><dd>${g.src}</dd><dt>充電になる</dt><dd>${g.charge}</dd><dt>消耗する</dt><dd>${g.drain}</dd><dt>才能の出どころ</dt><dd>${g.talent}</dd></dl>
-      ${p ? (pairOpen ? `<div class="pair"><b>あなた（${TYPE[me].name}）× ${esc(k.name)}（${TYPE[k.t].name}）</b><p>${p.h}</p><p>つい言いがち：<s>${p.ng}</s><br>代わりに：<b>${p.ok}</b></p></div>` : `<div class="pair locked">🔒 組み合わせのヒントは、物語の第5話を読むと開きます</div>`) : ''}
+      ${me ? `<div class="pair"><b>🤝 ${esc(k.name)}の理解者</b><p>${me===k.t
+        ? `同じ${TYPE[k.t].name}のあなたは、${esc(k.name)}の大きな理解者になりやすい組み合わせです。`
+        : `タイプがちがうときは、${esc(k.name)}と同じ${TYPE[k.t].name}の、尊敬できる大人・興味が合いそうな大人を早めに見つけて、つないでおくと安心です。自分の属性を知らないと、それもできません。だから早めに知っておくことが大事です。`}</p></div>` : ''}
+      ${p ? (pairOpen ? `<div class="pair"><b>あなた（${TYPE[me].name}）× ${esc(k.name)}（${TYPE[k.t].name}）</b><p>${p.h}</p><p>つい言いがち：<s>${p.ng}</s><br>代わりに：<b>${p.ok}</b></p>${PAIR_EXTRA[me+'>'+k.t]?`<p>${PAIR_EXTRA[me+'>'+k.t]}</p>`:''}</div>` : `<div class="pair locked">🔒 組み合わせのヒントは、物語の第5話を読むと開きます</div>`) : ''}
     </div>`; }).join('')
     : `<div class="fam-card locked"><p>「診断」でお子さんのタイプを調べると、ここに取扱説明書ができます。</p><button class="btn" data-tab="diag">診断へ</button></div>`;
   return `<div class="section-h"><h2>わが家の取扱説明書</h2><small>スクショで家族と共有できます</small></div>
@@ -1855,6 +1957,8 @@ function viewFamily(){
       <li>一人で満たそうとしなくていい。パートナー・祖父母・友達に分散する。天の子のサポートは、地の宇宙人が得意</li>
       <li>選ぶ・決めるにもエネルギーがいる。子育て中にエネルギーが足りないのは当たり前。親のあなたの充電も大事</li>
       <li>泣ける映画や温泉、好きなこと。心のケアは、属性に関係なく効く方法もある</li>
+      <li>天の子の自己肯定感は「無条件の愛」、地の子は「自分でできた」、地球人の子は「身近な人からの愛情」で育つ</li>
+      <li>心と体は地球さん。あげっぱなしではなく、返してくれる相手を1人か2人、そばに置いておく</li>
     </ul></div>
     <div style="margin-top:16px"><button class="btn ghost" data-tab="zukan">ほしまる図鑑・特典を見る</button></div>`;
 }
@@ -2190,10 +2294,16 @@ function doAct(aid){
       mim = mimicStep(c, a.id, id);
     }
     if(id==='nodoka' && !c.sub && SUB_PTS[a.id]){ c.tp=c.tp||{}; for(const k in SUB_PTS[a.id]) c.tp[k]=(c.tp[k]||0)+SUB_PTS[a.id][k]; }
+    // 子育てモード：自己肯定感。高い（70以上）と「自分ならやれる」と信じられるので、充電が少し増える
+    let sk=0;
+    if(MODE==='kids'){
+      sk = skAdd(id, skDelta(id, a.id, e.d, S.who));
+      if(c.sk>=70 && e.d>0){ c.en=clamp(c.en+3,0,100); msg+=' 自分を信じられているから、いつもより少し元気（+3%）。'; }
+    }
     const ups = addExp(c,exp);
     let kodaNew=false;
     if(e.koda && !c.kodaFound){ c.kodaFound=true; kodaNew=true; }
-    return {id,d:e.d,exp,msg,low,ups,before,mim,kodaNew};
+    return {id,d:e.d,exp,msg,low,ups,before,mim,kodaNew,sk};
   });
   S.cat.data += targets.length + (a.bonusData||0);
   const present = maybePresent();
@@ -2258,6 +2368,7 @@ function endDay(){
     if(id==='nanami' && (td.all||0)>=2){ c.en=clamp(c.en-8,0,100); note='みんなに合わせ続けて、ちょっと疲れたみたい（-8%）'; }
     const ow = outfitNight(id); if(ow) note+=(note?'<br>':'')+ow;
     const tl = talentShine(id); if(tl) note+=(note?'<br>':'')+tl;
+    if(MODE==='kids' && c.sk!=null && c.sk<=30){ c.en=clamp(c.en-3,0,100); note+=(note?'<br>':'')+'🫧 '+SK_NIGHT[id]; }
     if(c.mimicOn){ c.en=clamp(c.en-5,0,100); note+=(note?'<br>':'')+'🥸 擬態中：本来の姿じゃないから、じわじわ消耗（-5%）'; }
     // 季節のイベント：属性ごとに疲れやすい／充電しやすい期間
     activeEvents().forEach(ev=>{ const k=SIS.indexOf(id), dd=ev.day[k];
@@ -2346,6 +2457,7 @@ function viewHome(){
       ${battHtml(c.en)}
       <div class="chips"><span class="chip">魂Lv ${c.lv}</span>${MODE==='kids'?'':`<span class="chip dim">${c.dim}次元</span>`}${c.mimicOn?`<span class="chip mimic">🥸 擬態中（${MIMIC[id].as[c.mimicOn].label}）</span>`:''}</div>
       <div class="expbar" title="次のレベルまで"><i style="width:${pct}%"></i></div>
+      ${MODE==='kids'?skHtml(c):''}
       <div class="bond" title="なかよし度">${hearts(id)}</div>
     </button>`;
   }).join('');
@@ -2616,6 +2728,7 @@ function showResult(a,results,dayEnd,newCh,newNotes,revived=[],present=null){
         <span class="res-nm"><b>${CH[r.id].name}</b><span class="small">${S.chars[r.id].en}%</span></span><span class="delta ${cls}">${sign}${r.d}%</span></div>
       <div class="msg">${ava('ruruko')}<span>${esc(r.msg)}${r.low?'（充電20%以下なので、経験値は半分。「めんどくさい」は、エネルギーが足りないサインのことが多いの）':''}</span></div>
       ${r.kodaNew?`<div class="mimic-note">${ava('ruruko')}<span><b>そらのこだわりポイントがわかった：「${KODA[S.koda].name}」</b>天の宇宙人は、実はとても繊細でこだわりが強いの。どこにこだわるかは人それぞれ。知っていれば、触れないように守れるわ。満喫ノートに1ページ増えたわ。</span></div>`:''}
+      ${r.sk?`<div class="sknote ${r.sk>0?'up':'down'}">自己肯定感 ${r.sk>0?'+':''}${r.sk}（いま ${S.chars[r.id].sk}）</div>`:''}
       ${r.down?`<div class="downnote">充電が0%に。まったく動けなくなって、今日はお休み。明日の朝に20%で復活します。</div>`:''}
       ${r.mim&&r.mim.on?`<div class="mimic-note">${ava('ruruko')}<span><b>${CH[r.id].name}が擬態モードに（${MIMIC[r.id].as[r.mim.on].label}）。</b>${MIMIC[r.id].as[r.mim.on].on}でも、エネルギー源は変わらないの。本来の姿じゃないから、満喫できないし、少しずつ消耗していくわ。</span></div>`:''}
       ${r.mim&&r.mim.off?`<div class="mimic-note off">${ava('ruruko')}<span><b>擬態が解けた！</b>やっと${CH[r.id].name}らしさが戻ったわね。</span></div>`:''}
@@ -2710,7 +2823,7 @@ function start(data){
   applyMode(m);
   S = (data && data.v===1) ? Object.assign(newState(),data) : (load() || newState());
   S.mode = m;
-  if(m==='kids'){ S.kids = S.kids || []; S.koeLog = S.koeLog || []; S.talentLog = S.talentLog || []; }
+  if(m==='kids'){ S.kids = S.kids || []; S.koeLog = S.koeLog || []; S.talentLog = S.talentLog || []; SIS.forEach(id=>{ if(S.chars[id].sk==null) S.chars[id].sk=50; }); }
   if(!S.cfg){ showSetup(); return; }
   bootState();
 }
